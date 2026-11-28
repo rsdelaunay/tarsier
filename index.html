@@ -1133,8 +1133,11 @@ function valuationCard(c, v, q) {
       <div class="h" style="margin-top:8px">Fair value today · after the ${v.margin_of_safety}% margin of safety</div>
       <div class="vals"><div><div class="k">BY MULTIPLE${M ? " · " + esc(M.short) : ""} ${spTip}</div><div class="v">${usd(fv)} <span class="tiny ${cls(up)}">${up == null ? "" : pct(up, 1)}</span></div>
         <div class="tiny muted">${!alt && v.fair_value_raw != null ? "before the margin: " + usd(v.fair_value_raw) : ""}</div></div>
-        <div><div class="k">BY FREE CASH FLOW</div><div class="v">${usd(v.dcf_value)} <span class="tiny ${cls(v.dcf_upside)}">${v.dcf_upside == null ? "" : pct(v.dcf_upside, 1)}</span></div>
-        <div class="tiny muted">${v.dcf_sbc_value != null ? "after SBC: " + usd(v.dcf_sbc_value) : ""}${v.wacc ? " · WACC " + v.wacc + "%" : ""}</div></div></div>
+        ${v.burning ? `<div><div class="k">BY FREE CASH FLOW</div><div class="v muted" style="font-size:15px">not used</div>
+        <div class="tiny muted">burning cash: ${v.fcf_path && v.fcf_path.year ? "FCF positive in " + esc(v.fcf_path.year) : "FCF not positive at this pace"} (base case)</div></div></div>` :
+        `<div><div class="k">BY FREE CASH FLOW</div><div class="v">${usd(v.dcf_value)} <span class="tiny ${cls(v.dcf_upside)}">${v.dcf_upside == null ? "" : pct(v.dcf_upside, 1)}</span></div>
+        <div class="tiny muted">${v.dcf_sbc_value != null ? "after SBC: " + usd(v.dcf_sbc_value) : ""}${v.wacc ? " · WACC " + v.wacc + "%" : ""}</div></div></div>`}
+      ${v.burning && v.fcf_path ? pointers([v.fcf_path.head].concat(v.fcf_path.lines || []), "Path to positive free cash flow") : ""}
       ${mos}
       <table class="tgy"><tr><th>Targets · weighted</th>${yrs.map(y => `<th>End ${esc(y.replace("FY", "").replace("E", ""))}</th>`).join("")}</tr>
         <tr><td>Target</td>${wt.map(x => `<td><b>${x == null ? "—" : "$" + Math.round(x).toLocaleString("en-US")}</b></td>`).join("")}</tr>
@@ -1151,7 +1154,7 @@ function valuationCard(c, v, q) {
       ${riskBox(risks, "Before trusting the target")}
       ${alt ? `<p class="note">The points below explain the PC's method (${esc(pc.short)}).</p>` : ""}
       ${v.how_points && v.how_points.length ? pointers(v.how_points, "From target to fair value") : ""}
-      ${v.why_points && v.why_points.length ? pointers(v.why_points, "Why the two values differ") :
+      ${v.burning ? "" : v.why_points && v.why_points.length ? pointers(v.why_points, "Why the two values differ") :
         v.reconcile && v.reconcile.length ? `<p class="note">Why the two values differ: ${esc(v.reconcile.join(" "))}</p>` : ""}</div>`;
   }
 
@@ -1401,9 +1404,9 @@ function driversBox(c, v, d, M) {
       <span class="ptabs">${["bear", "base", "bull"].map(x => `<button class="${x == s ? "on" : ""}" onclick="pTab('${t}','${x}')">${x[0].toUpperCase() + x.slice(1)} ${v.weights[x]}%</button>`).join("")}</span></div>
     <table class="pt"><tr><th></th>${yl.map((y, i) => `<th class="${nf[i] ? "nf" : ""}">${y}${nf[i] ? "<br><span class=\"tiny\">no fcst</span>" : ""}</th>`).join("")}</tr>
       ${row("Revenue growth", "rev_growth", true, all)}
+      <tr class="calc"><td>Revenue $B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>
       ${row("EPS growth", "eps_growth", true, all)}
       <tr class="calc"><td>EPS</td>${D.eps.map(x => `<td>${x == null ? "—" : "$" + x.toFixed(2)}</td>`).join("")}</tr>
-      ${/sales|revenue/i.test(what) ? `<tr class="calc"><td>Revenue $B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(1)}</td>`).join("")}</tr>` : ""}
       ${row(`${esc(basis || "Multiple")} ×`, "multiple", false, tg)}
       <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? "$" + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
     </table>
