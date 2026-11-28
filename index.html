@@ -1404,9 +1404,9 @@ function driversBox(c, v, d, M) {
       <span class="ptabs">${["bear", "base", "bull"].map(x => `<button class="${x == s ? "on" : ""}" onclick="pTab('${t}','${x}')">${x[0].toUpperCase() + x.slice(1)} ${v.weights[x]}%</button>`).join("")}</span></div>
     <table class="pt"><tr><th></th>${yl.map((y, i) => `<th class="${nf[i] ? "nf" : ""}">${y}${nf[i] ? "<br><span class=\"tiny\">no fcst</span>" : ""}</th>`).join("")}</tr>
       ${row("Revenue growth", "rev_growth", true, all)}
+      <tr class="calc"><td>Revenue $B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>
       ${row("EPS growth", "eps_growth", true, all)}
       <tr class="calc"><td>EPS</td>${D.eps.map(x => `<td>${x == null ? "—" : "$" + x.toFixed(2)}</td>`).join("")}</tr>
-      ${/sales|revenue/i.test(what) ? `<tr class="calc"><td>Revenue $B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(1)}</td>`).join("")}</tr>` : ""}
       ${row(`${esc(basis || "Multiple")} ×`, "multiple", false, tg)}
       <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? "$" + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
     </table>
