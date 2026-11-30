@@ -624,6 +624,17 @@ function blockRow(b) {
       <div class="more">${it}${extra}</div></div>`;
 }
 
+// the quarter at a glance: revenue, EPS, margins, costs and cash against a year ago (and guidance / consensus)
+function highlightsCard(q) {
+  const hl = q.highlights || [];
+  if (!hl.length) return "";
+  const tone = {good: "#1E7B34", bad: "#B3261E"};
+  return `<div class="card"><div class="h">This quarter · ${esc(q.label)} vs a year ago</div><div class="tiles">
+    ${hl.map(t => `<div class="tile"><div class="k">${esc(t.title)}</div><div class="v">${esc(t.value)}</div>
+      ${(t.lines || []).map(([x, tn]) => `<div class="s" style="color:${tone[tn] || "inherit"}">${esc(x)}</div>`).join("")}</div>`).join("")}
+  </div><p class="tiny muted">Green = better than a year ago (costs: growing slower than revenue), red = worse. Revenue and EPS also vs guidance and consensus once entered on the PC.</p></div>`;
+}
+
 function pointers(list, title) {
   return `<div class="ptr">${title ? `<div class="pt">${esc(title)}</div>` : ""}<ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
 }
@@ -829,6 +840,7 @@ function company(t, sub) {
 
   html += checksBox(q);
   html += gradeCard(q);
+  html += highlightsCard(q);
 
   html += `<div class="card"><div class="h">Free cash flow · last 12 months</div><div class="tiles">
       <div class="tile"><div class="k">FREE CASH FLOW</div><div class="v">${money(f.ttm)}</div><div class="s">${f.growth_pct == null ? "" : pct(f.growth_pct, 1) + " vs a year ago"}</div></div>
