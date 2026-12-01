@@ -27,7 +27,7 @@ header .tag{font:10px Consolas,monospace;color:var(--gold);text-align:right;line
 main{padding:12px;max-width:640px;margin:0 auto}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5;
 padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:8px 0 9px;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;min-width:0}
+nav a{flex:1;text-align:center;padding:8px 0 9px;color:var(--muted);text-decoration:none;font-size:9.5px;font-weight:600;min-width:0;letter-spacing:-.1px}
 .nw-seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}.nw-seg .k{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin-right:2px}
 .nw-seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:600 12px inherit;font-family:inherit;color:var(--ink)}
 .nw-seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.nw-seg select,.nw-seg input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:13px inherit;font-family:inherit;background:#fff}
@@ -235,6 +235,14 @@ table.pt th.nf{color:#6250d6}table.pt td.nf .pin:not(.typed){background:#E9ECF0;
 .mx-b{margin-top:8px;font-size:13px;line-height:1.35;display:grid;grid-template-columns:30px 1fr;column-gap:6px}
 .mx-b .s{text-align:right;font-weight:700}
 .mx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mk-ul{margin:4px 0 0;padding-left:15px;font-size:11px;line-height:1.35}
+.mk-ul li{margin:0}
+.mk-idx{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.mk-i{background:var(--soft);border-radius:10px;padding:7px 8px;border:2px solid transparent;cursor:pointer}
+.mk-i.on{border-color:var(--navy)}
+.mk-i .n{font-size:10.5px;font-weight:800;color:var(--navy)}
+.mk-i .p{font-size:15px;font-weight:800;margin-top:2px}
+.mk-st{display:inline-block;color:#fff;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:4px;margin-top:3px}
 .mx-t{background:var(--soft);border-radius:10px;padding:8px 10px}
 .mx-t .l{font-size:11px;font-weight:700;color:var(--muted)}
 .mx-t .v{font-size:19px;font-weight:700}
@@ -284,6 +292,7 @@ p{margin:6px 0}
   <a href="#/compare" id="n-c"><svg viewBox="0 0 24 24"><path d="M5 20V9M12 20V4M19 20v-8"/></svg>Compare</a>
   <a href="#/portfolio" id="n-p"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/></svg>Portfolio</a>
   <a href="#/macro" id="n-x"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/></svg>Macro</a>
+  <a href="#/markets" id="n-k"><svg viewBox="0 0 24 24"><path d="M4 20V10M9 20V6M14 20v-8M19 20V4"/><path d="M3 20h18"/></svg>Markets</a>
   <a href="#/news" id="n-n"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>News</a>
   <a href="#/method" id="n-m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Method</a>
   <a href="#/settings" id="n-s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
@@ -935,7 +944,7 @@ function entTarget(t, v) {
 function entSpan(s) { ENTSPAN = s; LS.set("tarsier.entry_span", s); route(); }
 function entChart(t, r) {
   const C = r.chart, n = {"2Y": 504, "1Y": 252, "6M": 126, "3M": 63}[ENTSPAN] || 252, i0 = Math.max(0, C.c.length - n);
-  const W = 400, PH = 190, VH = 32, RH = 44, MH = 48, DH = 56, T = 8, L = 2, PW = 282, AX = PW + 4, LX = AX + 34;
+  const W = 400, PH = 190, VH = 32, RH = 44, MH = 48, DH = 56, T = 8, L = 2, PW = 282, AX = PW + 4, LX = AX + 34, cu = r.cur ?? "$";
   const xs = []; for (let i = i0; i < C.c.length; i++) xs.push(i);
   let lo = Math.min(...xs.map(i => C.l[i] ?? C.c[i])), hi = Math.max(...xs.map(i => C.h[i] ?? C.c[i]));
   const lv = (r.levels || []).filter(l => l.price >= lo * 0.85); lv.forEach(l => lo = Math.min(lo, l.price));
@@ -950,9 +959,9 @@ function entChart(t, r) {
   for (let k = 0; k < 5; k++) { const p = lo + (hi - lo) * k / 4; s += `<line x1="${L}" x2="${L + PW}" y1="${Y(p).toFixed(1)}" y2="${Y(p).toFixed(1)}" stroke="#EEF1F5"/><text x="${AX}" y="${(Y(p) + 3).toFixed(1)}" class="ax">${p >= 100 ? p.toFixed(0) : p.toFixed(1)}</text>`; }
   const labs = [];
   lv.forEach(l => { const y = Y(l.price); s += `<line x1="${L}" x2="${L + PW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${l.buy ? "#1E7B34" : "#8FCB9B"}" stroke-width="${l.buy ? 1.6 : 0.8}"/>`;
-    labs.push([y, l.buy ? `BUY ${l.buy} · $${l.price.toFixed(2)}` : `$${l.price.toFixed(2)}`, l.buy ? 700 : 400, l.buy ? "#1E7B34" : "#5FA463"]); });
+    labs.push([y, l.buy ? `BUY ${l.buy} · ${cu}${l.price.toFixed(2)}` : `${cu}${l.price.toFixed(2)}`, l.buy ? 700 : 400, l.buy ? "#1E7B34" : "#5FA463"]); });
   rv.forEach(l => { const y = Y(l.price); s += `<line x1="${L}" x2="${L + PW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E8A09A" stroke-dasharray="4 3" stroke-width="0.8"/>`;
-    labs.push([y, `R $${l.price.toFixed(2)}`, 400, "#B3261E"]); });
+    labs.push([y, `R ${cu}${l.price.toFixed(2)}`, 400, "#B3261E"]); });
   if (fv) { if (fvIn) { const y = Y(fv); s += `<line x1="${L}" x2="${L + PW}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1E7B34" stroke-dasharray="5 3" stroke-width="1.4"/>`; labs.push([y, `FV $${fv.toFixed(2)}`, 700, "#1E7B34"]); }
     else labs.push([T + 4, `FV $${fv.toFixed(0)} ${fv > hi ? "↑" : "↓"}`, 700, fv > C.c[C.c.length - 1] ? "#1E7B34" : "#B3261E"]); }
   labs.sort((a, b) => a[0] - b[0]); for (let j = 1; j < labs.length; j++) labs[j][0] = Math.max(labs[j][0], labs[j - 1][0] + 11);
@@ -1003,7 +1012,7 @@ function entHover(e) {
   const vt = vol >= 1e9 ? (vol / 1e9).toFixed(2) + "B" : vol >= 1e6 ? (vol / 1e6).toFixed(1) + "M" : (vol / 1e3).toFixed(0) + "K";
   g.innerHTML = `<line x1="${X}" x2="${X}" y1="${G.top}" y2="${G.bot}" stroke="#9AA5B1" stroke-width="0.6"/><circle cx="${X}" cy="${G.Y(C.c[i])}" r="3" fill="none" stroke="#1B2A41" stroke-width="1.4"/>`;
   const f2 = v => v == null ? "—" : v.toFixed(2);
-  info.textContent = `${C.d[i]} · $${C.c[i].toFixed(2)} · vol ${vt} (${(vol / avg).toFixed(1)}× 50-day avg)${C.rsi[i] != null ? " · RSI " + C.rsi[i].toFixed(0) : ""}`
+  info.textContent = `${C.d[i]} · ${r.cur ?? "$"}${C.c[i].toFixed(2)} · vol ${vt} (${(vol / avg).toFixed(1)}× 50-day avg)${C.rsi[i] != null ? " · RSI " + C.rsi[i].toFixed(0) : ""}`
     + (C.macd && C.macd[i] != null ? ` · MACD ${f2(C.macd[i])} / ${f2(C.macd_sig[i])}` : "")
     + (C.dist50 && C.dist50[i] != null ? ` · ${(C.dist50[i] > 0 ? "+" : "") + C.dist50[i].toFixed(1)} ATR from SMA 50` : "")
     + (C.sma20 && C.sma20[i] != null ? ` · SMA20 ${f2(C.sma20[i])}` : "") + (C.atr && C.atr[i] != null ? ` · ATR ${f2(C.atr[i])}` : "");
@@ -1930,7 +1939,7 @@ function tipI(key, text) {
   return `<span class="mx-i" onclick="event.stopPropagation();mxOpen=mxOpen=='${key}'?null:'${key}';route()">ⓘ</span>${mxOpen == key ? `<div class="mx-tip" style="font-weight:400;text-transform:none;letter-spacing:0">${esc(text)}</div>` : ""}`;
 }
 function mxTip(key) {
-  const X = D.macro, t = X.terms && X.terms[key];
+  const X = D.macro || {}, t = X.terms && X.terms[key];
   return t ? `<span class="mx-i" onclick="mxOpen=mxOpen=='${key}'?null:'${key}';route()">ⓘ</span>${mxOpen == key ? `<div class="mx-tip">${esc(t)}</div>` : ""}` : "";
 }
 function mxTrend(obs) {
@@ -1947,13 +1956,14 @@ function mxChart(key, title, series, ref, o = {}) {
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = Math.max((hi - lo) * 0.15, 0.2); lo -= pad; hi += pad;
   const W = 360, H = 170, L = 36, R = o.names ? 72 : 44, T = 8, B = 20, x0 = L, x1 = W - R, y0 = T, y1 = H - B;
   const X = d => x0 + (x1 - x0) * dates.indexOf(d) / Math.max(dates.length - 1, 1), Y = v => y1 - (y1 - y0) * (v - lo) / (hi - lo);
-  const step = [0.25, 0.5, 1, 2, 5, 10].find(st => (hi - lo) / st <= 5);
+  const step = [0.25, 0.5, 1, 2, 5, 10, 20, 25, 50, 100].find(st => (hi - lo) / st <= 5) || (hi - lo) / 4;
+  const longSpan = dates.length > 1 && +dates[dates.length - 1].slice(0, 4) - +dates[0].slice(0, 4) > 3;
   let g = "";
   for (let v = Math.ceil(lo / step) * step; v < hi; v += step)
     g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6E9EE"/><text x="${x0 - 5}" y="${Y(v) + 3}" text-anchor="end" font-size="9" fill="#6B7785">${+v.toFixed(2)}${unit}</text>`;
   let pm = null;
   dates.forEach(d => { const mo = +d.slice(5, 7); if (mo == pm) return; pm = mo;   // weekly points: a month's first only
-    if ([1, 4, 7, 10].includes(mo)) g += `<text x="${X(d)}" y="${H - 6}" text-anchor="middle" font-size="9" ${mo == 1 ? 'font-weight="700" fill="#1F2933"' : 'fill="#6B7785"'}>${mo == 1 ? d.slice(0, 4) : "AJO"[(mo - 4) / 3]}</text>`;
+    if ((longSpan ? [1] : [1, 4, 7, 10]).includes(mo)) g += `<text x="${X(d)}" y="${H - 6}" text-anchor="middle" font-size="9" ${mo == 1 ? 'font-weight="700" fill="#1F2933"' : 'fill="#6B7785"'}>${mo == 1 ? (longSpan ? "’" + d.slice(2, 4) : d.slice(0, 4)) : "AJO"[(mo - 4) / 3]}</text>`;
     if (mo == 1 && d != dates[0]) g += `<line x1="${X(d)}" x2="${X(d)}" y1="${y0}" y2="${y1}" stroke="#D9DEE5"/>`; });
   if (ref != null) g += `<line x1="${x0}" x2="${x1}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#9AA5B1" stroke-dasharray="4 3"/><text x="${x0 + 4}" y="${Y(ref) - 4}" font-size="9" fill="#6B7785">${esc(o.refLabel || "Fed target 2%")}</text>`;
   const ends = [];
@@ -2223,6 +2233,127 @@ function macroPage() {
     <p class="note" style="text-align:center">From the PC's last Sync (figures of ${esc(X.when || "")}).<br>Source: FRED, Federal Reserve Bank of St. Louis (yields: U.S. Treasury; VIX: CBOE). Market expects: Tarsier's reading of 30-day fed funds futures.</p>`;
 }
 
+// ---------- Markets: the S&P 500, the Dow and the Nasdaq-100, as the PC's Markets page last read them ----------
+// prices and the technical reading can be refreshed here (relay + engine); FactSet, breadth and sentiment come from
+// the PC's last Sync. FactSet's numbers are for your own use (not for republishing).
+let MKSEL = LS.get("tarsier.mk_sel", "spx"), MKSPAN = LS.get("tarsier.mk_span", "3Y"), MKLIVE = {}, MKMSG = "", MKBUSY = false, mkOpen = null;
+const MK_NAMES = {spx: "S&P 500", dji: "Dow Jones", ndx: "Nasdaq-100"};
+const mkDD = dd => dd < 0.1 ? null : dd < 10 ? "pullback" : dd < 20 ? "correction" : "bear market";
+const mkBul = items => `<ul class="mk-ul">${items.filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+const pc1 = v => v == null ? "—" : (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%";
+const fgWord = v => v < 25 ? "extreme fear" : v < 45 ? "fear" : v <= 55 ? "neutral" : v <= 75 ? "greed" : "extreme greed";
+function mkSel(k) { MKSEL = k; LS.set("tarsier.mk_sel", k); route(); }
+function mkSpan(s) { MKSPAN = s; LS.set("tarsier.mk_span", s); route(); }
+async function mkLive() {
+  const M = D.markets; if (!M || MKBUSY) return;
+  MKBUSY = true; MKMSG = "Reading the prices…"; route();
+  try {
+    const get = async s => { const r = await fetch(`${RELAY}/hist/${s}`); if (!r.ok) throw new Error("Yahoo did not answer (" + r.status + ")"); return await r.text(); };
+    const spy = ENTRAW.SPY || (ENTRAW.SPY = await get("SPY"));
+    const py = await engine(m => { MKMSG = m; route(); });
+    for (const [k, ix] of Object.entries(M.indexes || {})) {
+      MKMSG = `Reading ${MK_NAMES[k]}…`; route();
+      py.globals.set("E_", JSON.stringify({ticker: ix.symbol, chart: await get(ix.symbol), spy, fv: null, held: 0, target: 0.1, total: 100000, fx: 1, span: 504, index: true}));
+      const r = JSON.parse(py.runPython("phone_engine.entry(E_)"));
+      if (!r.error) MKLIVE[k] = r;
+    }
+    MKMSG = "";
+  } catch (e) { MKMSG = "Could not update: " + (e.message || e); }
+  finally { MKBUSY = false; route(); }
+}
+function mkIndexTile(k, ix) {
+  const r = MKLIVE[k] || ix.entry || {}, C = r.chart, live = !!MKLIVE[k];
+  const px = live && C ? C.c[C.c.length - 1] : ix.price, prev = live && C ? C.c[C.c.length - 2] : null;
+  const day = live && prev ? (px / prev - 1) * 100 : ix.day, ath = Math.max(ix.ath || 0, live && C ? Math.max(...C.c) : 0);
+  const dd = ath ? (1 - px / ath) * 100 : 0, w = mkDD(dd), cu = ix.symbol == "QQQ" ? "$" : "";
+  return `<div class="mk-i${k == MKSEL ? " on" : ""}" onclick="mkSel('${k}')"><div class="n">${esc(MK_NAMES[k])}</div>
+    <div class="p">${cu}${px.toLocaleString("en-US", {maximumFractionDigits: 2})}</div>
+    <div class="tiny" style="font-weight:700;color:${day >= 0 ? "var(--ok)" : "var(--bad)"}">${pc1(day)} <span class="muted" style="font-weight:400">day</span></div>
+    <div class="tiny muted">YTD ${pc1(ix.ytd)}${ix.y1 != null ? " · 1y " + pc1(ix.y1) : ""}</div>
+    <div class="tiny" style="font-weight:700;color:${dd >= 10 ? "var(--bad)" : w ? "#B45309" : "var(--muted)"}">${w ? `${pc1(-dd)}: ${w.toUpperCase()}` : "at a record high"}</div>
+    ${r.label ? `<span class="mk-st" style="background:${ENT_COL[r.state] || "#6B7785"}">${esc(r.label)}</span>` : ""}</div>`;
+}
+function mkEpsChart(series) {
+  const yrs = {"1Y": 1, "3Y": 3, "5Y": 5, "10Y": 10}[MKSPAN] || 50;
+  const all = (series || []).filter(p => p[1] && p[2]);
+  if (all.length < 2) return `<p class="small muted">Not enough FactSet reports yet: the PC reads the history the first time it opens Markets.</p>`;
+  const end = all[all.length - 1][0], cut = (+end.slice(0, 4) - yrs) + end.slice(4), pts = all.filter(p => p[0] >= cut);
+  if (pts.length < 2) return "";
+  const k = pts[0][1] / pts[0][2], P = pts.map(p => p[1]), E = pts.map(p => p[2] * k);
+  let lo = Math.min(...P, ...E), hi = Math.max(...P, ...E); const pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
+  const W = 360, H = 200, L = 40, R = 40, T = 10, B = 18, x0 = L, x1 = W - R, y0 = T, y1 = H - B;
+  const X = i => x0 + (x1 - x0) * i / (pts.length - 1), Y = v => y1 - (y1 - y0) * (v - lo) / (hi - lo);
+  const raw = (hi - lo) / 4, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(s => s * m).find(s => s >= raw);
+  let g = "";
+  for (let v = Math.ceil(lo / step) * step; v < hi; v += step)
+    g += `<line x1="${x0}" x2="${x1}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6E9EE"/><text x="${x0 - 4}" y="${Y(v) + 3}" text-anchor="end" font-size="8.5" fill="#0EA5E9">${Math.round(v).toLocaleString("en-US")}</text><text x="${x1 + 4}" y="${Y(v) + 3}" font-size="8.5" fill="#1B2A41">${Math.round(v / k)}</text>`;
+  let py = null;
+  pts.forEach((p, i) => { const y = p[0].slice(0, 4); if (y != py) { if (py) g += `<line x1="${X(i)}" x2="${X(i)}" y1="${y0}" y2="${y1}" stroke="#EEF1F5"/><text x="${X(i)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="#6B7785">${y}</text>`; py = y; } });
+  const pl = (vals, col, w) => `<polyline fill="none" stroke="${col}" stroke-width="${w}" points="${vals.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`;
+  g += pl(P, "#38BDF8", 1.8) + pl(E, "#1B2A41", 2);
+  const dp = (P[P.length - 1] / P[0] - 1) * 100, de = (pts[pts.length - 1][2] / pts[0][2] - 1) * 100;
+  const word = dp > de + 3 ? "price ran ahead of earnings: more expensive" : de > dp + 3 ? "earnings grew faster than the price: cheaper" : "price and earnings moved together";
+  return mkBul([`Since ${pts[0][0].slice(0, 7)}: price ${pc1(dp)}, forward EPS ${pc1(de)}`, word.charAt(0).toUpperCase() + word.slice(1)])
+    + `<svg viewBox="0 0 ${W} ${H}">${g}<text x="${x0 - 4}" y="${T - 1}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0EA5E9">Price</text><text x="${x1 + 4}" y="${T - 1}" font-size="8.5" font-weight="700" fill="#1B2A41">EPS</text></svg>
+    <div class="tiny" style="display:flex;gap:12px;font-weight:700"><span style="color:#0EA5E9">— price</span><span style="color:#1B2A41">— forward 12-month EPS</span></div>`;
+}
+function marketsPage() {
+  const M = D && D.markets;
+  if (!M) return `<div class="empty">No markets data yet.<br>Open Markets on the PC, then Sync with phone.</div>`;
+  const ix = M.indexes || {}, sel = ix[MKSEL] ? MKSEL : Object.keys(ix)[0];
+  const info = (key, pts) => tipI(key, pts.join(" · "));
+  let h = `<div class="card"><div class="h">Markets · S&P 500 · Dow · Nasdaq-100</div>
+    <div class="mk-idx">${Object.entries(ix).map(([k, x]) => mkIndexTile(k, x)).join("")}</div>
+    <p class="tiny muted" style="margin:6px 0 0">Distance to the record: under 10% a pullback · 10–19.9% a correction · 20%+ a bear market</p>
+    <button class="pbtn" ${MKBUSY ? "disabled" : ""} onclick="mkLive()">${MKBUSY ? "Working…" : "↻ Update prices"}</button>${MKMSG ? `<p class="note">${esc(MKMSG)}</p>` : ""}</div>`;
+  if (sel) {
+    const r = MKLIVE[sel] || ix[sel].entry;
+    if (r && !r.error) { ENT["IDX_" + sel] = r;
+      h += `<div class="card"><div class="h">${esc(MK_NAMES[sel])} · price and technicals</div>
+        <div style="text-align:center;margin-bottom:6px"><span class="mk-st" style="font-size:13px;padding:3px 12px;background:${ENT_COL[r.state] || "#6B7785"}">${esc(r.label)}</span><div class="tiny" style="font-weight:700;margin-top:4px">${esc(r.meaning)}</div></div>
+        <div class="tiny" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px"><span>— price</span><span style="color:#7C3AED">— EMA 200</span><span style="color:#D97706">- - EMA 50</span><span style="color:#38BDF8">— SMA 20</span><span style="color:#94A3B8">— Bollinger</span><span style="color:#5FA463">— supports</span><span style="color:#B3261E">- - R: resistance</span></div>
+        <div class="ctabs" style="position:static;padding:0 0 4px">${["3M", "6M", "1Y", "2Y"].map(s => `<button class="${s == ENTSPAN ? "on" : ""}" onclick="entSpan('${s}')">${s}</button>`).join("")}</div>
+        ${entChart("IDX_" + sel, r)}<p class="tiny muted">As on the PC (page 6), without a fair value or a buying plan. ${MKLIVE[sel] ? "Live prices." : "Prices of the PC's last Sync: ↻ Update prices for today's."}</p></div>`; }
+  }
+  const F = M.factset;
+  if (F && F.last) {
+    const L = F.last, gr = L.eps_growth || {}, yrs = Object.keys(gr).sort(), G = F.growth || {};
+    h += `<div class="card"><div class="h">S&P 500 · forward EPS vs price ${info("mk-eps", ["FactSet, every Friday: the S&P 500 close it used and the forward 12-month EPS (that close ÷ its forward P/E)", "The two scales start together: price above the earnings line = more expensive; below = cheaper"])}</div>
+      <div class="ctabs" style="position:static;padding:0 0 4px">${["1Y", "3Y", "5Y", "10Y"].map(s => `<button class="${s == MKSPAN ? "on" : ""}" onclick="mkSpan('${s}')">${s}</button>`).join("")}</div>
+      ${mkEpsChart(F.series)}</div>`;
+    const yrsN = {"1Y": 1, "3Y": 3, "5Y": 5, "10Y": 10}[MKSPAN] || 50, pe = (F.series || []).filter(p => p[3]).map(p => [p[0], p[3]]);
+    const cut = pe.length ? (+pe[pe.length - 1][0].slice(0, 4) - yrsN) + pe[pe.length - 1][0].slice(4) : "";
+    h += mxChart("mk-pe", "S&P 500 forward 12-month P/E (FactSet, weekly)", {"Forward P/E": pe.filter(p => p[0] >= cut)}, L.pe_10y ?? null,
+      {unit: "×", freq: "w", refLabel: L.pe_10y ? `10-year average ${L.pe_10y.toFixed(1)}` : "", note: `${L.pe.toFixed(1)}× on ${F.date}`});
+    const t0 = [], t1 = [];
+    if (yrs[0]) { t0.push(`Calendar year ${yrs[0]}`);
+      if (G.year == yrs[0] && G.last_year != null) { t0.push(`Last year (${+yrs[0] - 1}): ${pc1(G.last_year)}`); t0.push(`${gr[yrs[0]] > G.last_year ? "Accelerating" : "Slowing"}: ${sg(gr[yrs[0]] - G.last_year, 1)} pts vs last year`); }
+      if (G.year == yrs[0] && G.expected != null) { const d = gr[yrs[0]] - G.expected; t0.push(`Expected in January: ${pc1(G.expected)}`); t0.push(Math.abs(d) < 1 ? "Estimates: in line" : `Estimates ${d > 0 ? "beaten" : "missed"}: ${sg(d, 1)} pts`); } }
+    if (yrs[1]) { const d = gr[yrs[1]] - gr[yrs[0]]; t1.push(`Calendar year ${yrs[1]}`, `This year (${yrs[0]}): ${pc1(gr[yrs[0]])}`, `${d > 0 ? "Accelerating" : "Slowing"}: ${sg(d, 1)} pts vs this year`); }
+    const ser = (F.series || []).filter(p => p[2]), chg = days => { if (ser.length < 2) return null; const e = ser[ser.length - 1], c = new Date(new Date(e[0]) - days * 864e5).toISOString().slice(0, 10), o = ser.filter(p => p[0] <= c); return o.length ? (e[2] / o[o.length - 1][2] - 1) * 100 : null; };
+    const arrow = (a, b) => a == null || b == null ? "" : a > b ? " ▲" : " ▼";
+    const vs = L.pe_10y ? L.pe - L.pe_10y : null;
+    h += `<div class="card"><div class="h">Earnings expectations · S&P 500</div><div class="mx-tiles">
+      <div class="mx-t"><div class="l">Forward 12-month EPS</div><div class="v">$${L.eps.toFixed(2)}</div>${mkBul([chg(91) != null ? `Last 3 months: ${pc1(chg(91))}` : "", chg(365) != null ? `Last 12 months: ${pc1(chg(365))}` : "", `Report of ${F.date}`])}</div>
+      <div class="mx-t"><div class="l">Earnings growth this year</div><div class="v" style="color:${gr[yrs[0]] >= 0 ? "var(--ok)" : "var(--bad)"}">${pc1(gr[yrs[0]])}${arrow(gr[yrs[0]], G.last_year)}</div>${mkBul(t0)}</div>
+      ${yrs[1] ? `<div class="mx-t"><div class="l">Earnings growth next year</div><div class="v" style="color:${gr[yrs[1]] >= 0 ? "var(--ok)" : "var(--bad)"}">${pc1(gr[yrs[1]])}${arrow(gr[yrs[1]], gr[yrs[0]])}</div>${mkBul(t1)}</div>` : ""}
+      ${L.target && L.price ? `<div class="mx-t"><div class="l">Bottom-up target, 12 months ${info("mk-tg", ["Every member's median analyst target, added up into an index level (FactSet)", "Analysts' targets run optimistic"])}</div><div class="v">${Math.round(L.target).toLocaleString("en-US")}</div>${mkBul([`Close used: ${L.price.toLocaleString("en-US")}`, `Upside: ${pc1((L.target / L.price - 1) * 100)}`])}</div>` : ""}
+      <div class="mx-t" style="grid-column:1/-1"><div class="l">Forward P/E vs its averages</div><div class="v">${L.pe.toFixed(1)}×</div><div style="color:${vs != null && vs > 1 ? "var(--bad)" : vs != null && vs < -1 ? "var(--ok)" : "inherit"}">${mkBul([L.pe_5y ? `5-year average: ${L.pe_5y.toFixed(1)}×` : "", L.pe_10y ? `10-year average: ${L.pe_10y.toFixed(1)}×` : "", vs != null ? `${vs > 0 ? "Above" : "Below"} the 10-year average: ${sg(vs, 1)}` : ""])}</div></div>
+    </div></div>`;
+  }
+  const B = M.breadth || {}, S = B.spx || {}, N = B.ndx || {}, fg = M.fg, aa = M.aaii;
+  const bt = [];
+  if (S.above200 != null) bt.push(`<div class="mx-t"><div class="l">Above their 200-day average ${info("mk-b", ["Share of the index's members above their own 200-day (or 50-day) average", "Above 70%: a broad rise; under 40%: most stocks in a downtrend"])}</div><div class="v" style="color:${S.above200 >= 60 ? "var(--ok)" : S.above200 < 40 ? "var(--bad)" : "inherit"}">${S.above200.toFixed(0)}%</div>${mkBul([`S&P 500: ${S.above200.toFixed(0)}%`, N.above200 != null ? `Nasdaq-100: ${N.above200.toFixed(0)}%` : ""])}</div>`);
+  if (S.above50 != null) bt.push(`<div class="mx-t"><div class="l">Above their 50-day average</div><div class="v" style="color:${S.above50 >= 60 ? "var(--ok)" : S.above50 < 40 ? "var(--bad)" : "inherit"}">${S.above50.toFixed(0)}%</div>${mkBul([`S&P 500: ${S.above50.toFixed(0)}%`, N.above50 != null ? `Nasdaq-100: ${N.above50.toFixed(0)}%` : ""])}</div>`);
+  if (S.top10 != null) bt.push(`<div class="mx-t"><div class="l">Weight of the 10 largest</div><div class="v">${S.top10.toFixed(0)}%</div>${mkBul([`S&P 500: ${S.top10.toFixed(0)}%`, N.top10 != null ? `Nasdaq-100: ${N.top10.toFixed(0)}%` : "", (S.top10_names || []).join(", ")])}</div>`);
+  if (fg) bt.push(`<div class="mx-t"><div class="l">Fear & Greed (CNN) ${info("mk-fg", ["CNN's index, 0 to 100, from seven market signals", "Under 25 extreme fear, over 75 extreme greed: often read as contrarian"])}</div><div class="v" style="color:${fg.score < 45 ? "var(--bad)" : fg.score > 55 ? "var(--ok)" : "inherit"}">${fg.score.toFixed(0)} ${fgWord(fg.score).toUpperCase()}</div>${mkBul([["A week ago", "week"], ["A month ago", "month"], ["A year ago", "year"]].filter(([, k]) => fg[k] != null).map(([n, k]) => `${n}: ${fg[k].toFixed(0)} (${fgWord(fg[k])})`))}</div>`);
+  if (aa) bt.push(`<div class="mx-t"><div class="l">AAII investor survey</div><div class="v" style="color:${aa.spread > 0 ? "var(--ok)" : "var(--bad)"}">${sg(aa.spread, 0)} pts</div>${mkBul([`Bullish: ${aa.bull.toFixed(1)}% (average 37.5%)`, `Neutral: ${aa.neutral.toFixed(1)}% (average 31.5%)`, `Bearish: ${aa.bear.toFixed(1)}% (average 31%)`, `Week of ${aa.date}`])}</div>`);
+  if (bt.length) h += `<div class="card"><div class="h">Breadth and sentiment</div><div class="mx-tiles">${bt.join("")}</div></div>`;
+  if (fg && (fg.history || []).length) h += mxChart("mk-fgc", "Fear & Greed, last 12 months", {"Fear & Greed": fg.history}, 50, {unit: "", digits: 0, freq: "w", refLabel: "neutral 50", note: `Now ${fg.score.toFixed(0)}: ${fgWord(fg.score)}`});
+  h += `<p class="note" style="text-align:center">From the PC's last Sync (${esc(M.when || "")}).<br>Sources: Yahoo Finance (prices, members' quotes), State Street and Invesco (index members), FactSet Earnings Insight (for your own use), CNN, AAII.</p>`;
+  return h;
+}
+
 function method() {
   const g = D ? D.grades : [];
   return `<div class="card"><div class="h">What Tarsier does</div>
@@ -2266,7 +2397,7 @@ function route() {
   const h = location.hash || "#/";
   const m = h.match(/^#\/c\/([A-Z0-9.\-]+)(?:\/(\w+))?/i);
   $("#hd").classList.toggle("has-back", !!m);
-  ["n-w", "n-c", "n-p", "n-x", "n-n", "n-m", "n-s"].forEach(id => $("#" + id).classList.remove("on"));
+  ["n-w", "n-c", "n-p", "n-x", "n-k", "n-n", "n-m", "n-s"].forEach(id => $("#" + id).classList.remove("on"));
   let html;
   if (h.startsWith("#/settings")) { html = settingsPage(); $("#n-s").classList.add("on"); }
   else if (h.startsWith("#/news")) { html = newsPage(); $("#n-n").classList.add("on"); }
@@ -2277,6 +2408,7 @@ function route() {
   else if (h.startsWith("#/method")) { html = method(); $("#n-m").classList.add("on"); }
   else if (h.startsWith("#/settings")) { html = settingsPage(); $("#n-s").classList.add("on"); }
   else if (h.startsWith("#/macro")) { html = macroPage(); $("#n-x").classList.add("on"); }
+  else if (h.startsWith("#/markets")) { html = marketsPage(); $("#n-k").classList.add("on"); }
   else if (h.startsWith("#/news")) { html = newsPage(); $("#n-n").classList.add("on"); }
   else { html = research(); $("#n-w").classList.add("on"); }
   // redraws on the same page (an ⓘ, a sort, prices arriving) keep you where you are;
