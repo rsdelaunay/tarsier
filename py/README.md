@@ -9,3 +9,6 @@ The phone grades a company with the same Python code as the PC, run in the brows
 
 When the engine changes on the PC, rebuild `engine.zip` and update it here through a pull request,
 so the phone and the PC keep giving the same grade.
+
+Since Dec 2026 the zip also carries `zones.py` (the monthly DCA zones and position building), `listing.py`
+(the company's currency and the ticker you trade) and `market.py` (exchange rates).
