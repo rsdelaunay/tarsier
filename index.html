@@ -1023,8 +1023,9 @@ function entryCard(c) {
   if (r && r.fv != (v.fair_value || null) && !ENTBUSY[t]) setTimeout(() => entGo(t), 0);     // the projection moved the fair value
   if (!r && !ENTBUSY[t] && !ENTMSG[t]) setTimeout(() => entGo(t), 0);
   const help = tipPts("en-" + t, ["The fundamentals decide IF you buy (below the fair value); this tab helps with WHEN and HOW MUCH",
-    "Below the fair value: Buy zone (uptrend, not stretched) · Extended · Accumulate (no clear trend) · Downtrend",
-    "Above it: Wait (you hold it: do not add) or Starter only (you hold none: one half-size batch at most); the rest only at support levels under the fair value",
+    "Below the fair value: Uptrend (not stretched) · Extended · Accumulate (no clear trend) · Downtrend",
+    "Above it: Wait. No buying over the fair value, not even a first batch; trims only over it",
+    "Monthly DCA zone: 4× Deep value · 3× Strong add · 2× Add more · 1× Regular buy (all under the fair value) · Hold · Trim a little · Trim. It sets the first batch (40–60% of the position) and the months for the rest (6 to 2)",
     "Light green boxes: high-volume zones of the period shown (where most shares changed hands): they tend to hold as support or resistance; the darkest is the busiest",
     "Prices: Yahoo Finance, 10 years daily, through the relay. The same rules as the PC (6 · Entry & sizing)"]);
   const head = `<div class="card"><div class="h">Entry & sizing ${help}</div>`;
@@ -1033,9 +1034,10 @@ function entryCard(c) {
   let h = head + `<div style="text-align:center"><div style="display:inline-block;background:${ENT_COL[r.state] || "#6B7785"};color:#fff;font-weight:800;font-size:20px;padding:6px 16px;border-radius:6px">${esc(r.label)}</div>
       <div class="small" style="font-weight:700;margin-top:6px">${esc(r.meaning)}</div>
       ${r.fv ? `<div style="margin-top:8px"><span style="background:${d >= 0 ? "#1E7B34" : "#B3261E"};color:#fff;font-weight:800;padding:3px 10px;border-radius:4px">${(-d * 100 >= 0 ? "+" : "") + (-d * 100).toFixed(0)}% vs fair value</span></div>
-        <div class="tiny muted" style="margin-top:4px">price ${usd(r.price)} (${esc(r.date)}) · fair value ${usd(r.fv)} · ${d >= 0 ? "below it: worth buying" : "above it: no buying (a first small batch at most)"}</div>`
+        <div class="tiny muted" style="margin-top:4px">price ${usd(r.price)} (${esc(r.date)}) · fair value ${usd(r.fv)} · ${d >= 0 ? "below it: worth buying" : "above it: no buying"}</div>`
         : `<div class="tiny muted" style="margin-top:6px">No fair value yet: open Projections</div>`}
       <button class="pbtn" ${ENTBUSY[t] ? "disabled" : ""} onclick="entGo('${t}', true)">${ENTBUSY[t] ? "Working…" : "↻ Update"}</button></div></div>`;
+  h += zoneCard(t, r);
   h += `<div class="card"><div class="h">Price and support levels</div>
     <div class="tiny" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px"><span>— price</span><span style="color:#7C3AED">— EMA 200</span><span style="color:#D97706">- - EMA 50</span><span style="color:#1E7B34">- - fair value</span><span style="color:#1E7B34;font-weight:700">BUY n: the plan's levels</span><span style="color:#7FBF8E">▬ high-volume zones</span><span style="color:#38BDF8">— SMA 20</span><span style="color:#94A3B8">— Bollinger</span><span style="color:#B3261E">- - R: resistance</span></div>
     <div class="ctabs" style="position:static;padding:0 0 4px">${["3M", "6M", "1Y", "2Y"].map(s => `<button class="${s == ENTSPAN ? "on" : ""}" onclick="entSpan('${s}')">${s}</button>`).join("")}</div>
@@ -1058,9 +1060,73 @@ function entryCard(c) {
     ${r.plan.pace ? `<p class="tiny" style="color:${d != null && d < 0 ? "var(--bad)" : "inherit"}">${esc(r.plan.pace)}</p>` : ""}
     ${r.plan.note ? `<p class="note">${esc(r.plan.note)}</p>` : ""}
     ${r.plan.steps.length ? `<table class="nums"><tr><th>#</th><th>When</th><th>Amount</th><th>Shares</th></tr>${r.plan.steps.map(s => `<tr${s.step == 1 ? ' style="font-weight:700"' : ""}>
-      <td>${s.step}</td><td style="text-align:left">${esc(s.when)}<div class="tiny muted">${esc(s.why)}</div></td><td>${cur}${n0(s.amount)}</td><td>${s.why.startsWith("time") ? "~" : ""}${n0(s.shares)}</td></tr>`).join("")}</table>` : `<p class="small muted">Nothing to buy.</p>`}
+      <td>${s.step}</td><td style="text-align:left">${esc(s.when)}<div class="tiny muted">${esc(s.why)}</div></td><td>${cur}${n0(s.amount)}</td><td>${s.why.startsWith("time") || r.plan.zone_plan ? "~" : ""}${n0(s.shares)}</td></tr>`).join("")}</table>` : `<p class="small muted">Nothing to buy.</p>`}
     <p class="tiny muted">Whole shares, rounded down. A guide, not a forecast: the method check is on the PC (Settings).</p></div>`;
   return h;
+}
+
+// ---------- the monthly DCA zone (zones.py on the PC): fair value first, the monthly chart second ----------
+function zoneCard(t, r) {
+  const Z = r.zone; if (!Z) return "";
+  const x = r.ctx, cur = x.cur, zs = Z.zones, k = Z.zone, me = zs[k], n0 = v => Math.round(v).toLocaleString("en-US");
+  const tiles = Z.order.map(kk => { const q = zs[kk], on = kk == k;
+    return `<div style="flex:1;min-width:0;border-top:5px solid ${kk == "hold" ? "#D5DCE6" : q.colour};background:${on ? q.colour : "#F3F5F8"};color:${on ? q.ink : "var(--muted)"};
+      font:700 9px system-ui;text-align:center;padding:4px 1px;border-radius:3px;${on ? "outline:2px solid var(--navy)" : ""}">${esc(q.label).replace(" ", "<br>")}</div>`; }).join("");
+  let money;
+  if (!Z.buy.includes(k)) money = "This month: no buying in this zone (a position being built pauses).";
+  else if (!Z.amount) money = `At the weight you want (${(x.target * 100).toFixed(0)}%): nothing more to buy.`;
+  else money = `This month: ${cur}${n0(Z.amount)} — ` + (Z.kind == "first" ? `the first batch, ${Math.round(Z.first[k] * 100)}% of a ${(x.target * 100).toFixed(0)}% position` : `the monthly instalment towards ${(x.target * 100).toFixed(0)}%`)
+    + (Z.togo ? `, then about ${Z.togo} more month${Z.togo != 1 ? "s" : ""}.` : ", and it is done.");
+  const help = tipPts("zn-" + t, ["How much of the month's money this company should get: the fair value first, the monthly chart second",
+    "4× Deep value: 30%+ under the fair value and the chart has capitulated (monthly RSI 35 or less, or 20%+ under the 20-month average) · 3× Strong add: 30%+ under it, or 10%+ with a capitulated chart · 2× Add more: 10–30% under it · 1× Regular buy: 0–10% under it · a hot chart (RSI 70+, or 35%+ over the average) takes one step off",
+    "Hold: above the fair value (or no fair value yet) · Trim a little / Trim: well over the fair value with a hot / overheated chart. Never a trim under the fair value",
+    `Building a position (under the weight you want): first batch 40 / 50 / 55 / 60% for 1× / 2× / 3× / 4× (none held), the rest over 6 / 5 / 4 / 2 months, read again each month; at most ${Z.max} companies at a time, besides the cash`,
+    "The bars: monthly, coloured by each month's zone. Past months use the price against its own long-run trend in place of the fair value (no look-ahead); this month uses the projection's. A dot under a bar: the month touched a stronger zone at its low",
+    "Decision support, not advice: you make every decision"]);
+  return `<div class="card"><div class="h">Monthly DCA zone ${help}</div>
+    <div style="display:flex;gap:3px;margin:4px 0 10px">${tiles}</div>
+    <div style="display:inline-block;background:${me.colour};color:${me.ink};font-weight:800;font-size:19px;padding:4px 12px;border-radius:6px;${k == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(me.label)}</div>
+    <div class="small" style="font-weight:700;margin-top:6px">${esc(me.meaning)}</div>
+    <div class="tiny muted" style="margin-top:4px">Why: ${Z.why.map(esc).join(" · ")}.</div>
+    <div class="small" style="font-weight:700;color:var(--navy);margin-top:6px">${esc(money)}</div>
+    ${zoneChart(Z, r.fv)}
+    <p class="tiny muted">Past bars: price against its own long-run trend (no look-ahead) in place of the fair value; this month (${esc(Z.month)}): ${r.fv ? "the projection's fair value" : "no fair value yet, so Hold"}. Tap a bar.</p></div>`;
+}
+let ZHOV = null;
+function zoneChart(Z, fv) {
+  const B = Z.bars; if (!B || !B.length) return "";
+  const W = 400, H = 210, L = 4, R = 46, T = 14, BT = 16, n = B.length, step = (W - L - R) / n, bw = Math.max(1, step * 0.62);
+  let lo = Math.min(...B.map(b => b.l)), hi = Math.max(...B.map(b => b.h));
+  if (fv && fv >= lo * 0.8 && fv <= hi * 1.25) { lo = Math.min(lo, fv); hi = Math.max(hi, fv); }
+  const lg = lo > 0 && hi / lo > 4, f = v => lg ? Math.log(v) : v;
+  let fl = f(lo), fh = f(hi); const pad = (fh - fl) * 0.05 || 1; fl -= pad; fh += pad;
+  const Y = v => T + (fh - f(v)) / (fh - fl) * (H - T - BT), col = kk => Z.zones[kk].colour;
+  let s = `<rect width="${W}" height="${H}" fill="#161B24" rx="6"/>`;
+  for (let g = 0; g < 5; g++) { const fv_ = fl + (fh - fl) * g / 4, v = lg ? Math.exp(fv_) : fv_, y = Y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2A3140"/><text x="${W - R + 4}" y="${(y + 3).toFixed(1)}" class="zx">${v >= 100 ? v.toFixed(0) : v.toFixed(2)}</text>`; }
+  B.forEach((b, i) => { const x = L + step * (i + 0.5), c = col(b.z), y1 = Y(Math.max(b.o, b.c)), y2 = Math.max(Y(Math.min(b.o, b.c)), y1 + 1);
+    s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(b.h).toFixed(1)}" y2="${Y(b.l).toFixed(1)}" stroke="${c}"/>`
+      + `<rect x="${(x - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}" fill="${b.c >= b.o ? "#161B24" : c}" stroke="${c}" stroke-width="0.8"/>`;
+    if (b.t) s += `<circle cx="${x.toFixed(1)}" cy="${(Y(b.l) + 5).toFixed(1)}" r="1.8" fill="${col(b.t)}"/>`;
+    if (b.m.endsWith("-01") && (n <= 60 || +b.m.slice(0, 4) % 2 == 0)) s += `<text x="${x.toFixed(1)}" y="${H - 4}" class="zx" text-anchor="middle">${b.m.slice(0, 4)}</text>`; });
+  const last = B[B.length - 1], yp = Y(last.c);
+  if (fv && fv >= lo && fv <= hi) { const y = Y(fv), ly = Math.abs(y - yp) >= 11 ? y : (y < yp ? yp - 11 : yp + 11);
+    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#6FD31C" stroke-dasharray="4 3"/><text x="${W - R + 4}" y="${(ly + 3).toFixed(1)}" class="zx" style="fill:#6FD31C;font-weight:700">FV ${fv.toFixed(2)}</text>`; }
+  s += `<line x1="${L}" x2="${W - R}" y1="${yp.toFixed(1)}" y2="${yp.toFixed(1)}" stroke="${col(Z.zone)}" stroke-dasharray="1 3"/>
+    <rect x="${W - R + 1}" y="${(yp - 7).toFixed(1)}" width="${R - 3}" height="13" rx="2" fill="${col(Z.zone)}"/><text x="${W - R + 4}" y="${(yp + 3).toFixed(1)}" class="zx" style="fill:${Z.zones[Z.zone].ink};font-weight:700">${last.c.toFixed(2)}</text>
+    <text x="${L + 4}" y="${T - 3}" class="zx">Monthly · ${lg ? "log scale · " : ""}${B[0].m} to ${last.m}</text>`;
+  ZHOV = {Z, L, step, n};
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="margin-top:8px;touch-action:pan-y" onpointerdown="zoneHover(evt)" onpointermove="zoneHover(evt)" onpointerleave="zoneHover(null)">
+    <style>.zx{font:8px system-ui;fill:#8C96A8}</style>${s}<g id="zhov"></g></svg>`;
+}
+function zoneHover(e) {
+  const g = document.getElementById("zhov"); if (!g || !ZHOV) return; if (!e) { g.innerHTML = ""; return; }
+  const svg = g.ownerSVGElement, pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const p = pt.matrixTransform(svg.getScreenCTM().inverse()), H = ZHOV;
+  const i = Math.max(0, Math.min(H.n - 1, Math.floor((p.x - H.L) / H.step))), b = H.Z.bars[i], x = H.L + H.step * (i + 0.5);
+  const txt = `${b.m} · ${H.Z.zones[b.z].label} · ${b.c.toFixed(2)}` + (b.t ? ` · touched ${H.Z.zones[b.t].label}` : "");
+  const tx = Math.min(Math.max(x, 90), 260);
+  g.innerHTML = `<line x1="${x}" x2="${x}" y1="0" y2="210" stroke="#55607A"/><rect x="${tx - 88}" y="22" width="176" height="15" rx="3" fill="#2A3140" stroke="#55607A"/><text x="${tx}" y="32" text-anchor="middle" style="font:8px system-ui;fill:#fff">${esc(txt)}</text>`;
 }
 
 function anchorLine(v, alt) {
@@ -1138,6 +1204,7 @@ function valuationCard(c, v, q) {
         ${riskBox((v.holder_risks || []).filter(x => !(q.holder_risks || []).some(y => y.head == x.head)), "Before trusting it")}</div>`;
     }
     const yrs = v.target_years, ms = v.methods || [];
+    const sym = v.sym || "$", usd = x => x == null ? "—" : sym + x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
     const pc = ms.find(m => m.current), sug = ms.find(m => m.suggested);
     const M = ms.find(m => m.code == MPICK[c.ticker]) || pc;          // the method shown: picked here, else the PC's
     const alt = M && pc && M.code != pc.code;
@@ -1158,7 +1225,7 @@ function valuationCard(c, v, q) {
     const mos = `<div class="mos">Margin of safety <input class="pin${((PEDIT[c.ticker] || {}).settings || {}).margin_of_safety != null ? " typed" : ""}" inputmode="decimal" value="${v.margin_of_safety}" onchange="pSet('${c.ticker}','margin_of_safety',this.value)"> % <span class="tiny muted">(10 at least)</span></div>`;
     return `<div class="card">
       <div class="hero2"><div class="k">PRICE TARGET · END ${esc(yrs[0])}</div>
-        <div><span class="big">${wt[0] == null ? "—" : "$" + Math.round(wt[0]).toLocaleString("en-US")}</span><span class="pc ${cls(g0)}">${g0 == null ? "" : pct(g0, 1)}</span></div>
+        <div><span class="big">${wt[0] == null ? "—" : sym + Math.round(wt[0]).toLocaleString("en-US")}</span><span class="pc ${cls(g0)}">${g0 == null ? "" : pct(g0, 1)}</span></div>
         <div class="tiny muted">weighted over the three scenarios · today's price ${usd(v.price)}${v.price_source ? " (" + esc(v.price_source) + ")" : ""}</div></div>
       ${picker}
       <div class="h" style="margin-top:8px">Fair value today · after the ${v.margin_of_safety}% margin of safety</div>
@@ -1171,7 +1238,7 @@ function valuationCard(c, v, q) {
       ${v.burning && v.fcf_path ? pointers([v.fcf_path.head].concat(v.fcf_path.lines || []), "Path to positive free cash flow") : ""}
       ${mos}
       <table class="tgy"><tr><th>Targets · weighted</th>${yrs.map(y => `<th>End ${esc(y.replace("FY", "").replace("E", ""))}</th>`).join("")}</tr>
-        <tr><td>Target</td>${wt.map(x => `<td><b>${x == null ? "—" : "$" + Math.round(x).toLocaleString("en-US")}</b></td>`).join("")}</tr>
+        <tr><td>Target</td>${wt.map(x => `<td><b>${x == null ? "—" : sym + Math.round(x).toLocaleString("en-US")}</b></td>`).join("")}</tr>
         <tr><td>vs today</td>${wt.map(x => { const g = vsP(x); return `<td class="${cls(g)}">${g == null ? "—" : pct(g, 1)}</td>`; }).join("")}</tr>
         ${alt ? "" : `<tr><td>a year</td>${(v.weighted_ret || []).map(x => `<td class="${cls(x)}">${x == null ? "—" : pct(x, 1) + "/yr"}</td>`).join("")}</tr>`}</table>
       <table><tr><th>Price target ${ng ? `<span class="ngtag">· non-GAAP EPS</span> ${tipI("ng-" + c.ticker, "With an analyst consensus, P/E is applied to non-GAAP (adjusted) EPS, as the market quotes it. Non-GAAP leaves out stock pay and the amortisation of acquired intangibles, after tax. Stock pay is a real cost (dilution): the GAAP row shows the price without that help.")}` : ""}</th>${yrs.map(y => `<th>${esc(y.replace("FY", "").replace("E", ""))}</th>`).join("")}</tr>
@@ -1182,6 +1249,8 @@ function valuationCard(c, v, q) {
       ${anchorLine(v, alt)}
       ${consensusBox(v)}
       ${driversBox(c, v, alt ? M.drivers : v.drivers, M)}
+      ${(v.notes || []).length ? `<div class="warn" style="margin:10px 0 0;background:#FFF4F2"><div class="wh" style="color:var(--bad)">⚠ Check these · ${v.notes.length}</div><ul>${v.notes.map((x, i) => `<li><i class="hi"></i><span><b>${i + 1}.</b> ${esc(x)}</span></li>`).join("")}</ul></div>` : ""}
+      ${(v.adj_gap || []).length ? `<div class="drv" style="background:#F6F3FF"><div class="dh"><b style="color:#6250d6">Why adjusted EPS sits above GAAP EPS</b></div>${v.adj_gap.map(([a, b], i) => `<p class="tiny" style="margin:4px 0;white-space:pre-line"><b>${i + 1}. ${esc(a)}:</b> ${esc(b)}</p>`).join("")}</div>` : ""}
       ${riskBox(risks, "Before trusting the target")}
       ${alt ? `<p class="note">The points below explain the PC's method (${esc(pc.short)}).</p>` : ""}
       ${v.how_points && v.how_points.length ? pointers(v.how_points, "From target to fair value") : ""}
@@ -1382,7 +1451,9 @@ function pEdit(t, s, key, fy, raw, pct_) {
   const e = PEDIT[t] = PEDIT[t] || {settings: {}, scen: {}};
   e.scen[s] = e.scen[s] || {}; e.scen[s][key] = e.scen[s][key] || {};
   if (x === "") delete e.scen[s][key][fy];                       // empty: back to Tarsier's number
-  else { const n = parseFloat(x); if (!isFinite(n)) return route(); e.scen[s][key][fy] = pct_ ? n / 100 : n; }
+  else { const n = parseFloat(x); if (!isFinite(n)) return route(); e.scen[s][key][fy] = pct_ ? n / 100 : n;
+    const TRIO = ["net_margin", "eps_growth", "eps_adj"];          // one of them a year, as on the PC
+    if (TRIO.includes(key)) for (const k2 of TRIO) if (k2 != key) { e.scen[s][k2] = e.scen[s][k2] || {}; e.scen[s][k2][fy] = null; } }
   if (!Object.keys(e.scen[s][key]).length) delete e.scen[s][key];
   if (!Object.keys(e.scen[s]).length) delete e.scen[s];
   LS.set("tarsier.edits", PEDIT);
@@ -1409,7 +1480,7 @@ function consensusBox(v) {
 }
 function driversBox(c, v, d, M) {
   if (!d || !d.scen) return "";
-  const t = c.ticker, s = PSC[t] || "base", D = d.scen[s], fys = d.labels.map(l => parseInt(l.slice(2, 6)));
+  const t = c.ticker, s = PSC[t] || "base", D = d.scen[s], fys = d.labels.map(l => parseInt(l.slice(2, 6))), sym = v.sym || "$";
   const yl = d.labels.map(l => "'" + l.slice(4, 6));
   const canEdit = !!(c.valuation && c.valuation.engine);
   const PCTS = Array.from({length: 31}, (_, i) => -50 + i * 5);     // −50% … 100%, every 5
@@ -1435,11 +1506,15 @@ function driversBox(c, v, d, M) {
       <span class="ptabs">${["bear", "base", "bull"].map(x => `<button class="${x == s ? "on" : ""}" onclick="pTab('${t}','${x}')">${x[0].toUpperCase() + x.slice(1)} ${v.weights[x]}%</button>`).join("")}</span></div>
     <table class="pt"><tr><th></th>${yl.map((y, i) => `<th class="${nf[i] ? "nf" : ""}">${y}${nf[i] ? "<br><span class=\"tiny\">no fcst</span>" : ""}</th>`).join("")}</tr>
       ${row("Revenue growth", "rev_growth", true, all)}
-      <tr class="calc"><td>Revenue $B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>
+      <tr class="calc"><td>Revenue ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>
       ${row("EPS growth", "eps_growth", true, all)}
-      <tr class="calc"><td>EPS</td>${D.eps.map(x => `<td>${x == null ? "—" : "$" + x.toFixed(2)}</td>`).join("")}</tr>
+      <tr class="calc"><td>EPS</td>${D.eps.map(x => `<td>${x == null ? "—" : sym + x.toFixed(2)}</td>`).join("")}</tr>
+      ${D.eps_adj ? `<tr><td>Adj. EPS target ${tipI("ea-" + t, "Management's or your adjusted (non-GAAP) EPS for a year, e.g. from guidance. Type it in a later year only and Tarsier fills the years before it on the way. It replaces the EPS growth typed in that year (one or the other). The model's adjusted EPS is the row below.")}</td>${fys.map((_, y) => `<td>${canEdit
+        ? `<input class="pin${D.eps_adj_typed[y] ? " typed" : ""}" inputmode="decimal" value="${D.eps_adj[y] == null ? "" : D.eps_adj[y]}" placeholder="—" onchange="pEdit('${t}','${s}','eps_adj',${fys[y]},this.value,false)">`
+        : (D.eps_adj[y] == null ? "—" : sym + D.eps_adj[y].toFixed(2))}</td>`).join("")}</tr>
+      <tr class="calc"><td>Adj. EPS</td>${(D.adj_eps || []).map(x => `<td>${x == null ? "—" : sym + x.toFixed(2)}</td>`).join("")}</tr>` : ""}
       ${row(`${esc(basis || "Multiple")} ×`, "multiple", false, tg)}
-      <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? "$" + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
+      <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? sym + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
     </table>
     ${PBUSY[t] ? `<p class="note">${esc(PBUSY[t])}</p>` : ""}${PERR[t] ? `<p class="note" style="color:var(--bad)">${esc(PERR[t])}</p>` : ""}
     ${edited ? `<button class="pbtn" onclick="pReset('${t}')">↺ Back to Tarsier's projection</button>` : ""}</div>`;
@@ -1500,6 +1575,14 @@ function moRate(cur, base) {   // units of cur per 1 base, or null
   if (code == base) return f;
   const x = FXR[base + code]; return x ? x.rate * f : null;
 }
+function zInst(BR, k, tv, held) {   // zones.instalment: [amount, "first"|"monthly", months to go]
+  const left = Math.max(0, tv - held);
+  if (!BR.buy.includes(k) || left <= 0) return [0, null, null];
+  const per0 = tv * (1 - BR.first[k]) / BR.months[k];
+  if (held <= 0) { const amt = Math.min(left, BR.first[k] * tv), rest = left - amt; return [amt, "first", per0 > 0 && rest > 0 ? Math.ceil(rest / per0 - 1e-9) : 0]; }
+  const per = Math.max(per0, left / BR.months[k]), amt = Math.min(left, per);
+  return [amt, "monthly", per > 0 && left - amt > 0 ? Math.ceil((left - amt) / per - 1e-9) : 0];
+}
 function moSplit(p, vals, amount, mk) {
   // the PC's rule, step by step (port_check.allocate): cash to its target, value/dividend while under 10%,
   // then the holdings 20%+ under their 52-week high, then the rest; by conviction, never past a cap; whole shares
@@ -1556,12 +1639,44 @@ function moSplit(p, vals, amount, mk) {
     cands.push({t, bucket: f52 != null && f52 <= -R.discount ? "discounted" : "near", f52, fath: h && !h.missing ? h.from_ath : null,
       close: h && !h.missing ? h.close : null, cur: h ? h.currency : ""});
   }
+  // with the zones (page 6, zones.py): the companies under the weight you want are built, at most N at a time,
+  // strongest zone first: a first batch (none held) or the month's instalment; Hold/Trim pause; the rest stays in cash
+  const ZN = p.zones || {}, BR = p.build, useZ = !!(BR && cands.some(c => ZN[c.t]));
+  let waiting = false;
+  if (useZ) {
+    out.zones = true;
+    const TG = Object.assign({}, p.targets || {}, entTargets());
+    for (const c of cands) {
+      const z = ZN[c.t] || {}, cap = R.caps[conv(c.t) || R.default] || 0.1;
+      c.zone = z.zone || "hold"; c.zknown = !!z.zone; c.zwhy = (z.why || []).filter(w => !w.startsWith("at or past"));
+      c.bucket = "near"; c.tpct = TG[c.t] != null ? TG[c.t] : cap; c.tsrc = TG[c.t] != null ? "page 6" : "conviction cap";
+      c.tv = isF(c.t) ? c.tpct * after : Math.min(c.tpct, cap) * after;
+      rooms[c.t] = Math.min(rooms[c.t], Math.max(0, c.tv - val[c.t]));
+      c.building = c.tv - val[c.t] - (got[c.t] || 0) > Math.max(0.002 * after, 1);
+    }
+    const unk = cands.filter(c => !c.zknown).map(c => c.t);
+    if (unk.length) out.notes.push(`No monthly zone for ${unk.join(", ")} (the PC had no prices for it): no money for them`);
+    const build = cands.filter(c => c.building && BR.buy.includes(c.zone))
+      .sort((a, b) => BR.order.indexOf(a.zone) - BR.order.indexOf(b.zone) || (b.tv - val[b.t]) - (a.tv - val[a.t]));
+    const active = build.slice(0, BR.max), queued = build.slice(BR.max), paused = cands.filter(c => c.building && !BR.buy.includes(c.zone) && c.zknown);
+    for (const c of cands) c.role = active.includes(c) ? "building" : queued.includes(c) ? "queued" : paused.includes(c) ? "paused" : !c.building ? "done" : "";
+    for (const c of active) {
+      const [amt, kind, togo] = zInst(BR, c.zone, c.tv, val[c.t] + (got[c.t] || 0));
+      const take = Math.max(0, Math.min(amt, left, rooms[c.t] - (got[c.t] || 0)));
+      got[c.t] = (got[c.t] || 0) + take; left -= take; c.kind = kind; c.togo = togo;
+    }
+    if (!active.length && left > 0.005) { waiting = true; out.notes.push("Nothing to build this month (no company under the weight you want is under its fair value): the stocks' part waits in cash"); }
+    if (queued.length) out.notes.push(`Already building ${BR.max} companies: ${queued.map(c => c.t).join(", ")} wait their turn`);
+    if (paused.length) out.notes.push(`Paused (over the fair value or no fair value yet): ${paused.map(c => c.t).join(", ")}`);
+    if (active.length && left > 0.005) { waiting = true; out.notes.push(`${Math.round(left).toLocaleString("en-US")} after this month's batches stays in cash for the next months`); }
+  } else
   for (const b of ["discounted", "near"]) left = shareOut(left, cands.filter(c => c.bucket == b && c.f52 != null).map(c => c.t), got);
   // whole shares
   const unit = {}; cands.forEach(c => { const r = moRate(c.cur, base); if (c.close && r) unit[c.t] = c.close / r; });
   const want = Object.assign({}, got), shares = {}, spent = {};
   Object.keys(rooms).forEach(t => { shares[t] = unit[t] ? Math.floor((want[t] || 0) / unit[t]) : 0; spent[t] = unit[t] ? shares[t] * unit[t] : (want[t] || 0); });
-  let loose = Object.values(want).reduce((a, x) => a + x, 0) - Object.values(spent).reduce((a, x) => a + x, 0) + left;
+  const keep = useZ ? left : 0;          // zones: what is not this month's batches stays in cash, untouched
+  let loose = Object.values(want).reduce((a, x) => a + x, 0) - Object.values(spent).reduce((a, x) => a + x, 0) + left - keep;
   const pool = cands.filter(c => unit[c.t] && ((want[c.t] || 0) > 0.005 || c.bucket == "discounted")).map(c => c.t);
   for (const nearest of [true, false]) {
     for (;;) {
@@ -1572,20 +1687,30 @@ function moSplit(p, vals, amount, mk) {
       shares[t]++; spent[t] += unit[t]; loose -= unit[t];
     }
   }
-  out.left = loose;
+  out.left = loose + keep;
   for (const c of cands) {
     c.want = want[c.t] || 0; c.amount = spent[c.t] || 0; c.shares = unit[c.t] ? shares[c.t] : null; c.unit = unit[c.t];
     c.def = Math.min(defGot[c.t] || 0, c.amount);
     const why = [];
     if (c.def > 0.005) why.push(`${Math.round(c.def)} for value/dividend`);
+    if (useZ) {
+      const lab = BR.zones[c.zone].label, tp = `${Math.round(c.tpct * 100)}% (${c.tsrc})`;
+      if (c.role == "building") why.push(`${lab}: ${c.kind == "first" ? `first batch, ${Math.round(BR.first[c.zone] * 100)}% of the position` : "monthly instalment"} · building to ${tp}${c.togo ? `, about ${c.togo} more month${c.togo != 1 ? "s" : ""}` : ", done after this one"}`);
+      else if (c.role == "queued") why.push(`${lab}: waits, ${BR.max} companies already being built`);
+      else if (c.role == "paused") why.push(`${lab}: paused, building to ${tp}${c.zwhy.length ? ": " + c.zwhy[0] : ""}`);
+      else if (c.role == "done") why.push(`at the weight you want, ${tp}: nothing more${BR.buy.includes(c.zone) ? "" : " · " + lab}`);
+      else why.push(lab);
+      if (c.role == "building" && c.shares === 0 && c.want > 0.005) why.push(`one share (${Math.round(c.unit)}) is more than its ${Math.round(c.want)}`);
+    } else
     if (c.amount - c.def > 0.005) why.push(c.bucket == "discounted" ? `${(-c.f52 * 100).toFixed(0)}% under its 52-week high` : "near its high");
     if (!why.length && c.shares === 0 && c.want > 0.005) why.push(`one share (${Math.round(c.unit)}) is more than its ${Math.round(c.want)}`);
     if (!why.length) why.push(rooms[c.t] - c.amount <= 0.005 ? "at its conviction cap" : c.bucket == "near" ? "near its high" : "");
     c.why = why.filter(Boolean).join(" · ");
   }
-  out.lines = cands.sort((a, b) => (a.bucket != "discounted") - (b.bucket != "discounted") || b.amount - a.amount);
+  out.lines = useZ ? cands.sort((a, b) => (b.role == "building") - (a.role == "building") || b.amount - a.amount)
+    : cands.sort((a, b) => (a.bucket != "discounted") - (b.bucket != "discounted") || b.amount - a.amount);
   out.spent = out.to_cash + cands.reduce((a, c) => a + c.amount, 0) + out.ph.reduce((a, x) => a + x.amount, 0);
-  if (out.left > 0.005) out.notes.push(`${Math.round(out.left)} left: no whole share fits it, so it stays in cash`);
+  if (out.left > 0.005 && !waiting) out.notes.push(`${Math.round(out.left)} left: no whole share fits it, so it stays in cash`);
   const noFx = cands.filter(c => c.want > 0.005 && !unit[c.t]).map(c => c.t);
   if (noFx.length) out.notes.push(`No exchange rate for ${noFx.join(", ")}: the amount is shown, not shares`);
   if (skipped.length) out.notes.push(`No price for ${skipped.join(", ")}: left out`);
@@ -1664,13 +1789,15 @@ function monthCard(p) {
     for (const c of o.lines) {
       const s = sym[c.cur] || (c.cur ? c.cur + " " : "");
       const sub = [c.close ? `${s}${c.close.toFixed(2)}` : "", c.f52 != null ? `${(c.f52 * 100).toFixed(1)}% vs 52w high` : "", c.fath != null ? `${(c.fath * 100).toFixed(0)}% vs ATH` : "", c.why].filter(Boolean).join(" · ");
-      rows += row(c.def > 0.005 ? "moy" : "", c.t, esc(sub), c.shares == null ? "" : c.shares, n(c.amount));
+      const zq = o.zones && c.zone ? p.build.zones[c.zone] : null;
+      const chip = zq ? `<span style="display:inline-block;background:${zq.colour};color:${zq.ink};font:700 9px system-ui;padding:1px 5px;border-radius:3px;margin-left:4px;${c.zone == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(zq.label)}</span>` : "";
+      rows += row(c.def > 0.005 ? "moy" : "", c.t, esc(sub), c.shares == null ? "" : c.shares, n(c.amount)).replace(`<b>${esc(c.t)}</b>`, `<b>${esc(c.t)}</b>${chip}`);
     }
     rows += `<tr class="mot"><td><b>Total</b></td><td></td><td class="r"><b>${n(o.spent)}</b></td></tr>`;
     const day = (Object.values(HI).find(h => h && h.day) || {}).day || "";
     body = `<table class="mo"><tr><th>Ticker</th><th class="r">Shares</th><th class="r">Put in ${esc(cur)}</th></tr>${rows}</table>
       ${pointers(o.notes.concat([`Holdings valued live: ${mv.live} by shares × last close (${day}, Yahoo Finance); the rest at the PC's Sync of ${PRIV.saved}`,
-        "Whole shares at the last close, converted at Yahoo's rate. Total never passes the amount"]))}`;
+        "Whole shares at the last close, converted at Yahoo's rate. Total never passes the amount"].concat(o.zones ? ["After the cash: the companies under the weight you want (Entry & sizing's target, else the conviction cap) are built, at most " + p.build.max + " at a time, strongest zone first: a first batch of 40–60% when none is held, then monthly instalments over 6 / 5 / 4 / 2 months (1× / 2× / 3× / 4×). Over the fair value or no fair value yet: paused. Zones as of the PC's Sync"] : [])))}`;
   }
   return `<div class="card"><div class="h" style="display:flex;justify-content:space-between">This month's money
       <span onclick="loadPrivate(true);moFetch(true)" style="cursor:pointer;color:var(--muted);font-size:15px;letter-spacing:0">↻</span></div>
@@ -2381,7 +2508,7 @@ function method() {
         `No sector above ${p(R.sector_max)}; gambles together at most ${p(R.gambles_max)}`,
         `Value and dividend at least ${p(R.defensive_min)}: a counterweight to growth`,
         `A holding graded ${[...new Set(R.weak.map(g => g.replace("-", "−")))].join(", ")} last quarter: re-read the thesis`,
-        `This month's money: cash to its target first, then value/dividend while short, then the holdings 20%+ under their 52-week high; whole shares, never past a cap`]); })()}
+        `This month's money: cash to its target first, then value/dividend while short, then the companies under the weight you want by their monthly DCA zone (first batch, then monthly instalments; at most 3 at a time; never over the fair value); whole shares, never past a cap`]); })()}
     <p class="note">A warning appears when a rule is broken: red is far off, yellow is to watch.</p></div>
   <div class="card"><div class="h">Macro</div>
     ${pointers([
