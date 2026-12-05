@@ -73,8 +73,11 @@ table.pt th:first-child,table.pt td:first-child{text-align:left;width:31%;color:
 table.pt tr.calc td{color:#5B6675}table.pt tr.w td{font-weight:700;border-top:1px solid #EEF1F5}
 .pbtn{margin-top:8px;font:600 12px inherit;font-family:inherit;padding:7px 12px;border-radius:8px;border:1.5px solid #1B2A41;background:#fff;color:#1B2A41}
 select.pin{appearance:none;-webkit-appearance:none;text-align:right;text-align-last:right;padding-right:4px}
-.pin{width:100%;box-sizing:border-box;padding:5px 3px;border:1px solid #E3E7ED;border-radius:6px;background:#FAFBFC;font:inherit;font-size:12px;text-align:right;color:#1B2A41}
-.pin.typed{color:#1F5FD6;font-weight:700;border-color:#9DB9EC;background:#F1F6FF}
+.pin{width:100%;box-sizing:border-box;padding:5px 3px;border:1px solid #E2C064;border-radius:6px;background:#FFFBEC;font:inherit;font-size:12px;text-align:right;color:#5B6675}
+.pin.typed{color:#1437C8;font-weight:700;border-color:#1437C8;background:#EAF0FF}
+.pin:focus{outline:none;border-color:#1B2B44}
+.howto{background:#EFEBFC;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px}.howto b{color:#6250d6}
+.howto .sw{display:inline-block;width:30px;text-align:right;font-size:10.5px;padding:1px 3px;border-radius:4px;margin-right:6px}
 .mpick{display:flex;gap:8px;align-items:center;margin:2px 0 4px;flex-wrap:wrap}
 .mchip{font:700 12px/1 inherit;font-family:inherit;padding:7px 10px;border-radius:999px;border:1.5px solid var(--navy,#1B2A41);background:#fff;color:var(--navy,#1B2A41)}
 .mchip.on{background:#E3F1E6;border-color:#1E7B34;color:#1E7B34}
@@ -217,12 +220,24 @@ tr.w td{font-weight:700}
 .tgy td,.tgy th{padding:4px 6px;font-size:12px;text-align:right;border:none}.tgy td:first-child,.tgy th:first-child{text-align:left;color:var(--muted)}
 .cons td.nf{background:#E9ECF0;color:#9AA5B1}.cons .src{display:block;font-size:9.5px;color:var(--muted);font-weight:400}
 .cons td.nf .src{color:#6250d6}.ngtag{color:#6250d6;font-weight:700}
-table.pt th.nf{color:#6250d6}table.pt td.nf .pin:not(.typed){background:#E9ECF0;color:#6250d6;border-color:#DDE1E7}
+table.pt th.nf{color:#6250d6}table.pt td.nf .pin:not(.typed){background:#F3F0FD;color:#6250d6;border-color:#C6BBF0}
 .mos{display:flex;align-items:center;gap:6px;font-size:12px;margin:6px 0}.mos input{width:60px}
 .vals>div{flex:1;background:var(--soft);border-radius:8px;padding:9px 10px}
 .vals .k{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.5px}
 .vals .v{font-size:20px;font-weight:700}
 .donut{display:flex;gap:14px;align-items:center}
+svg.chart{background:#F7F8FA;border-radius:8px}
+.tiles3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tiles3>div{background:var(--soft);border-radius:10px;padding:8px 9px}
+.tiles3 .k{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.4px}.tiles3 .p{font-size:18px;font-weight:700}.tiles3 .a{font-size:10.5px;color:var(--muted)}
+.wbadge{display:inline-block;cursor:pointer;margin-left:4px;vertical-align:middle}
+.warn li.flash{background:#FFE08A;border-radius:6px}
+.warn li .wb{display:block;font-size:12.5px}
+.pfc{background:#F7F8FA;border-radius:10px;padding:10px 10px 6px}
+.pfb{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.pfb button{border:0;background:none;font:700 12px system-ui;padding:4px 9px;border-radius:7px;color:#1B2A41}
+.pfb button.on{background:#1B2B44;color:#fff}.pfb .r{margin-left:auto}.pfb .r button.on{background:#C9D2DD;color:#1B2A41}
+table.wl{width:100%;border-collapse:collapse;font-size:12px}table.wl td{padding:6px 3px;border-top:1px solid #EEF1F5;vertical-align:top}
+table.hl{width:100%;border-collapse:collapse;font-size:12.5px;border:1px solid #CDD5DF}table.hl th{background:#F1F4F8;color:var(--muted);font-size:10px;text-align:left;padding:6px 5px;border-bottom:2px solid #1B2B44}
+table.hl td{padding:6px 5px;border-top:1px solid #E7EBF0}table.hl td.r,table.hl th.r{text-align:right}
 .donut svg{flex:none}
 .legend{flex:1;font-size:13px}
 .legend div{display:flex;align-items:center;gap:7px;padding:2px 0}
@@ -309,7 +324,7 @@ const gcol = g => g ? `var(--g${g[0]})` : "var(--gN)";
 const scol = s => s == null ? "var(--line)" : s >= 80 ? "var(--ok)" : s >= 60 ? "var(--gold)" : "var(--bad)";
 const BLOCK = {growth:"Growth", profitability:"Profitability", cash:"Cash", balance:"Balance", execution:"Execution"};
 const BCOL = {growth:"#2a78d6", profitability:"#1baf7a", cash:"#eda100", balance:"#6250d6", execution:"#eb6834"};
-const SLOTS = ["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#6250d6"];
+const SLOTS = ["#2a78d6","#eb6834","#1baf7a","#eda100","#e87ba4","#008300","#6250d6","#0e9fb5","#b4457e","#8a6d1e"];
 const money = v => v == null ? "—" : (Math.abs(v) >= 1000 ? `$${(v/1000).toFixed(1)}B` : `$${Math.round(v).toLocaleString("en-US")}M`).replace("$-", "−$");
 const usd = v => v == null ? "—" : "$" + v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const pct = (v, s) => v == null ? "—" : (s && v > 0 ? "+" : "") + v.toFixed(1) + "%";
@@ -904,14 +919,16 @@ function entTargets() { return LS.get("tarsier.entry_targets", {}); }
 function entContext(c) {
   // the portfolio as the plan needs it: the PC's private holdings when unlocked, else the public weights
   const p = D.portfolio || {}, t = c.ticker, out = {total: 100000, held: 0, fx: 1, cur: (PRIV && PRIV.currency) || p.currency || "€", known: false};
-  const pub = (p.holdings || []).find(h => h.t == t);
+  const AL = p.aliases || {}, same = x => x == t || AL[x] == t;          // HY9H counts for SKHY
+  const pubs = (p.holdings || []).filter(h => same(h.t)), pub = pubs.find(h => h.t == t) || pubs[0];
+  out.held_as = pubs.map(h => h.t).filter(x => x != t);
   if (PRIV) {
     const mv = moValues(p), base = CUR_CODE[out.cur] || "EUR";
     out.total = Object.values(mv.val).reduce((a, b) => a + b, 0) || 100000;
-    out.held = mv.val[t] || 0; out.known = true;
+    out.held = Object.entries(mv.val).filter(([k]) => same(k)).reduce((a, [, v]) => a + v, 0); out.known = true;
     const h = HI[t], rate = h && h.currency ? moRate(h.currency, base) : (base == "USD" ? 1 : moRate("USD", base));
     if (rate) out.fx = rate;
-  } else if (pub && pub.w > 0) out.held = pub.w / 100 * out.total;
+  } else if (pubs.length) out.held = pubs.reduce((a, h) => a + h.w, 0) / 100 * out.total;
   const caps = (p.rules && p.rules.caps) || {};
   const tg = entTargets()[t];
   out.target = tg != null ? tg : (pub && caps[pub.conviction]) || caps[(p.rules || {}).default] || 0.10;
@@ -996,7 +1013,7 @@ function entChart(t, r) {
   let lastM = null;
   xs.forEach(i => { const m = C.d[i].slice(0, 7); if (m != lastM && C.d[i].slice(8) <= "07") { if (X(i) > 18 && (n <= 130 || +m.slice(5) % (n > 300 ? 3 : 2) == 1)) s += `<text x="${X(i).toFixed(1)}" y="${H - 3}" class="ax" text-anchor="middle">${new Date(C.d[i] + "T12:00:00").toLocaleDateString("en-GB", {month: "short"})}${m.slice(5) == "01" ? " " + m.slice(2, 4) : ""}</text>`; lastM = m; } });
   ENTGEO = {t, i0, n: C.c.length, PW, L, X, Y, vb, VH, top: T, bot: dt + DH};
-  return `<div class="ent-chart"><svg id="entsvg" viewBox="0 0 ${W} ${H}" width="100%" style="touch-action:pan-y" onpointermove="entHover(evt)" onpointerdown="entHover(evt)" onpointerleave="entHover(null)">
+  return `<div class="ent-chart"><svg id="entsvg" class="chart" viewBox="0 0 ${W} ${H}" width="100%" style="touch-action:pan-y" onpointermove="entHover(evt)" onpointerdown="entHover(evt)" onpointerleave="entHover(null)">
     <style>.ax{font:8px system-ui;fill:#6B7785}.lb{font:8px system-ui}</style>${s}<g id="enthov"></g></svg>
     <div id="entinfo" class="tiny" style="min-height:30px;text-align:center;font-weight:700">Touch the chart: date, price, volume, RSI, MACD and the distance to the SMA 50</div></div>`;
 }
@@ -1039,7 +1056,7 @@ function entryCard(c) {
       ${Object.entries(caps).map(([k, w]) => `<button class="pbtn" style="margin:0;${Math.abs(x.target - w) < 1e-6 ? "background:var(--navy);color:#fff" : ""}" onclick="entTarget('${t}', ${w * 100})">${Math.round(w * 100)}%</button>`).join("")}
       <input class="msel" style="width:64px;font-weight:700" inputmode="decimal" placeholder="%" value="${(x.target * 100).toFixed(0)}" onchange="entTarget('${t}', this.value)"> <span class="small">% of the portfolio</span></div>
     <div class="small" style="font-weight:700;margin-top:6px;color:${gap <= Math.max(0.002 * x.total, 1) ? "var(--ok)" : "inherit"}">${x.known
-      ? `Now ${(now * 100).toFixed(1)}% (${cur}${n0(x.held)}) · target ${(x.target * 100).toFixed(0)}%` + (gap <= Math.max(0.002 * x.total, 1) ? ": at the target, nothing more to buy" : ` → ${cur}${n0(gap)} still to build`)
+      ? `Now ${(now * 100).toFixed(1)}% (${cur}${n0(x.held)}${(x.held_as || []).length ? " · held as " + x.held_as.join(", ") : ""}) · target ${(x.target * 100).toFixed(0)}%` + (gap <= Math.max(0.002 * x.total, 1) ? ": at the target, nothing more to buy" : ` → ${cur}${n0(gap)} still to build`)
       : `Target ${(x.target * 100).toFixed(0)}%${x.held ? ` · you hold about ${(now * 100).toFixed(1)}%` : ""} (unlock your holdings in Portfolio for amounts)`}</div>
     <div class="tiny muted">At the target nothing more is bought; under it, the monthly DCA zone below says how much and when.</div></div>`;
   let h = head + expo + `<div style="text-align:center"><div style="display:inline-block;background:${ENT_COL[r.state] || "#6B7785"};color:#fff;font-weight:800;font-size:20px;padding:6px 16px;border-radius:6px">${esc(r.label)}</div>
@@ -1100,24 +1117,24 @@ function zoneChart(Z, fv) {
   if (fv && fv >= lo * 0.8 && fv <= hi * 1.25) { lo = Math.min(lo, fv); hi = Math.max(hi, fv); }
   const lg = lo > 0 && hi / lo > 4, f = v => lg ? Math.log(v) : v;
   let fl = f(lo), fh = f(hi); const pad = (fh - fl) * 0.05 || 1; fl -= pad; fh += pad;
-  const Y = v => T + (fh - f(v)) / (fh - fl) * (H - T - BT), col = kk => Z.zones[kk].colour;
-  let s = `<rect width="${W}" height="${H}" fill="#161B24" rx="6"/>`;
+  const Y = v => T + (fh - f(v)) / (fh - fl) * (H - T - BT), col = kk => kk == "hold" ? "#5B6B82" : Z.zones[kk].colour;
+  let s = `<rect width="${W}" height="${H}" fill="#F7F8FA" rx="6"/>`;
   for (let g = 0; g < 5; g++) { const fv_ = fl + (fh - fl) * g / 4, v = lg ? Math.exp(fv_) : fv_, y = Y(v);
-    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2A3140"/><text x="${W - R + 4}" y="${(y + 3).toFixed(1)}" class="zx">${v >= 100 ? v.toFixed(0) : v.toFixed(2)}</text>`; }
+    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E1E6EC"/><text x="${W - R + 4}" y="${(y + 3).toFixed(1)}" class="zx">${v >= 100 ? v.toFixed(0) : v.toFixed(2)}</text>`; }
   B.forEach((b, i) => { const x = L + step * (i + 0.5), c = col(b.z), y1 = Y(Math.max(b.o, b.c)), y2 = Math.max(Y(Math.min(b.o, b.c)), y1 + 1);
     s += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(b.h).toFixed(1)}" y2="${Y(b.l).toFixed(1)}" stroke="${c}"/>`
-      + `<rect x="${(x - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}" fill="${b.c >= b.o ? "#161B24" : c}" stroke="${c}" stroke-width="0.8"/>`;
+      + `<rect x="${(x - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${(y2 - y1).toFixed(1)}" fill="${b.c >= b.o ? "#F7F8FA" : c}" stroke="${c}" stroke-width="0.8"/>`;
     if (b.t) s += `<circle cx="${x.toFixed(1)}" cy="${(Y(b.l) + 5).toFixed(1)}" r="1.8" fill="${col(b.t)}"/>`;
     if (b.m.endsWith("-01") && (n <= 60 || +b.m.slice(0, 4) % 2 == 0)) s += `<text x="${x.toFixed(1)}" y="${H - 4}" class="zx" text-anchor="middle">${b.m.slice(0, 4)}</text>`; });
   const last = B[B.length - 1], yp = Y(last.c);
   if (fv && fv >= lo && fv <= hi) { const y = Y(fv), ly = Math.abs(y - yp) >= 11 ? y : (y < yp ? yp - 11 : yp + 11);
-    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#6FD31C" stroke-dasharray="4 3"/><text x="${W - R + 4}" y="${(ly + 3).toFixed(1)}" class="zx" style="fill:#6FD31C;font-weight:700">FV ${fv.toFixed(2)}</text>`; }
+    s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#3E9A0B" stroke-dasharray="4 3"/><text x="${W - R + 4}" y="${(ly + 3).toFixed(1)}" class="zx" style="fill:#3E9A0B;font-weight:700">FV ${fv.toFixed(2)}</text>`; }
   s += `<line x1="${L}" x2="${W - R}" y1="${yp.toFixed(1)}" y2="${yp.toFixed(1)}" stroke="${col(Z.zone)}" stroke-dasharray="1 3"/>
-    <rect x="${W - R + 1}" y="${(yp - 7).toFixed(1)}" width="${R - 3}" height="13" rx="2" fill="${col(Z.zone)}"/><text x="${W - R + 4}" y="${(yp + 3).toFixed(1)}" class="zx" style="fill:${Z.zones[Z.zone].ink};font-weight:700">${last.c.toFixed(2)}</text>
+    <rect x="${W - R + 1}" y="${(yp - 7).toFixed(1)}" width="${R - 3}" height="13" rx="2" fill="${col(Z.zone)}"/><text x="${W - R + 4}" y="${(yp + 3).toFixed(1)}" class="zx" style="fill:${Z.zone == "hold" ? "#fff" : Z.zones[Z.zone].ink};font-weight:700">${last.c.toFixed(2)}</text>
     <text x="${L + 4}" y="${T - 3}" class="zx">Monthly · ${lg ? "log scale · " : ""}${B[0].m} to ${last.m}</text>`;
   ZHOV = {Z, L, step, n};
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="margin-top:8px;touch-action:pan-y" onpointerdown="zoneHover(evt)" onpointermove="zoneHover(evt)" onpointerleave="zoneHover(null)">
-    <style>.zx{font:8px system-ui;fill:#8C96A8}</style>${s}<g id="zhov"></g></svg>`;
+    <style>.zx{font:8px system-ui;fill:#6B7785}</style>${s}<g id="zhov"></g></svg>`;
 }
 function zoneHover(e) {
   const g = document.getElementById("zhov"); if (!g || !ZHOV) return; if (!e) { g.innerHTML = ""; return; }
@@ -1176,7 +1193,7 @@ function fundCard(c) {
   html += `<div class="card"><div class="h">Stock fundamentals${F.price ? ` · <span class="muted">${usd(F.price)}</span>` : ""}</div>
     <p class="tiny muted" style="text-align:center;margin:0">${[F.label ? esc(F.label) + " filings" : "", F.n_peers ? "peers: " + F.n_peers : "no peers in the Peer Groups workbook", "updated " + esc(F.asof)].filter(Boolean).join(" · ")}</p>
     <div class="fleg"><span style="color:var(--ok)">● Green: better than the peers' median</span><span style="color:var(--bad)">● Red: worse</span>
-      <span style="color:#6250d6;font-style:italic">Violet rows: estimates from the projection; tap one to review it</span></div></div>`;
+      <span style="color:#6250d6;font-weight:700">● Violet rows: estimates from your projections; Tap to review on page 2</span></div></div>`;
   for (const [name, rows] of F.groups) {
     html += `<div class="card fg"><div class="gh">${esc(name.toUpperCase())}</div>${rows.map(([k, l, v, tone, est, tips]) =>
       `<div class="fr${est ? " est" : ""}"${est ? ` onclick="cTab('${t}','proj')"` : ""}><span class="l">${esc(l)} ${tipI("f-" + t + k, bul(tips))}</span><span class="v ${tone || ""}">${esc(v)}</span></div>`).join("")}</div>`;
@@ -1230,11 +1247,11 @@ function valuationCard(c, v, q) {
       ${picker}
       <div class="h" style="margin-top:8px">Fair value today · after the ${v.margin_of_safety}% margin of safety</div>
       <div class="vals"><div><div class="k">BY MULTIPLE${M ? " · " + esc(M.short) : ""} ${spTip}</div><div class="v">${usd(fv)} <span class="tiny ${cls(up)}">${up == null ? "" : pct(up, 1)}</span></div>
-        <div class="tiny muted">${!alt && v.fair_value_raw != null ? "before the margin: " + usd(v.fair_value_raw) : ""}</div></div>
+        <div class="tiny muted">${!alt && v.fair_value_raw != null ? usd(v.fair_value_raw) + " (before the margin of safety)" : ""}</div></div>
         ${v.burning ? `<div><div class="k">BY FREE CASH FLOW</div><div class="v muted" style="font-size:15px">not used</div>
         <div class="tiny muted">burning cash: ${v.fcf_path && v.fcf_path.year ? "FCF positive in " + esc(v.fcf_path.year) : "FCF not positive at this pace"} (base case)</div></div></div>` :
         `<div><div class="k">BY FREE CASH FLOW</div><div class="v">${usd(v.dcf_value)} <span class="tiny ${cls(v.dcf_upside)}">${v.dcf_upside == null ? "" : pct(v.dcf_upside, 1)}</span></div>
-        <div class="tiny muted">${v.dcf_sbc_value != null ? "after SBC: " + usd(v.dcf_sbc_value) : ""}${v.wacc ? " · WACC " + v.wacc + "%" : ""}</div></div></div>`}
+        <div class="tiny muted">${v.wacc ? "WACC " + v.wacc + "%" : ""}</div></div></div>`}
       ${v.burning && v.fcf_path ? pointers([v.fcf_path.head].concat(v.fcf_path.lines || []), "Path to positive free cash flow") : ""}
       ${mos}
       <table class="tgy"><tr><th>Targets · weighted</th>${yrs.map(y => `<th>End ${esc(y.replace("FY", "").replace("E", ""))}</th>`).join("")}</tr>
@@ -1258,7 +1275,15 @@ function valuationCard(c, v, q) {
         v.reconcile && v.reconcile.length ? `<p class="note">Why the two values differ: ${esc(v.reconcile.join(" "))}</p>` : ""}</div>`;
   }
 
-function donut(items, colour) {
+function wBadge(n) {   // a numbered warning triangle; a tap shows that warning
+  return `<span class="wbadge" onclick="wGo(${n})"><svg width="20" height="18" viewBox="0 0 22 20"><path d="M11 1 21 19H1z" fill="#F5C518" stroke="#B42318" stroke-width="1.5" stroke-linejoin="round"/><text x="11" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="#3D3300" font-family="sans-serif">${n}</text></svg></span>`;
+}
+function wGo(n) {
+  const el = document.getElementById("w-" + n); if (!el) return;
+  el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500);
+}
+function donut(items, colour, o) {
+  o = o || {};
   const R = 52, C = 2 * Math.PI * R;
   let off = 0;
   const arcs = items.map(([n, w]) => {
@@ -1267,7 +1292,11 @@ function donut(items, colour) {
     off += len; return s;
   }).join("");
   return `<div class="donut"><svg width="128" height="128" viewBox="0 0 128 128">${arcs}</svg>
-    <div class="legend">${items.map(([n, w]) => `<div><i style="background:${colour(n)}"></i>${esc(n)}<b>${w.toFixed(1)}%</b></div>`).join("")}</div></div>`;
+    <div class="legend">${(() => { let k = 0; return items.map(([n, w]) => {
+      const lab = o.number ? (n == "CASH" ? "Cash" : n == "Other" ? "Other" : `${++k}. ${n}`) : n;
+      const bs = ((o.refs || {})[o.key + "|" + n] || []).map(wBadge).join("");
+      return `<div><i style="background:${colour(n)}"></i>${esc(lab)}<b>${w.toFixed(1)}%</b>${bs}</div>`; }).join("")
+      + (o.number && k ? `<div class="tiny muted" style="padding-top:4px">${k + (o.folded || 0)} stocks</div>` : ""); })()}</div></div>`;
 }
 
 function fold(list, max = 8) {
@@ -1348,28 +1377,32 @@ function marketCard() {
     <p class="note" style="margin-top:4px">${mkNote ? esc(mkNote) : t ? "Yahoo Finance · " + esc(t.time) : ""}</p></div>`;
 }
 // the same checks as the Warnings box on the PC (port_check.py), on the weights the PC sends
+const DEFENSIVE = ["Consumer Staples", "Health Care", "Utilities"], GROWTHY = ["Information Technology", "Communication Services", "Consumer Discretionary"];
 function portChecks(p, m) {
   const R = p.rules, H = p.holdings || [], out = [], pct = w => Math.round(w * 100) + "%";
-  const add = (level, head, text) => out.push({level, head, text});
+  const add = (level, head, pts, ref) => out.push({level, head, pts, ref});
   const w = h => h.w / 100, cashH = H.find(h => h.t == "CASH"), cash = cashH ? w(cashH) : 0, inv = 1 - cash;
   const isFund = h => h.fund || h.sector == "Diversified (fund)";
   for (const h of H) {
     if (h.t == "CASH" || isFund(h)) continue;
     const cap = R.caps[h.conviction || R.default];
     if (w(h) <= cap + 1e-9) continue;
-    if (h.conviction) add("high", `${h.t} is ${pct(w(h))}`, `above the ${pct(cap)} you allow a ${h.conviction.toLowerCase()} position. Trim ${pct(w(h) - cap)} or move it up a level if your view changed.`);
-    else { const top = R.caps["High conviction"]; add(w(h) > top ? "high" : "medium", `${h.t} is ${pct(w(h))}`, `above ${pct(cap)} with no conviction set. Mark it High conviction (up to ${pct(top)}) on the PC if it is one, otherwise trim.`); }
+    if (h.conviction) add("high", `${h.t} is ${pct(w(h))}`, [`over the ${pct(cap)} of a ${h.conviction.toLowerCase()} position`,
+      h.conviction == "High conviction" ? `hold if your view hasn't changed fundamentally, or trim ${pct(w(h) - cap)}`
+        : `hold, trim ${pct(w(h) - cap)}, or raise its conviction if your view hasn't changed fundamentally`], "ticker|" + h.t);
+    else { const top = R.caps["High conviction"]; add(w(h) > top ? "high" : "medium", `${h.t} is ${pct(w(h))}`, [`over ${pct(cap)}, with no conviction set`,
+      `hold, trim ${pct(w(h) - cap)}, or mark it High conviction (up to ${pct(top)}) if your view hasn't changed fundamentally`], "ticker|" + h.t); }
   }
   const gam = H.filter(h => h.conviction == "Gamble"), gw = gam.reduce((a, h) => a + w(h), 0);
-  if (gw > R.gambles_max) add("medium", `Gambles add up to ${pct(gw)}`, `${gam.length} gambles of up to ${pct(R.caps.Gamble)} each: together above ${pct(R.gambles_max)} of the portfolio.`);
+  if (gw > R.gambles_max) add("medium", `Gambles add up to ${pct(gw)}`, [`${gam.length} gambles, over ${pct(R.gambles_max)} together`, "let one go, or trim them"]);
   const dd = marketDD(m), tgt = cashTarget(dd, R);
-  if (!cashH) add("high", "No cash line", `add a CASH row on the PC with the money not invested: your rule keeps ${pct(R.cash_min)}–${pct(R.cash_max)} in cash.`);
+  if (!cashH) add("high", "No cash line", [`add a CASH row on the PC: your rule keeps ${pct(R.cash_min)}–${pct(R.cash_max)} in cash`]);
   else if (tgt != null) {
-    const where = dd >= 0.005 ? `QQQ and the S&P 500 are ${(dd * 100).toFixed(0)}% below their highs on average` : "QQQ and the S&P 500 are at their highs";
-    if (cash < tgt - R.tolerance) add(cash < R.cash_min ? "high" : "medium", `Cash ${pct(cash)}, target ${pct(tgt)}`, `${where}: keep more cash for the next correction.`);
-    else if (cash > tgt + R.tolerance) add(cash > R.cash_max ? "high" : "medium", `Cash ${pct(cash)}, target ${pct(tgt)}`, `${where}: the market has corrected, time to put cash to work.`);
-  } else if (cash < R.cash_min) add("high", `Cash ${pct(cash)}`, `below your ${pct(R.cash_min)} minimum.`);
-  else if (cash > R.cash_max) add("medium", `Cash ${pct(cash)}`, `above your ${pct(R.cash_max)} maximum.`);
+    const where = dd >= 0.005 ? `markets ${(dd * 100).toFixed(0)}% under their highs` : "markets at their highs";
+    if (cash < tgt - R.tolerance) add(cash < R.cash_min ? "high" : "medium", `Cash ${pct(cash)}, target ${pct(tgt)}`, [where, "keep more cash for the next correction"], "ticker|CASH");
+    else if (cash > tgt + R.tolerance) add(cash > R.cash_max ? "high" : "medium", `Cash ${pct(cash)}, target ${pct(tgt)}`, [where, "the market has corrected: put cash to work"], "ticker|CASH");
+  } else if (cash < R.cash_min) add("high", `Cash ${pct(cash)}`, [`under your ${pct(R.cash_min)} minimum`], "ticker|CASH");
+  else if (cash > R.cash_max) add("medium", `Cash ${pct(cash)}`, [`over your ${pct(R.cash_max)} maximum`], "ticker|CASH");
   if (inv > 0) {
     const sec = {}, sty = {};
     for (const h of H) {
@@ -1377,25 +1410,33 @@ function portChecks(p, m) {
       if (!["Diversified (fund)", "Cash", "Not classified"].includes(h.sector)) sec[h.sector] = (sec[h.sector] || 0) + w(h) / inv;
       sty[h.style] = (sty[h.style] || 0) + w(h) / inv;
     }
-    Object.entries(sec).sort((a, b) => b[1] - a[1]).forEach(([s, x]) => { if (x > R.sector_max)
-      add(x > 0.6 ? "high" : "medium", `${s} is ${pct(x)} of what is invested`, `above ${pct(R.sector_max)} in one sector: one bad cycle hits most of the portfolio.`); });
     const def = (sty.Value || 0) + (sty.Dividend || 0);
-    if (def == 0) add("medium", "No value or dividend stocks", "everything rides on growth: nothing to lean on when growth falls out of favour.");
-    else if (def < R.defensive_min) add("medium", `Value and dividend only ${pct(def)}`, `below ${pct(R.defensive_min)} of what is invested: the portfolio is almost all growth.`);
+    Object.entries(sec).sort((a, b) => b[1] - a[1]).forEach(([s, x]) => { if (x > R.sector_max) {
+      const go = DEFENSIVE.filter(d => (sec[d] || 0) < 0.10 && d != s).slice(0, 3), pts = ["one bad cycle hits most of the portfolio"];
+      if (go.length) pts.push(`build ${GROWTHY.includes(s) || def < R.defensive_min ? "value or dividend" : "quality"} in ${go.join(", ")}`);
+      pts.push("or a broad index ETF (S&P 500)");
+      add(x > 0.6 ? "high" : "medium", `${s} is ${pct(x)} of what is invested`, pts, "sector|" + s); } });
+    if (def == 0) add("medium", "No value or dividend stocks", ["everything rides on growth", `add value or dividend: ${DEFENSIVE.join(", ")}`], "style|Growth");
+    else if (def < R.defensive_min) add("medium", `Value and dividend only ${pct(def)}`, [`under ${pct(R.defensive_min)}: almost all growth`, `build them up, e.g. in ${DEFENSIVE.join(", ")}`], "style|Growth");
   }
+  const stocks = H.filter(h => h.t != "CASH" && !isFund(h));
+  if (stocks.length > 10) add("medium", `${stocks.length} stocks`, ["over 10 is too many to follow well", "the small ones barely move the result", "fold them into your best ideas, or an index ETF"]);
   for (const h of H) { const c = D.companies.find(x => x.ticker == h.t), l = c && c.latest;
-    if (l && !l.unsupported && R.weak.includes(l.grade)) add("medium", `${h.t} graded ${l.grade}`, "last quarter was weak: re-read the thesis."); }
+    if (l && !l.unsupported && R.weak.includes(l.grade)) add("medium", `${h.t} graded ${l.grade}`, ["last quarter was weak", "re-read the thesis"], "ticker|" + h.t); }
   const unk = H.filter(h => h.t != "CASH" && (h.sector == "Not classified" || h.style == "Not classified")).map(h => h.t);
-  if (unk.length) add("medium", "Not classified", `${unk.join(", ")}: choose sector and style on the PC, so the checks above count ${unk.length > 1 ? "them" : "it"}.`);
-  return out.sort((a, b) => (a.level == "high" ? 0 : 1) - (b.level == "high" ? 0 : 1));
+  if (unk.length) add("medium", "Not classified", [`${unk.join(", ")}: choose sector and style on the PC`]);
+  out.sort((a, b) => (a.level == "high" ? 0 : 1) - (b.level == "high" ? 0 : 1));
+  out.forEach((x, i) => x.n = i + 1);
+  return out;
 }
+function warnRefs(ws) { const r = {}; ws.forEach(x => { if (x.ref) (r[x.ref] = r[x.ref] || []).push(x.n); }); return r; }
 const SIGN = `<svg width="24" height="22" viewBox="0 0 26 23"><path d="M13 2 25 21H1z" fill="#F5C518" stroke="#3D3300" stroke-width="2" stroke-linejoin="round"/><text x="13" y="18.5" text-anchor="middle" font-size="12" font-weight="700" fill="#3D3300" font-family="sans-serif">!</text></svg>`;
 function warningsBox(p) {
   if (!p.holdings || !p.rules) return `<div class="card small muted">Warnings appear after the next Sync from the PC.</div>`;
   const ws = portChecks(p, MK || D.market || {});
   if (!ws.length) return `<div class="warn okw"><div class="wh">✓ No warnings: the portfolio follows your rules</div></div>`;
   return `<div class="warn"><div class="wh">${SIGN} Warnings · ${ws.length}</div><ul>${ws.map(x =>
-    `<li><i class="${x.level == "high" ? "hi" : ""}"></i><span><b>${esc(x.head)}</b> · ${esc(x.text)}</span></li>`).join("")}</ul></div>`;
+    `<li id="w-${x.n}">${wBadge(x.n).replace('class="wbadge"', 'class="wbadge" style="margin:0"')}<span><b>${esc(x.head)}</b>${x.pts.map(t => `<span class="wb">· ${esc(t)}</span>`).join("")}</span></li>`).join("")}</ul></div>`;
 }
 
 const MPICK = LS.get("tarsier.method", {});
@@ -1517,7 +1558,15 @@ function driversBox(c, v, d, M) {
       <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? sym + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
     </table>
     ${PBUSY[t] ? `<p class="note">${esc(PBUSY[t])}</p>` : ""}${PERR[t] ? `<p class="note" style="color:var(--bad)">${esc(PERR[t])}</p>` : ""}
-    ${edited ? `<button class="pbtn" onclick="pReset('${t}')">↺ Back to Tarsier's projection</button>` : ""}</div>`;
+    ${edited ? `<button class="pbtn" onclick="pReset('${t}')">↺ Back to Tarsier's projection</button>` : ""}
+    ${canEdit ? `<div class="howto"><b>💡 How to fill this table</b>
+      <div style="margin-top:4px">1. <b style="color:inherit">Revenue growth</b> per year</div>
+      <div>2. <b style="color:inherit">One per year:</b> EPS growth or the adjusted EPS target; the other follows</div>
+      <div>3. <b style="color:inherit">Guidance style:</b> a later year only (e.g. adjusted EPS = ${esc(sym)}35): Tarsier fills the years before</div>
+      <div>4. <b style="color:inherit">Valuation:</b> the method (Suggested or Other methods), the multiple per year, the margin of safety (10% at least)</div>
+      <div style="margin-top:6px"><span class="sw" style="background:#FFFBEC;border:1px solid #E2C064;color:#5B6675">12.0</span>Tarsier's estimate</div>
+      <div><span class="sw" style="background:#F3F0FD;border:1px solid #C6BBF0;color:#6250d6">12.0</span>Tarsier's fade: no analyst forecast that year</div>
+      <div><span class="sw" style="background:#EAF0FF;border:1px solid #1437C8;color:#1437C8;font-weight:700">12.0</span>yours (↺ goes back)</div></div>` : ""}</div>`;
 }
 
 function riskBox(list, title) {
@@ -1805,18 +1854,143 @@ function monthCard(p) {
     <p class="tiny muted" style="margin:4px 0 8px">Stays on this phone. Your holdings come locked from the PC (private passphrase).</p>${body}</div>`;
 }
 
+// ---------- your performance, from the broker's transactions (the PC sends it locked: percentages only) ----------
+function pfDate(iso) { const d = new Date(iso + "T00:00:00Z"); return d.getUTCDate() + " " + d.toLocaleString("en-GB", {month: "short", timeZone: "UTC"}) + (arguments[1] ? " " + d.getUTCFullYear() : ""); }
+function pfWindow(curve, period) {     // perf.window: cut to the period, 0% at its start
+  const t = new Date(), iso = x => x.toISOString().slice(0, 10), back = n => iso(new Date(t.getTime() - n * 864e5));
+  const start = {"1M": back(31), "3M": back(92), "6M": back(183), "YTD": t.getFullYear() + "-01-01", "1Y": back(366), "All": "1990-01-01"}[period];
+  const before = curve.filter(([d]) => d < start), pts = curve.filter(([d]) => d >= start);
+  if (!pts.length) return [];
+  const b = before.length ? before[before.length - 1][1] : pts[0][1];
+  return (before.length ? [[before[before.length - 1][0], 0]] : []).concat(pts.map(([d, v]) => [d, v / b - 1]));
+}
+function pfBars(pts, by) {             // perf.bars: each week's or month's return
+  if (pts.length < 2) return [];
+  const key = d => { const x = new Date(d + "T00:00:00Z"); if (by == "M") return d.slice(0, 7);
+    const th = new Date(x); th.setUTCDate(x.getUTCDate() + 3 - (x.getUTCDay() + 6) % 7); return th.toISOString().slice(0, 10); };
+  const out = []; let prev = pts[0][1], k = null, last = null;
+  for (const [d, r] of pts.slice(1)) { const kk = key(d);
+    if (k != null && kk != k) { out.push([last[0], (1 + last[1]) / (1 + prev) - 1]); prev = last[1]; }
+    k = kk; last = [d, r]; }
+  out.push([last[0], (1 + last[1]) / (1 + prev) - 1]);
+  return out;
+}
+const pc2 = (x, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
+function perfTiles() {
+  const P = PRIV && PRIV.perf;
+  if (!P) return "";
+  const y = pfWindow(P.curve, "YTD"), a = pfWindow(P.curve, "All");
+  const tile = (k, v, sub) => `<div><div class="k">${k}</div><div class="p" style="color:${v == null ? "inherit" : v >= 0 ? "var(--ok)" : "var(--bad)"}">${v == null ? "—" : pc2(v)}</div><div class="a">${sub}</div></div>`;
+  let per = null, yrs = 0;
+  if (a.length) { yrs = (new Date(a[a.length - 1][0]) - new Date(a[0][0])) / (365.25 * 864e5); per = yrs > 0 ? Math.pow(1 + a[a.length - 1][1], 1 / yrs) - 1 : null; }
+  return `<div class="card"><div class="tiles3">
+    ${tile("YTD", y.length ? y[y.length - 1][1] : null, "growth only")}
+    ${tile("SINCE THE START", a.length ? a[a.length - 1][1] : null, a.length ? "since " + pfDate(a[0][0], 1) : "")}
+    ${tile("PER YEAR", per, yrs ? `average, ${yrs.toFixed(1)} years` : "")}</div>
+    <p class="tiny muted" style="margin:6px 0 0">Growth of your shares, time-weighted like a fund: money you add is not a gain. Cash and dividends out. From your ${esc(P.broker)} trades to ${esc(P.to)}.</p></div>`;
+}
+let PFP = LS.get("tarsier.pfp", "YTD"), PFB = LS.get("tarsier.pfb", "W"), PFH = null;
+function pfSet(p, b) { if (p) { PFP = p; LS.set("tarsier.pfp", p); } if (b) { PFB = b; LS.set("tarsier.pfb", b); } route(); }
+function perfCard() {
+  const P = PRIV && PRIV.perf;
+  if (!PRIV) return "";
+  if (!P) return `<div class="card"><div class="h">Performance</div><p class="note">Import your broker's transactions on the PC (Portfolio → Performance), then Sync.</p></div>`;
+  const pts = pfWindow(P.curve, PFP), bars = pfBars(pts, PFB);
+  const UP = "#2E9E1F", DN = "#D92D3A", W = 400, H = 190, L = 4, Rr = 40, T = 8, B = 16;
+  let body = "";
+  if (pts.length > 1) {
+    const vals = pts.map(x => x[1]).concat(bars.map(x => x[1]), [0]); let lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.08 || 0.01; lo -= pad; hi += pad;
+    const n = pts.length, X = i => L + (W - L - Rr) * i / Math.max(n - 1, 1), Y = v => T + (H - T - B) * (hi - v) / (hi - lo), y0 = Y(0);
+    const idx = {}; pts.forEach(([d], i) => idx[d] = i);
+    let g = "";
+    [hi - pad, lo + pad].forEach(v => g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#E1E6EC"/><text x="${W - 2}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end" class="pfx">${pc2(v, 0)}</text>`);
+    for (let i = 0; i < n - 1; i++) { const a = pts[i][1], b = pts[i + 1][1];
+      g += `<path d="M${X(i).toFixed(1)} ${y0.toFixed(1)}L${X(i).toFixed(1)} ${Y(a).toFixed(1)}L${X(i + 1).toFixed(1)} ${Y(b).toFixed(1)}L${X(i + 1).toFixed(1)} ${y0.toFixed(1)}Z" fill="${a + b >= 0 ? "#E2F2DC" : "#F9E2E3"}"/>`; }
+    const bw = Math.max(2, Math.min(14, (W - L - Rr) / Math.max(bars.length, 1) * 0.6));
+    for (const [d, v] of bars) { const x = X(idx[d] != null ? idx[d] : n - 1) - bw / 2;
+      g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0, Y(v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(Y(v) - y0).toFixed(1)}" fill="${v >= 0 ? "#93CF81" : "#EFA0A4"}"/>`; }
+    g += `<line x1="${L}" x2="${W - Rr}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="#8A96A3" stroke-dasharray="3 3"/>`;
+    for (let i = 0; i < n - 1; i++) { const a = pts[i][1], b = pts[i + 1][1];
+      g += `<line x1="${X(i).toFixed(1)}" y1="${Y(a).toFixed(1)}" x2="${X(i + 1).toFixed(1)}" y2="${Y(b).toFixed(1)}" stroke="${a + b >= 0 ? UP : DN}" stroke-width="1.6"/>`; }
+    const long_ = (new Date(pts[n - 1][0]) - new Date(pts[0][0])) / 864e5 > 300;
+    [0, Math.floor(n / 2), n - 1].forEach((i, k) => g += `<text x="${X(i).toFixed(1)}" y="${H - 3}" text-anchor="${k == 0 ? "start" : k == 2 ? "end" : "middle"}" class="pfx">${pfDate(pts[i][0], long_)}</text>`);
+    PFH = {pts, bars, L, W, Rr, n, X, Y};
+    body = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="touch-action:pan-y" onpointerdown="pfHover(evt)" onpointermove="pfHover(evt)" onpointerleave="pfHover(null)">
+      <style>.pfx{font:8px system-ui;fill:#6B7785}</style>${g}<g id="pfhov"></g></svg>`;
+  }
+  const r = pts.length ? pts[pts.length - 1][1] : null;
+  const per = {YTD: "since 1 January", "1Y": "over a year", All: pts.length ? "since " + pfDate(pts[0][0], 1) : ""}[PFP] || "over " + PFP;
+  return `<div class="card"><div class="h">Performance ${tipI("pf", "Your portfolio from your broker's transactions: each day's return on what you held. Money put in or taken out is not a gain; the price you paid against the close counts. Bars: each week's (or month's) return. Cash and dividends are left out.")}</div>
+    <div class="pfc"><div><span style="font-size:24px;color:${r == null ? "inherit" : r >= 0 ? "#2E9E1F" : "#D92D3A"}">${r == null ? "—" : pc2(r, 2)}</span>
+      <span class="tiny muted"> ${esc(per)} · your trades (${esc(P.broker)}, to ${esc(P.to)})</span></div>${body}
+      <div class="pfb">${["1M", "3M", "6M", "YTD", "1Y", "All"].map(k => `<button class="${k == PFP ? "on" : ""}" onclick="pfSet('${k}')">${k}</button>`).join("")}
+        <span class="r">${[["W", "Week"], ["M", "Month"]].map(([k, l]) => `<button class="${k == PFB ? "on" : ""}" onclick="pfSet(null,'${k}')">${l}</button>`).join("")}</span></div></div></div>`;
+}
+function pfHover(e) {
+  const g = document.getElementById("pfhov"); if (!g || !PFH) return; if (!e) { g.innerHTML = ""; return; }
+  const svg = g.ownerSVGElement, pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  const q = pt.matrixTransform(svg.getScreenCTM().inverse()), H = PFH;
+  const i = Math.max(0, Math.min(H.n - 1, Math.round((q.x - H.L) / ((H.W - H.L - H.Rr) / Math.max(H.n - 1, 1))))), [d, v] = H.pts[i], x = H.X(i);
+  const bar = (H.bars.find(([bd]) => bd >= d) || [])[1];
+  const txt = `${pfDate(d, 1)} · ${pc2(v, 2)}` + (bar != null ? ` · ${PFB == "W" ? "week" : "month"} ${pc2(bar, 2)}` : ""), tx = Math.min(Math.max(x, 90), 300);
+  g.innerHTML = `<line x1="${x}" x2="${x}" y1="0" y2="174" stroke="#8A96A3"/><circle cx="${x}" cy="${H.Y(v)}" r="3" fill="${v >= 0 ? "#2E9E1F" : "#D92D3A"}"/><rect x="${tx - 88}" y="2" width="176" height="15" rx="3" fill="#2D3943"/><text x="${tx}" y="12.5" text-anchor="middle" style="font:8px system-ui;fill:#fff;font-weight:700">${esc(txt)}</text>`;
+}
+
+// ---------- your watchlist (page 6's ☆ on the PC): candidates, their zone and what a first batch would be ----------
+function watchCard(p) {
+  if (!PRIV) return "";
+  const WL = PRIV.watch || [], BR = p.build, cur = PRIV.currency || p.currency || "€";
+  const total = PRIV.rows.reduce((a, r) => a + (r.value || r.invested || 0), 0);
+  const cash = (PRIV.rows.find(r => r.t == "CASH") || {}).value || 0, R = p.rules, tgt = R ? cashTarget(marketDD(MK || D.market || {}), R) : null;
+  const flag = total && tgt != null && cash / total < tgt - 0.005 ? `<div class="warn" style="margin:0 0 8px;padding:8px 10px"><div class="wh" style="font-size:12.5px">${SIGN} Cash is ${Math.round(cash / total * 100)}%, the target now ${Math.round(tgt * 100)}%: better to put this month's money in cash before buying.</div></div>` : "";
+  if (!WL.length) return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<p class="note">Empty. On the PC, 6 · Entry &amp; sizing → ☆ Add to watchlist.</p></div>`;
+  const n0 = x => Math.round(x).toLocaleString("en-US"), order = (BR && BR.order) || [];
+  const rows = WL.slice().sort((a, b) => order.indexOf(a.zone || "hold") - order.indexOf(b.zone || "hold")).map(w => {
+    const zq = w.zone && BR ? BR.zones[w.zone] : null;
+    const chip = zq ? `<span style="display:inline-block;background:${zq.colour};color:${zq.ink};font:700 9.5px system-ui;padding:2px 6px;border-radius:3px;${w.zone == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(zq.label)}</span>` : `<span class="tiny muted">no prices yet</span>`;
+    const heldV = PRIV.rows.filter(r => (w.held_as || []).includes(r.t)).reduce((a, r) => a + (r.value || 0), 0);
+    const [amt, kind] = zq && BR && BR.buy.includes(w.zone) && total ? zInst(BR, w.zone, w.target * total, heldV) : [0, null];
+    const buy = amt > 0 ? `<b>${esc(cur)}${n0(amt)}</b> ${kind == "first" ? "first batch" : "this month"}` : (zq && BR.buy.includes(w.zone) ? "at the target" : "—");
+    const vs = w.discount != null ? `<span style="color:${w.discount >= 0 ? "var(--ok)" : "var(--bad)"}">${w.discount >= 0 ? "−" : "+"}${Math.abs(w.discount * 100).toFixed(0)}% vs FV</span>` : "";
+    const held = (w.held_as || []).filter(h => h != w.t), heldTxt = (w.held_as || []).length ? (held.length ? "held as " + held.join(", ") + " · " : "held · ") : "";
+    return `<tr><td><b>${esc(w.t)}</b><div class="tiny muted">${w.price != null ? w.price.toFixed(2) : "—"} · FV ${w.fv != null ? w.fv.toFixed(2) : "none yet"}</div></td>
+      <td>${chip}<div class="tiny">${vs}</div></td><td class="r" style="text-align:right">${buy}<div class="tiny muted">target ${Math.round(w.target * 100)}%</div></td></tr>
+      <tr><td colspan="3" class="tiny muted" style="border-top:0;padding-top:0">${esc(heldTxt + (w.why || []).slice(0, 2).join(", "))}</td></tr>`; }).join("");
+  return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<table class="wl">${rows}</table>
+    <p class="tiny muted" style="margin:6px 0 0">Zones and fair values as of the PC's Sync ${esc(PRIV.saved)}. To buy: the first batch (40–60% of the position) or, if you hold it, this month's instalment; you decide where the money goes.</p></div>`;
+}
+
+// ---------- your holdings: number, weight, first and last buy (from the broker's transactions) ----------
+function holdingsCard(p) {
+  if (!PRIV || !p.holdings) return "";
+  const B = PRIV.buys || {}, st = p.holdings.filter(h => h.t != "CASH");
+  const rows = st.map((h, i) => { const b = B[h.t] || [];
+    return `<tr><td>${i + 1}. <b>${esc(h.t)}</b></td><td class="r">${h.w.toFixed(1)}%</td><td style="text-align:left">${b[0] ? pfDate(b[0], 1) : ""}</td><td style="text-align:left">${b[1] && b[1] != b[0] ? pfDate(b[1], 1) : b[1] ? "same day" : ""}</td></tr>`; }).join("");
+  return `<div class="card"><div class="h">Your holdings</div><table class="hl"><tr><th>Stock</th><th class="r">Weight</th><th>First buy</th><th>Last buy</th></tr>${rows}</table></div>`;
+}
+
 function portfolio() {
   const p = D && D.portfolio;
   if (!p) return `<div class="empty">No portfolio yet.<br>Fill the Portfolio page in Tarsier on your PC.</div>`;
+  const pass = LS.get("tarsier.pass", "");
+  if (pass && !PRIV && !privBusy && !privMsg) setTimeout(() => loadPrivate(false), 0);
   const STY = {Growth: "#2a78d6", Value: "#eb6834", Dividend: "#1baf7a", "Blend (index fund)": "#6250d6"};
-  const mk = list => { const order = list.map(([n]) => n).filter(n => n != "Other" && n != "Not classified");
-    return n => n == "Other" ? "#AEB6C1" : n == "Not classified" ? "#D5DAE1" : (STY[n] && list === p.style ? STY[n] : SLOTS[order.indexOf(n) % SLOTS.length]); };
+  const mk = list => { const order = list.map(([n]) => n).filter(n => n != "Other" && n != "Not classified" && n != "CASH");
+    return n => n == "CASH" ? "#8E9AA8" : n == "Other" ? "#AEB6C1" : n == "Not classified" ? "#D5DAE1" : (STY[n] && list === p.style ? STY[n] : SLOTS[order.indexOf(n) % SLOTS.length]); };
   setTimeout(loadMarket, 0);
-  return `<div class="card"><div class="h">By company · ${p.positions} positions</div>${donut(fold(p.ticker), mk(p.ticker))}</div>
-    <div class="card"><div class="h">By sector</div>${donut(fold(p.sector), mk(p.sector))}</div>
-    <div class="card"><div class="h">By style</div>${donut(p.style, mk(p.style))}</div>
+  const ws = p.holdings && p.rules ? portChecks(p, MK || D.market || {}) : [], refs = warnRefs(ws);
+  const st = p.ticker.filter(([n]) => n != "CASH"), ca = p.ticker.filter(([n]) => n == "CASH");
+  const shown = fold(st, 11).concat(ca), folded = st.length - shown.filter(([n]) => n != "CASH" && n != "Other").length;   // in "Other"
+  const tk = mk(shown);
+  return `${perfTiles()}
+    <div class="card"><div class="h">By company · ${st.length} stocks</div>${donut(shown, tk, {number: true, key: "ticker", refs, folded})}</div>
+    <div class="card"><div class="h">By sector</div>${donut(fold(p.sector), mk(p.sector), {key: "sector", refs})}</div>
+    <div class="card"><div class="h">By style</div>${donut(p.style, mk(p.style), {key: "style", refs})}</div>
     <p class="note" style="text-align:center">Shares of the portfolio's value at the PC's last Sync. Amounts never leave the PC unlocked.</p>
-    ${marketCard()}${warningsBox(p)}${monthCard(p)}`;
+    ${marketCard()}${warningsBox(p)}${perfCard()}${watchCard(p)}${holdingsCard(p)}
+    ${!pass ? `<div class="card"><p class="note" style="margin:0">Save the private passphrase in <a href="#/settings">Settings</a> (the same as on the PC) to see your performance, watchlist and holdings.</p></div>`
+      : !PRIV ? `<div class="card"><p class="note" style="margin:0">${esc(privMsg || "Unlocking your holdings…")}</p></div>` : ""}`;
 }
 
 function saveToken(v) {
@@ -2107,7 +2281,7 @@ function mxChart(key, title, series, ref, o = {}) {
   return `<div class="card mx-c"><div class="h">${esc(title)} ${mxTip(o.tip || key)}</div>
     ${o.note ? `<p class="small" style="margin:0 0 4px">${esc(o.note)}</p>` : ""}
     ${t ? `<p class="small" style="margin:0 0 4px">${esc(names[0])} ${t[0]}: ${(t[1] >= 0 ? "+" : "") + t[1].toFixed(1)} pts in 6 months, ${(t[2] >= 0 ? "+" : "") + t[2].toFixed(1)} in 3</p>` : ""}
-    <svg viewBox="0 0 ${W} ${H}" onclick="mxTap(event,'${key}',${x0},${x1},${W})" data-dates='${JSON.stringify(dates)}'>${g}</svg>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" onclick="mxTap(event,'${key}',${x0},${x1},${W})" data-dates='${JSON.stringify(dates)}'>${g}</svg>
     ${names.length > 1 ? `<div class="leg">${names.map((n, i) => `<span><i style="background:${MXL[i]}"></i>${esc(n)}</span>`).join("")}</div>` : ""}
     <p class="note" style="margin-top:4px">${esc(read)}</p></div>`;
 }
@@ -2421,7 +2595,7 @@ function mkEpsChart(series) {
   const dp = (P[P.length - 1] / P[0] - 1) * 100, de = (pts[pts.length - 1][2] / pts[0][2] - 1) * 100;
   const word = dp > de + 3 ? "price ran ahead of earnings: more expensive" : de > dp + 3 ? "earnings grew faster than the price: cheaper" : "price and earnings moved together";
   return mkBul([`Since ${pts[0][0].slice(0, 7)}: price ${pc1(dp)}, forward EPS ${pc1(de)}`, word.charAt(0).toUpperCase() + word.slice(1)])
-    + `<svg viewBox="0 0 ${W} ${H}">${g}<text x="${x0 - 4}" y="${T - 1}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0EA5E9">Price</text><text x="${x1 + 4}" y="${T - 1}" font-size="8.5" font-weight="700" fill="#1B2A41">EPS</text></svg>
+    + `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}<text x="${x0 - 4}" y="${T - 1}" text-anchor="end" font-size="8.5" font-weight="700" fill="#0EA5E9">Price</text><text x="${x1 + 4}" y="${T - 1}" font-size="8.5" font-weight="700" fill="#1B2A41">EPS</text></svg>
     <div class="tiny" style="display:flex;gap:12px;font-weight:700"><span style="color:#0EA5E9">— price</span><span style="color:#1B2A41">— forward 12-month EPS</span></div>`;
 }
 function marketsPage() {
