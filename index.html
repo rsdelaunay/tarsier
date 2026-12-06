@@ -1550,6 +1550,9 @@ function driversBox(c, v, d, M) {
       <tr class="calc"><td>Revenue ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>
       ${D.ebitda_margin ? `${row("EBITDA margin", "ebitda_margin", true, all)}
       <tr class="calc"><td>EBITDA ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.ebitda.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
+      ${D.capex_musd ? `${row(`Capex, ${sym == "$" ? "$" : esc(sym.trim()) + " "}M ${tipI("cx-" + t, "The capex you expect each year. What you add over Tarsier's comes off free cash flow that year, dollar for dollar, and is depreciated over the asset life (straight line; set on the PC, Advanced settings): more D&A, a lower operating margin and EPS for those years. EBITDA doesn't move. Empty = Tarsier's: the last 12 months' capex, held while the company burns cash, else as a share of revenue.")}`, "capex_musd", false, all)}
+      ${D.da ? `<tr class="calc"><td>D&A ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.da.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
+      <tr class="calc"><td>FCF ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.fcf.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
       ${row("EPS growth", "eps_growth", true, all)}
       ${D.shares_m ? `${row(`Diluted shares, M ${tipI("sh-" + t, "The diluted share count you expect each year: type it to set the dilution (new shares sold, stock pay). EPS and the targets follow; the years after grow from yours. Empty = Tarsier's, which carries forward last year's dilution, at most what stock pay explains.")}`, "shares_m", false, all)}
       <tr class="calc"><td>Dilution</td>${D.dilution.map(x => `<td>${x == null ? "—" : (x > 0 ? "+" : "") + x.toFixed(1) + "%"}</td>`).join("")}</tr>` : ""}
@@ -1558,8 +1561,6 @@ function driversBox(c, v, d, M) {
         ? `<input class="pin${D.eps_adj_typed[y] ? " typed" : ""}" inputmode="decimal" value="${D.eps_adj[y] == null ? "" : D.eps_adj[y]}" placeholder="—" onchange="pEdit('${t}','${s}','eps_adj',${fys[y]},this.value,false)">`
         : (D.eps_adj[y] == null ? "—" : sym + D.eps_adj[y].toFixed(2))}</td>`).join("")}</tr>
       <tr class="calc"><td>Adj. EPS</td>${(D.adj_eps || []).map(x => `<td>${x == null ? "—" : sym + x.toFixed(2)}</td>`).join("")}</tr>` : ""}
-      ${D.capex_musd ? `${row(`Capex, ${sym == "$" ? "$" : esc(sym.trim()) + " "}M ${tipI("cx-" + t, "The capex you expect each year. What you add over Tarsier's comes off free cash flow, dollar for dollar (the FCF value); what you take away adds to it. Empty = Tarsier's: the last 12 months' capex, held while the company burns cash, else as a share of revenue.")}`, "capex_musd", false, all)}
-      <tr class="calc"><td>FCF ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.fcf.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
       ${row(`${esc(basis || "Multiple")} ×`, "multiple", false, tg)}
       <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? sym + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
     </table>
@@ -1568,7 +1569,7 @@ function driversBox(c, v, d, M) {
     ${canEdit ? `<div class="howto"><b>💡 How to fill this table</b>
       <div style="margin-top:4px">1. <b style="color:inherit">Revenue growth</b> and EBITDA margin, per year</div>
       <div>2. <b style="color:inherit">One per year:</b> EPS growth or the adjusted EPS target; the other follows</div>
-      <div>3. <b style="color:inherit">Dilution and capex:</b> the shares and the capex you expect; EPS and FCF follow</div>
+      <div>3. <b style="color:inherit">Dilution and capex:</b> the shares and the capex you expect; EPS and FCF follow (capex above Tarsier's: less FCF that year, more D&A after it)</div>
       <div>4. <b style="color:inherit">Guidance style:</b> a later year only (e.g. adjusted EPS = ${esc(sym)}35): Tarsier fills the years before</div>
       <div>5. <b style="color:inherit">Valuation:</b> the method (Suggested or Other methods), the multiple per year (bear = base × 0.75, bull = base × 1.25 until typed: type the base and both follow; type the bear or bull and the base follows), the margin of safety (10% at least)</div>
       <div style="margin-top:6px"><span class="sw" style="background:#FFFBEC;border:1px solid #E2C064;color:#5B6675">12.0</span>Tarsier's estimate</div>
