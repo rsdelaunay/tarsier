@@ -2594,6 +2594,24 @@ function nwDay(ts) {
   const w = d.toLocaleDateString("en-GB", {weekday: "long"}), dm = d.toLocaleDateString("en-GB", {day: "2-digit", month: "short"});
   return (n == 0 ? "Today" : n == 1 ? "Yesterday" : w) + " · " + dm;
 }
+// a ticker typed in Find: also its company's name ("nvo" → "novo nordisk"), from your companies or Nasdaq's list
+function nwName(q) {
+  if (!q || q.length > 6 || /\s/.test(q)) return null;
+  const Q = q.toUpperCase(), c = allCos().find(x => x.ticker == Q), u = (LS.get("tarsier.universe", null) || {}).rows || [];
+  const raw = (c && c.name) || ((u.find(r => r[0] == Q) || [])[1]) || "";
+  const w = raw.replace(/[,.]/g, " ").split(/\s+/).filter(x => x && !/^(inc|corp|corporation|co|ltd|plc|a\/s|ag|sa|nv|holdings?|group|the|class|common|stock|shares?|ordinary|adr|ads|american|depositary)$/i.test(x));
+  return w.length ? w.slice(0, 2).join(" ").toLowerCase() : null;
+}
+// the company's own headlines, as the PC read them at the last Sync (Google News and SEC 8-Ks)
+function nwCompany(q) {
+  const Q = (q || "").trim().toUpperCase(), c = Q && allCos().find(x => x.ticker == Q), A = c && c.analysis;
+  const list = A && ((A.headlines && A.headlines.length ? A.headlines : (A.changes || {}).events) || []);
+  if (!list || !list.length) return "";
+  const asof = (A.changes || {}).asof ? new Date(A.changes.asof * 1000).toLocaleDateString("en-GB", {day: "2-digit", month: "short"}) : "";
+  return `<div class="card"><div class="h">${esc(Q)} · its own headlines</div><p class="tiny muted" style="margin:0 0 6px">Google News and SEC filings, as the PC read them${asof ? " on " + asof : ""} (Sync)</p>
+    ${list.slice(0, 20).map(e => `<div class="nw-r"><div class="nw-m"><span>${esc(e.date || "")}</span><span><span class="tchip" style="background:${CHIPC[e.type] || "#ECEFF3"}">${esc(e.type || "")}</span></span></div>
+      ${e.link ? `<a class="t" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.text)}</a>` : `<span class="t">${esc(e.text)}</span>`}</div>`).join("")}</div>`;
+}
 function newsPage() {
   if (!NWS.data) NWS.data = LS.get("tarsier.news", null);
   if (!NWS.busy && Date.now() - NWS.tried > NW_FRESH && (!NWS.data || Date.now() - NWS.data.fetched * 1000 > NW_FRESH)) setTimeout(() => nwLoad(false), 0);
@@ -2604,12 +2622,12 @@ function newsPage() {
   const feeds = (d && d.feeds) || {}, bad = Object.entries(feeds).filter(([, f]) => !f.ok);
   let shown = [];
   if (d) {
-    const q = (P.q || "").trim().toLowerCase(), off = new Set(P.off);
+    const q = (P.q || "").trim().toLowerCase(), off = new Set(P.off), nm = nwName(q);
     shown = d.stories.filter(h => {
       const my = h.tickers.some(x => mine.has(x[0]));
       if (h.sources.every(s => off.has(s))) return false;
-      if (!nwKeep(h, P.view, minCap, my)) return false;
-      return !q || h.title.toLowerCase().includes(q) || h.tickers.some(x => x[0].toLowerCase() == q);
+      if (q) return h.title.toLowerCase().includes(q) || (nm && h.title.toLowerCase().includes(nm)) || h.tickers.some(x => x[0].toLowerCase() == q);
+      return nwKeep(h, P.view, minCap, my);          // a search looks through everything
     });
     if (P.sort == "top") { const now = Date.now() / 1000; shown.sort((a, b) => nwScore(b, b.tickers.some(x => mine.has(x[0])), now) - nwScore(a, a.tickers.some(x => mine.has(x[0])), now)); }
   }
@@ -2628,8 +2646,9 @@ function newsPage() {
       <span class="k" style="margin-left:8px">FROM</span><select onchange="nwSet('cap',this.value)">${NW_CAPS.map(([c]) => `<option${c == P.cap ? " selected" : ""}>${c}</option>`).join("")}</select></div>
     <div class="nw-seg"><input type="search" placeholder="Find a word or ticker" value="${esc(P.q || "")}" onchange="nwSet('q',this.value)" style="flex:1"></div>
     <div class="nw-src">${NW_SOURCES.map(s => `<button class="${P.off.includes(s) ? "off" : ""}" onclick="nwSet('off','${s.replace(/'/g, "\\'")}')">${esc(s)} ${counts[s] || 0}</button>`).join("")}</div></div>`;
+  html += nwCompany(P.q);
   if (!d) return html + `<div class="empty">${NWS.busy ? "Getting the headlines…" : "No headlines yet: press Update."}</div>`;
-  if (!shown.length) return html + `<div class="empty">Nothing here with these filters.</div>`;
+  if (!shown.length) return html + `<div class="empty">${P.q ? "Nothing in the market feeds of the last 3 days for “" + esc(P.q) + "”." : "Nothing here with these filters."}</div>`;
   let last = null, rows = "";
   shown.slice(0, NW_MAX).forEach(h => {
     const my = h.tickers.some(x => mine.has(x[0]));
