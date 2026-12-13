@@ -83,6 +83,19 @@ select.pin{appearance:none;-webkit-appearance:none;text-align:right;text-align-l
 .mchip.on{background:#E3F1E6;border-color:#1E7B34;color:#1E7B34}
 .msel{font:700 12px inherit;font-family:inherit;padding:6px 8px;border-radius:8px;border:0;background:#1B2A41;color:#fff;max-width:56%}
 .msel.alt{background:#B26A00}
+.card .gh{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:.5px;margin-bottom:4px}
+.pts{margin:4px 0 6px;padding-left:20px;font-size:13px;line-height:1.45}.pts li{margin:3px 0}.pts a{color:inherit}
+.pts.ev li{margin:6px 0}.tchip{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:4px;color:#1B2A41;margin-right:4px}
+.imp{display:inline-block;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:4px}.imp.up{background:#DDF1E3;color:var(--ok)}.imp.down{background:#F9D7D3;color:var(--bad)}
+.sbar{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}.sbar .n{width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar .b{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.sbar .b i{display:block;height:100%;background:var(--navy2)}.sbar .v{width:36px;text-align:right;font-weight:700}
+table.gt{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px}table.gt th{background:var(--navy);color:#fff;font-weight:700;padding:6px 6px;text-align:right;border:1px solid var(--navy)}
+table.gt th:first-child,table.gt td:first-child{text-align:left}table.gt td{padding:6px 5px;text-align:right;border:1px solid var(--line);white-space:nowrap}table.gt td:first-child{white-space:normal}
+table.gt tr:nth-child(odd) td{background:var(--soft)}table.gt tr.key td{background:#EEF3FB;font-weight:700}
+.warnbox{background:#FFF4CC;border:1px solid #E0B44A;border-radius:6px;padding:8px 10px;font-size:12px;color:#7A5200}.warnbox ol{margin:4px 0 4px;padding-left:18px;color:var(--ink)}
+.dyear{font-weight:700;font-size:14px;margin:8px 0 2px}.deal{margin:2px 0 6px 10px}.deal .small a{color:inherit}
+.gmark{display:inline-block;min-width:22px;text-align:center;font-size:10px;font-weight:700;border-radius:3px;padding:0 3px;margin-left:6px}
+.rmark{font-size:10px;font-weight:700;margin-left:6px;white-space:nowrap}
 .chip{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;margin-right:4px;vertical-align:2px}
 .chip.quick{background:#FFF1D6;color:#8A5A00;border:1px solid #F0D9A8}
 table.cmp .qtag{font-size:8.5px;font-weight:700;letter-spacing:.3px;color:#8A5A00;background:#FFF1D6;border-radius:4px;padding:1px 4px;display:table;margin:0 0 3px auto}
@@ -828,7 +841,7 @@ function quarters(c) {
 }
 
 // a company has its own tabs, like the PC: the grade, projections, the earnings call, and Compare
-const CTABS = [["fund", "Fundamentals"], ["proj", "Projections"], ["grade", "Earnings results"], ["call", "Earnings call"], ["profile", "Company"], ["entry", "Entry & sizing"], ["cmp", "Compare"]];
+const CTABS = [["fund", "Fundamentals"], ["profile", "Company analysis"], ["grade", "Earnings results"], ["call", "Earnings call"], ["proj", "Projections"], ["entry", "Entry & sizing"], ["cmp", "Compare"]];
 function cTab(t, k) {
   if (k == "cmp") { cmpWith(t); return; }
   history.replaceState(null, "", `#/c/${t}/${k}`);    // no extra step for the Back button
@@ -857,7 +870,7 @@ function company(t, sub) {
   if (sub == "profile") return html + businessCard(c) + `<p class="note" style="text-align:center">Educational analysis, not investment advice.</p>`;
   if (sub == "entry") return html + entryCard(c) + `<p class="note" style="text-align:center">Educational analysis, not investment advice.</p>`;
   if (sub == "call") return html + callCard(c) + `<p class="note" style="text-align:center">Educational analysis, not investment advice.</p>`;
-  if (sub == "proj") return html + (v ? valuationCard(c, v, q) : `<div class="empty">No projection for ${esc(c.ticker)} yet.<br>Open it on the PC (2 · Projections), then Sync.</div>`)
+  if (sub == "proj") return html + (v ? valuationCard(c, v, q) : `<div class="empty">No projection for ${esc(c.ticker)} yet.<br>Open it on the PC (5 · Projections), then Sync.</div>`)
     + `<p class="note" style="text-align:center">Educational analysis, not investment advice.</p>`;
 
   html += quarters(c);
@@ -878,19 +891,110 @@ function company(t, sub) {
 }
 
 // ---------- 5 · company information and 6 · entry & sizing (the PC's tabs) ----------
+const CHIPC = {Product: "#DDF1E3", Management: "#E4ECF7", Restructuring: "#FBE3CF", Guidance: "#FFF1BF", Competition: "#F7E0EA",
+  Regulation: "#F8D7D5", "M&A": "#E4DDF4", Supply: "#E0F2F1", Sales: "#E8F0FE", Bought: "#E4DDF4", Sold: "#F6E0C8", "Licensed / partnered": "#D9ECF7"};
+const CURSYM = {USD: "$", EUR: "€", GBP: "£", JPY: "¥", DKK: "DKK ", CHF: "CHF ", SEK: "SEK ", NOK: "NOK ", KRW: "₩", TWD: "NT$", HKD: "HK$", CAD: "C$", AUD: "A$", CNY: "CN¥", INR: "₹"};
+function bigCur(v, cur) {
+  if (v == null) return "—"; if (!v) return "none";
+  const s = CURSYM[cur] ?? (cur ? cur + " " : "$"), a = Math.abs(v);
+  return (v < 0 ? "−" : "") + s + (a >= 1e12 ? (a / 1e12).toFixed(1) + "T" : a >= 1e9 ? (a / 1e9).toFixed(1) + "B" : (a / 1e6).toFixed(0) + "M");
+}
+function rich(t, brands) {
+  // numbers, years and brands in bold, like the PC's points
+  let h = esc(t).replace(/(US\$|\$|€|DKK\s)?\b\d[\d.,]*\s?(%|billion|million|bn|trillion)?/g, m => `<b>${m}</b>`);
+  (brands || []).forEach(b => { if (b.length > 3) h = h.replace(new RegExp(`\\b(${b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})\\b`, "g"), "<b>$1</b>"); });
+  return h;
+}
+function numbered(list, brands) {
+  return `<ol class="pts">${list.map(x => `<li>${rich(x, brands)}</li>`).join("")}</ol>`;
+}
+function shareBars(list) {
+  const mx = Math.max(...list.map(x => x[1] || 0), 1);
+  return list.map(([n, w]) => `<div class="sbar"><span class="n">${esc(n)}</span><span class="b"><i style="width:${(w / mx * 100).toFixed(0)}%"></i></span><span class="v">${w.toFixed(0)}%</span></div>`).join("");
+}
 function businessCard(c) {
-  const b = c.business;
-  if (!b) return `<div class="empty">No company information for ${esc(c.ticker)} yet.<br>Fill it on the PC (5 · Company information), then Sync.</div>`;
+  const b = c.business, A = c.analysis;
+  if (!b && !A) return `<div class="empty">No company analysis for ${esc(c.ticker)} yet.<br>Open it on the PC (2 · Company analysis), then Sync.</div>`;
+  const F = (b && b.facts) || {}, br = (A && A.brands) || [];
+  let h = `<div class="card"><div class="h">${esc(c.ticker)} — ${esc(c.name)}</div>
+    ${b && b.hq ? `<p class="small muted">${esc(b.hq)}${b.industry ? " · " + esc(b.industry) : ""}</p>` : ""}
+    ${[["Founded", F.founded], ["CEO", F.ceo]].filter(([, v]) => v).map(([k, v]) => `<p class="small"><b>${k}:</b> ${esc(String(v))}</p>`).join("")}
+    ${A && A.business.length ? `<div class="gh" style="margin-top:8px">BUSINESS MODELS AND PRODUCTS</div>${numbered(A.business, br)}
+      <p class="tiny muted">From the ${esc(A.form || "annual report")}${A.year ? " FY" + esc(A.year) : ""}${A.url ? ` · <a href="${esc(A.url)}" target="_blank" rel="noopener">SEC</a>` : ""}</p>` : ""}
+    ${A && A.products.length ? `<div class="gh" style="margin-top:8px">REVENUE BY PRODUCT · SHARE OF TOTAL</div>${shareBars(A.products)}` : ""}</div>`;
+  if (!A) return h + moatCard(b, null);
+  // revenue by segment: two pies (segments, then their parts) and the margins
+  if (A.segments.length) {
+    const sc = n => SLOTS[A.segments.findIndex(x => x[0] == n) % SLOTS.length];
+    const subs = []; A.segments.forEach(([n, w, , ss]) => (ss && ss.length ? ss : [[n, w]]).forEach(x => subs.push([x[0], x[1], n])));
+    const shade = (hex, k) => { const c_ = parseInt(hex.slice(1), 16), f = x => Math.round(x + (255 - x) * k); return `rgb(${f(c_ >> 16)},${f((c_ >> 8) & 255)},${f(c_ & 255)})`; };
+    const subCol = {}; A.segments.forEach(([n]) => { const mine = subs.filter(x => x[2] == n); mine.forEach((x, i) => subCol[x[0]] = shade(sc(n), i / Math.max(mine.length, 2) * 0.6)); });
+    h += `<div class="card"><div class="h">Revenue by segment</div>
+      <div class="gh">BY SEGMENT</div>${donut(A.segments.map(x => [x[0], x[1]]), sc)}
+      ${subs.length > A.segments.length ? `<div class="gh" style="margin-top:8px">BY SUB-SEGMENT</div>${donut(subs.map(x => [x[0], x[1]]), n => subCol[n])}` : ""}
+      ${A.segments.some(x => x[2] != null) ? `<table class="gt"><tr><th>Segment</th><th>Share</th><th>Op. margin</th></tr>${A.segments.map(x => `<tr><td>${esc(x[0])}</td><td>${x[1].toFixed(1)}%</td><td>${x[2] == null ? "—" : x[2].toFixed(1) + "%"}</td></tr>`).join("")}</table>` : ""}
+      <p class="tiny muted">${esc(A.form || "")} FY${esc(A.year || "")}, as tagged in the report.</p></div>`;
+  }
+  // the market
+  const T = A.tam || {};
+  h += `<div class="card"><div class="h">The market</div>`;
+  if (T.busd != null) h += `<div class="tiles"><div class="tile"><div class="k">TAM</div><div class="v">US$${T.busd}B</div><div class="s">${T.year ? "in " + T.year : ""}</div></div>
+      <div class="tile"><div class="k">GROWTH A YEAR</div><div class="v">${T.cagr == null ? "—" : T.cagr + "%"}</div><div class="s">CAGR</div></div>
+      <div class="tile"><div class="k">MARKET SHARE</div><div class="v">${T.share == null ? "—" : T.share + "%"}</div><div class="s">${esc(T.trend || "")}</div></div></div>
+      ${T.source ? `<p class="tiny muted">Source: ${esc(T.source)}</p>` : ""}`;
+  if (A.tam_lines.length) h += `<div class="gh">IN THE ${esc(A.form || "REPORT")}</div>${numbered(A.tam_lines.map(x => x.text), br)}`;
+  if (T.busd == null && !A.tam_lines.length) h += `<div class="warnbox"><b>⚠ TAM not in the filings: look it up</b><ol>
+      <li>Investor day or capital markets day slides (company IR site)</li><li>Earnings call: search “addressable market”</li>
+      <li>Industry report: a research firm or a bank’s sector note</li></ol><span class="tiny muted">Then fill it on the PC (2 · Company analysis).</span></div>`;
+  h += `</div>` + moatCard(b, A);
+  // what is changing
+  const C = A.changes || {};
+  if ((C.events || []).length) {
+    h += `<div class="card"><div class="h">What is changing</div>
+      ${C.regime ? `<div class="warnbox" style="margin-bottom:8px"><b>⚠ Regime change: the history weighs less</b><br><span class="tiny">${esc(C.why.join(" · "))}</span></div>` : ""}
+      <ol class="pts ev">${C.events.map(e => `<li><span class="tiny muted">${esc(e.date || "")}</span> <span class="tchip" style="background:${CHIPC[e.type] || "#ECEFF3"}">${esc(e.type)}</span>
+        ${e.link ? `<a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.text)}</a>` : esc(e.text)}
+        ${e.revenue ? `<span class="imp ${e.revenue}">Revenue ${e.revenue == "up" ? "▲" : "▼"}</span>` : ""}${e.margin ? `<span class="imp ${e.margin}">Margin ${e.margin == "up" ? "▲" : "▼"}</span>` : ""}</li>`).join("")}</ol>
+      <p class="tiny muted">SEC 8-K items and news headlines, as of the PC's Sync.</p></div>`;
+  }
+  // sector data
+  const S = A.sector || {};
+  if ((S.points || []).length) h += `<div class="card"><div class="h">Sector data</div>${S.label ? `<p class="small"><b>Sector: ${esc(S.label)}</b></p>` : ""}
+      <ol class="pts">${S.points.map(x => `<li>${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.text)}</a>` : esc(x.text)}</li>`).join("")}</ol></div>`;
+  // acquisitions and R&D
+  if ((A.rd || []).length || (A.deals || []).length) {
+    h += `<div class="card"><div class="h">Acquisitions and R&D</div>`;
+    const R = A.rd || [];
+    if (R.length) {
+      const cell = (x, k) => { const v = x[k];
+        if (k == "pct") return v == null ? "—" : v.toFixed(1) + "%";
+        if (k == "growth") return v == null ? `<span class="muted">—</span>` : `<span style="color:${v >= 0 ? "var(--ok)" : "var(--bad)"}">${v >= 0 ? "▲" : "▼"} ${Math.abs(v).toFixed(0)}%</span>`;
+        return v == null ? `<span class="muted">—</span>` : !v ? `<span class="muted">none</span>` : bigCur(v, A.cur); };
+      const rows = [["R&D", "rnd"], ["R&D % of revenue", "pct"], ["R&D growth", "growth"], ["Companies bought", "acq"], ["Rights, licences, asset deals", "intang"]]
+        .filter(([, k]) => R.some(x => x[k] != null));
+      h += `<table class="gt"><tr><th>Annual report</th>${R.map(x => `<th>FY${esc(x.year)}</th>`).join("")}</tr>
+        ${rows.map(([l, k]) => `<tr class="${k == "pct" ? "key" : ""}"><td>${l}</td>${R.map(x => `<td>${cell(x, k)}</td>`).join("")}</tr>`).join("")}</table>`;
+      const pc = R.filter(x => x.pct != null);
+      if (pc.length >= 2) { const n = pc[0], o = pc[pc.length - 1], v = n.pct > o.pct + 0.5 ? "rose" : n.pct < o.pct - 0.5 ? "fell" : "held";
+        h += `<p class="small" style="margin:8px 0"><b>R&D ${v} ${v == "held" ? "at about " + n.pct.toFixed(1) + "%" : "from " + o.pct.toFixed(1) + "% to " + n.pct.toFixed(1) + "%"} of revenue, FY${o.year}–FY${n.year}${v == "rose" ? ": more of each sale goes into the pipeline" : v == "fell" ? ": less of each sale goes into the pipeline" : ""}.</b></p>`; }
+    }
+    const by = {}; (A.deals || []).forEach(d => (by[d.year || 0] = by[d.year || 0] || []).push(d));
+    const ys = Object.keys(by).map(Number).sort((x, y) => y - x).slice(0, 4);
+    if (ys.length) h += `<div class="gh" style="margin-top:6px">DEALS, BY YEAR</div>` + ys.map(y => `<div class="dyear">${y || "Undated"}</div>` + by[y].slice(0, 4).map(d =>
+      `<div class="deal"><span class="tchip" style="background:${CHIPC[d.subject] || "#ECEFF3"}">${esc(d.subject)}</span><span class="tiny muted">${esc(d.src)}</span>
+        <div class="small">${d.link ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.text)}</a>` : esc(d.text)}</div></div>`).join("")).join("");
+    h += `</div>`;
+  }
+  return h;
+}
+function moatCard(b, A) {
+  if (!b && !(A && A.competition.length)) return "";
   const P = {health: "Financial health", margins: "Margins vs peers", share: "Market share", tam: "Market growth", moat: "Moat"};
-  const F = b.facts || {};
-  const facts = [["What it does", F.what], ["Founded", F.founded], ["CEO", F.ceo]].filter(([, v]) => v);
-  return `<div class="card"><div class="h">The business ${b.grade ? `· <span style="color:${gcol(b.grade)}">${b.grade}</span>` : ""}</div>
-      ${b.hq ? `<p class="small muted">${esc(b.hq)}${b.industry ? " · " + esc(b.industry) : ""}</p>` : ""}
-      ${facts.map(([k, v]) => `<p class="small"><b>${k}:</b> ${esc(String(v))}</p>`).join("")}
-      ${Object.entries(P).map(([k, l]) => { const p = b.pillars[k] || {}; return `<div class="blk" style="cursor:default"><div class="top">
+  return `<div class="card"><div class="h">Moat & peers</div>
+      ${b ? Object.entries(P).map(([k, l]) => { const p = b.pillars[k] || {}; return `<div class="blk" style="cursor:default"><div class="top">
         <span class="name" style="width:128px">${l.toUpperCase()}</span><span class="bar"><i style="width:${p.score ?? 0}%;background:${scol(p.score)}"></i></span>
-        <span class="val">${p.score ?? "—"}</span></div><div class="tiny muted" style="margin-top:3px">${esc(p.note || "")}</div></div>`; }).join("")}
-      ${b.grade ? "" : `<p class="note">${b.filled} of 5 pillars filled: the business grade appears when all five are in.</p>`}</div>`;
+        <span class="val">${p.score ?? "—"}</span></div><div class="tiny muted" style="margin-top:3px">${esc(p.note || "")}</div></div>`; }).join("") : ""}
+      ${A && A.competition.length ? `<div class="gh" style="margin-top:8px">COMPETITION, IN THE ${esc(A.form || "REPORT")}</div>${numbered(A.competition, A.brands)}` : ""}</div>`;
 }
 function ownCard(F) {
   const o = F.own;
@@ -1193,7 +1297,7 @@ function fundCard(c) {
   html += `<div class="card"><div class="h">Stock fundamentals${F.price ? ` · <span class="muted">${usd(F.price)}</span>` : ""}</div>
     <p class="tiny muted" style="text-align:center;margin:0">${[F.label ? esc(F.label) + " filings" : "", F.n_peers ? "peers: " + F.n_peers : "no peers in the Peer Groups workbook", "updated " + esc(F.asof)].filter(Boolean).join(" · ")}</p>
     <div class="fleg"><span style="color:var(--ok)">● Green: better than the peers' median</span><span style="color:var(--bad)">● Red: worse</span>
-      <span style="color:#6250d6;font-weight:700">● Violet rows: estimates from your projections; Tap to review on page 2</span></div></div>`;
+      <span style="color:#6250d6;font-weight:700">● Violet rows: estimates from your projections; Tap to review on page 5</span></div></div>`;
   for (const [name, rows] of F.groups) {
     html += `<div class="card fg"><div class="gh">${esc(name.toUpperCase())}</div>${rows.map(([k, l, v, tone, est, tips]) =>
       `<div class="fr${est ? " est" : ""}"${est ? ` onclick="cTab('${t}','proj')"` : ""}><span class="l">${esc(l)} ${tipI("f-" + t + k, bul(tips))}</span><span class="v ${tone || ""}">${esc(v)}</span></div>`).join("")}</div>`;
@@ -1295,8 +1399,30 @@ function donut(items, colour, o) {
     <div class="legend">${(() => { let k = 0; return items.map(([n, w]) => {
       const lab = o.number ? (n == "CASH" ? "Cash" : n == "Other" ? "Other" : `${++k}. ${n}`) : n;
       const bs = ((o.refs || {})[o.key + "|" + n] || []).map(wBadge).join("");
-      return `<div><i style="background:${colour(n)}"></i>${esc(lab)}<b>${w.toFixed(1)}%</b>${bs}</div>`; }).join("")
+      return `<div><i style="background:${colour(n)}"></i>${esc(lab)}${o.marks ? markBits(o.marks[n], n) : ""}<b>${w.toFixed(1)}%</b>${bs}</div>`; }).join("")
       + (o.number && k ? `<div class="tiny muted" style="padding-top:4px">${k + (o.folded || 0)} stocks</div>` : ""); })()}</div></div>`;
+}
+
+// the stock grade (page 1, once the projection is yours) and the risk (1-5) the PC last worked out
+const RCOL = {1: "#1E7B34", 2: "#5FA463", 3: "#D9A320", 4: "#E07B39", 5: "#B3261E"};
+function markBits(m, n, wide) {
+  if (n == "CASH" || n == "Other") return "";
+  if (m === "fund") return "";
+  if (!m) return `<span class="gmark" style="color:#B5BDC8" title="Not graded yet: open it once on the PC">—</span>`;
+  const g = m.g ? (m.proj ? `<span class="gmark" style="background:${gcol(m.g)};color:#fff" title="Stock grade ${esc(m.g)}: ${m.score}/100">${esc(m.g)}</span>`
+    : `<span class="gmark" style="color:var(--muted)" title="Grade with Tarsier's default projection: fill page 5 on the PC">${esc(m.g)}?</span>`) : "";
+  const r = m.risk ? `<span class="rmark" style="color:${RCOL[m.risk.level]}" title="${esc(["Risk " + m.risk.label + " · " + m.risk.score + "/100"].concat(m.risk.reasons || []).join("\n"))}">●${wide ? " " + esc(m.risk.label) : ""}</span>` : "";
+  return g + r;
+}
+function investorCard(p) {
+  const r = p.investor;
+  if (!r) return "";
+  return `<div class="card"><div class="h">Investor type</div>
+    <div class="tiles"><div class="tile"><div class="k">TYPE</div><div class="v" style="color:${RCOL[r.level]}">${esc(r.type)}</div><div class="s">${esc(r.means)}</div></div>
+    <div class="tile"><div class="k">RISK · DIVERSIFICATION</div><div class="v"><span style="color:${RCOL[r.level]}">${r.risk}</span> · <span style="color:${gcol(r.div.grade)}">${esc(r.div.grade)}</span></div><div class="s">${esc(r.risk_label)} risk · diversification ${r.div.score}/100</div></div></div>
+    ${r.reasons.length ? `<div class="gh" style="margin-top:8px">WHY THIS TYPE</div><ol class="pts">${r.reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${r.levers.length ? `<div class="gh">WHAT WOULD CHANGE IT</div><ol class="pts">${r.levers.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    <p class="tiny muted">Risk: each holding's risk by its weight (cash 0, broad funds 30). Diversification: ${esc(r.div.parts.map(x => x[0] + " " + x[1]).join(" · "))}.</p></div>`;
 }
 
 function fold(list, max = 8) {
@@ -1512,12 +1638,12 @@ function consensusBox(v) {
     return `<td class="${s_ ? "" : "nf"}">${txt}<span class="src">${s_ ? names[s_] || s_ : "no forecast"}</span></td>`; };
   const any = C.no_forecast.some(x => !x);
   if (!any) return `<div class="drv cons"><div class="dh"><b>Guidance and analyst consensus</b></div>
-    <p class="tiny muted" style="margin:4px 0 0">No guidance or consensus yet: every year is Tarsier's guess (the grey years below). Get them on the PC (page 2), then Sync.</p></div>`;
+    <p class="tiny muted" style="margin:4px 0 0">No guidance or consensus yet: every year is Tarsier's guess (the grey years below). Get them on the PC (page 5), then Sync.</p></div>`;
   return `<div class="drv cons"><div class="dh"><b>Guidance and analyst consensus ${tipI("cons", "The base case follows these: revenue, and adjusted (non-GAAP) EPS. Order: yours, then the company's guidance accepted on the PC, then the analysts' consensus (Alpha Vantage). Grey years: no forecast yet, growth fades towards the long-run rate. Accept guidance and update the consensus on the PC; the phone gets them at Sync.")}</b></div>
     <table class="pt"><tr><th></th>${C.labels.map(l => `<th>'${l.slice(4, 6)}</th>`).join("")}</tr>
       <tr><td>Revenue</td>${C.labels.map((_, y) => cell("revenue", y)).join("")}</tr>
       <tr><td>EPS, adjusted</td>${C.labels.map((_, y) => cell("eps", y)).join("")}</tr></table>
-    <p class="tiny muted" style="margin:4px 0 0">${any ? (C.fetched ? `Analysts: Alpha Vantage, ${esc(C.fetched.slice(0, 10))} · kept until ${esc(C.valid_until || "")}` : "") : "No guidance or consensus yet: these numbers are Tarsier's guess. Get them on the PC (page 2), then Sync."}</p></div>`;
+    <p class="tiny muted" style="margin:4px 0 0">${any ? (C.fetched ? `Analysts: Alpha Vantage, ${esc(C.fetched.slice(0, 10))} · kept until ${esc(C.valid_until || "")}` : "") : "No guidance or consensus yet: these numbers are Tarsier's guess. Get them on the PC (page 5), then Sync."}</p></div>`;
 }
 function driversBox(c, v, d, M) {
   if (!d || !d.scen) return "";
@@ -1974,7 +2100,7 @@ function holdingsCard(p) {
   if (!PRIV || !p.holdings) return "";
   const B = PRIV.buys || {}, st = p.holdings.filter(h => h.t != "CASH");
   const rows = st.map((h, i) => { const b = B[h.t] || [];
-    return `<tr><td>${i + 1}. <b>${esc(h.t)}</b></td><td class="r">${h.w.toFixed(1)}%</td><td style="text-align:left">${b[0] ? pfDate(b[0], 1) : ""}</td><td style="text-align:left">${b[1] && b[1] != b[0] ? pfDate(b[1], 1) : b[1] ? "same day" : ""}</td></tr>`; }).join("");
+    return `<tr><td>${i + 1}. <b>${esc(h.t)}</b>${markBits((p.marks || {})[h.t], h.fund ? "CASH" : h.t, true)}</td><td class="r">${h.w.toFixed(1)}%</td><td style="text-align:left">${b[0] ? pfDate(b[0], 1) : ""}</td><td style="text-align:left">${b[1] && b[1] != b[0] ? pfDate(b[1], 1) : b[1] ? "same day" : ""}</td></tr>`; }).join("");
   return `<div class="card"><div class="h">Your holdings</div><table class="hl"><tr><th>Stock</th><th class="r">Weight</th><th>First buy</th><th>Last buy</th></tr>${rows}</table></div>`;
 }
 
@@ -1990,9 +2116,12 @@ function portfolio() {
   const ws = p.holdings && p.rules ? portChecks(p, MK || D.market || {}) : [], refs = warnRefs(ws);
   const st = p.ticker.filter(([n]) => n != "CASH"), ca = p.ticker.filter(([n]) => n == "CASH");
   const shown = fold(st, 11).concat(ca), folded = st.length - shown.filter(([n]) => n != "CASH" && n != "Other").length;   // in "Other"
-  const tk = mk(shown);
+  const tk = mk(shown), marks = Object.assign({}, p.marks || {});
+  (p.holdings || []).forEach(h => { if (h.fund) marks[h.t] = "fund"; });
   return `${perfTiles()}
-    <div class="card"><div class="h">By company · ${st.length} stocks</div>${donut(shown, tk, {number: true, key: "ticker", refs, folded})}</div>
+    <div class="card"><div class="h">By company · ${st.length} stocks</div>${donut(shown, tk, {number: true, key: "ticker", refs, folded, marks: p.marks ? marks : null})}
+    ${p.marks ? `<p class="tiny muted" style="margin:6px 0 0">Box: stock grade (“?” = Tarsier's default projection) · ●: risk, <span style="color:${RCOL[1]}">●</span> very low → <span style="color:${RCOL[5]}">●</span> very high</p>` : ""}</div>
+    ${investorCard(p)}
     <div class="card"><div class="h">By sector</div>${donut(fold(p.sector), mk(p.sector), {key: "sector", refs})}</div>
     <div class="card"><div class="h">By style</div>${donut(p.style, mk(p.style), {key: "style", refs})}</div>
     <p class="note" style="text-align:center">Shares of the portfolio's value at the PC's last Sync. Amounts never leave the PC unlocked.</p>
