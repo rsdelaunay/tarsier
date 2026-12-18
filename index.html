@@ -293,6 +293,30 @@ table.hl td{padding:6px 5px;border-top:1px solid #E7EBF0}table.hl td.r,table.hl 
 .mx-c .leg{font-size:12px;display:flex;gap:12px;margin-top:4px}
 .mx-c .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
 .empty{text-align:center;color:var(--muted);padding:40px 10px}
+.hlb{margin-top:10px}.hlb .bn{font-size:10px;font-weight:700;color:#9AA5B4;letter-spacing:.6px;margin:0 0 4px;text-align:center}
+.hlg{display:grid;gap:7px;justify-content:center;grid-auto-flow:row dense}.hlg.big{grid-template-columns:repeat(2,minmax(0,1fr))}.hlg.mid{grid-template-columns:repeat(2,minmax(0,1fr))}.hlg.small{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ht{border-radius:9px;padding:8px 9px;background:#F8F9FA;min-width:0}.hlg.big .ht{background:#EEF3FB;border:1px solid #C9D6EA;padding:10px 11px}.hlg.mid .ht{background:#F4F6F8}
+.ht .k{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.4px}.hlg.big .ht .k{color:var(--navy);font-size:10.5px}
+.ht .v{font-weight:700;margin:1px 0}.hlg.big .ht .v{font-size:21px}.hlg.mid .ht .v{font-size:16px}.hlg.small .ht .v{font-size:13px}
+.ht .s{font-size:11px;line-height:1.3}.hlg.small .ht .s{font-size:10px}.ht.tap{cursor:pointer}.ht.open{outline:2px solid var(--navy)}
+.pill{max-width:100%;overflow:hidden;display:inline-flex;align-items:center;gap:5px;margin-top:6px;background:#E3EBF7;border:1px solid #B7C8E4;border-radius:11px;padding:2px 8px 2px 6px;font-weight:700;font-size:10px;font-family:inherit;color:var(--navy);white-space:nowrap}
+.tball{grid-column:1/-1;display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 8px 4px}.tball.on{display:block}
+.tball .tt{font-size:12.5px;font-weight:700}.tball .tn{font-size:11px;color:var(--muted)}
+.nmw{background:#FDECEA;border:1px solid #E8A09A;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px}.nmw .t{font-weight:700;color:var(--bad)}
+.nmw .yr{display:block;margin-left:14px}.nmw .yr u{margin-right:5px}.nmw .todo{display:block;margin:2px 0 0 14px;font-weight:700;color:var(--bad)}
+.nmw.flash,.rgw.flash{outline:3px solid var(--bad)}table.pt tr.flag td{background:#FDECEA;color:var(--bad);cursor:pointer}
+.rgw{background:#FFF4CC;border:1px solid #C98A00;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:12px;color:#3D3300}
+.rgw .t{font-weight:700}.rgw ol{margin:6px 0 0;padding-left:18px}.rgw li{margin:0 0 5px}.rgw a{color:var(--navy);font-weight:700}
+.ptabs2{display:flex;gap:4px;margin:0 0 10px;position:sticky;top:56px;z-index:4;background:var(--bg);padding:6px 0}
+.ptabs2 button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 6px;font-weight:700;font-size:12px;font-family:inherit;color:var(--ink);white-space:nowrap}
+.ptabs2 button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.wadd{display:flex;gap:6px;margin:4px 0 2px}.wadd input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit;text-transform:uppercase}
+.wadd button,.wbtn{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13px;font-family:inherit}
+.wbtn{white-space:nowrap}table.hl td.r{white-space:nowrap}.wbtn.on{background:#FFF1BF;color:#7A5200}.wbtn.held{background:var(--soft);color:var(--muted)}.wbtn.sm{padding:4px 8px;font-size:11px}
+.cmpw{display:block;margin:4px auto 0;border:0;background:none;color:var(--navy);font-weight:700;font-size:10px;font-family:inherit;white-space:nowrap}.cmpw.on{color:#9A6B00}
+.ybar{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}.ybar button{border:0;border-radius:8px;padding:5px 12px;font-weight:700;font-size:12px;font-family:inherit;background:var(--soft);color:var(--ink)}.ybar button.on{background:var(--navy);color:#fff}
+.ttiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ttiles>div{background:var(--soft);border-radius:8px;padding:7px 9px;text-align:center}.ttiles>div.red{outline:2px solid var(--bad)}
+.ttiles .k{font-size:9.5px;font-weight:700;color:var(--muted);letter-spacing:.4px}.ttiles .v{font-size:17px;font-weight:700}.ttiles .s{font-size:10.5px;color:var(--muted)}
 .grades{display:flex;flex-wrap:wrap;gap:5px}
 .grades span{border-radius:6px;color:#fff;font-weight:700;font-size:12px;padding:3px 7px}
 p{margin:6px 0}
@@ -661,15 +685,86 @@ function blockRow(b) {
       <div class="more">${it}${extra}</div></div>`;
 }
 
-// the quarter at a glance: revenue, EPS, margins, costs and cash against a year ago (and guidance / consensus)
-function highlightsCard(q) {
+// the quarter at a glance, in three bands: the headline (revenue, EPS) big; the margins; cash, debt and shares smaller.
+// A tile with a "Last N quarters" pill: tap it for the same number over the last quarters (the PC's hover balloon)
+const HL_MARGINS = ["GROSS MARGIN", "OPERATING MARGIN", "NET MARGIN", "COSTS VS REVENUE GROWTH", "ROTCE", "EFFICIENCY", "NET INTEREST MARGIN", "OPERATING BUSINESS"];
+const TSPEC = {revenue: ["Revenue growth YoY", "rev_yoy", "%", "rev"], eps: ["EPS (GAAP) growth YoY", "eps_yoy", "%", "eps"],
+  gross: ["Gross margin", "gross", "m", null], operating: ["Operating margin", "operating", "m", null], net: ["Net margin", "net", "m", null],
+  fcf: ["Free cash flow", "fcf", "$", "fcf_margin"], backlog: ["Backlog (RPO) growth YoY", "backlog_yoy", "%", "backlog"]};
+function shortQ(l) { const m = (l || "").match(/FY(\d{4})\s*(Q\d)/); return m ? `${m[2]} '${m[1].slice(2)}` : (l || ""); }
+function trendSpec(key, tr, sym) {
+  if (!key || !tr || tr.length < 2 || !TSPEC[key]) return null;
+  let [title, k, unit, extra] = TSPEC[key];
+  if (key == "eps" && tr.filter(x => x.eps_yoy != null).length < 2) [title, k, unit, extra] = ["EPS (GAAP)", "eps", "eps", null];
+  const mon = v => (v < 0 ? "−" : "") + sym + (Math.abs(v) >= 1e6 ? (Math.abs(v) / 1e6).toFixed(2) + "T" : Math.abs(v) >= 1000 ? (Math.abs(v) / 1000).toFixed(1) + "B" : Math.round(Math.abs(v)) + "M");
+  const pts = tr.map(x => { const v = x[k]; if (v == null) return [x.label, null, "—", ""];
+    const lab = unit == "%" ? (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(0) + "%" : unit == "m" ? v.toFixed(1) + "%" : unit == "$" ? mon(v) : (v < 0 ? "−" : "") + sym + Math.abs(v).toFixed(2);
+    let sub = ""; if (extra && x[extra] != null) { const y = x[extra]; sub = extra == "rev" || extra == "backlog" ? mon(y) : extra == "eps" ? sym + y.toFixed(2) : y.toFixed(0) + "%"; }
+    return [x.label, v, lab, sub]; });
+  if (pts.filter(x => x[1] != null).length < 2) return null;
+  const last = pts[pts.length - 1], prev = pts.slice(0, -1).reverse().find(x => x[1] != null);
+  let note = "";
+  if (last[1] != null && prev) { const d = last[1] - prev[1]; note = `This quarter ${last[2]} · last quarter ${prev[2]}` + (unit == "%" || unit == "m" ? ` (${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} pp)` : ""); }
+  return {title, pts, unit, note};
+}
+function tScale(S) {
+  const v = S.pts.map(x => x[1]).filter(x => x != null);
+  let hi = Math.max(...v, 0), lo = Math.min(...v, 0);
+  if (S.unit == "m" && lo >= 0) lo = Math.max(0, Math.min(...v) - (Math.max(...v) - Math.min(...v)) * 0.6 - 2);
+  return [hi, lo, (hi - lo) || 1];
+}
+function trendBars(S, W, top, bot, x0, step, bw, big) {     // the same bars in the pill and in the chart: negatives go down, in red
+  const [, lo, span] = tScale(S), n = S.pts.length, zy = lo < 0 ? bot - (0 - lo) / span * (bot - top) : bot;
+  let g = `<line x1="${x0 - 2}" y1="${zy.toFixed(1)}" x2="${(x0 + n * step).toFixed(1)}" y2="${zy.toFixed(1)}" stroke="${big ? "#D9DEE5" : "#9DB0CF"}"/>`;
+  S.pts.forEach(([q, v, lab, sub], i) => {
+    const x = x0 + i * step, last = i == n - 1;
+    if (v != null) {
+      const yv = bot - (v - lo) / span * (bot - top);
+      let y0 = Math.min(yv, zy), y1 = Math.max(yv, zy);
+      if (y1 - y0 < 1.5) [y0, y1] = v >= 0 ? [zy - 1.5, zy] : [zy, zy + 1.5];
+      const col = v >= 0 ? (last ? "#1B2A41" : big ? "#9DB4D6" : "#7F9CC9") : (last ? "#B3261E" : "#E8A09A");
+      g += `<rect x="${x.toFixed(1)}" y="${y0.toFixed(1)}" width="${bw}" height="${(y1 - y0).toFixed(1)}" fill="${col}"/>`;
+      if (big) g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(v >= 0 ? yv - 4 : y1 + 11).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="${last ? 700 : 400}" fill="${v >= 0 ? "#1F2933" : "#B3261E"}">${esc(lab)}</text>`;
+    } else if (big) g += `<text x="${(x + bw / 2).toFixed(1)}" y="${(zy - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#6B7785">—</text>`;
+    if (big) {
+      g += `<text x="${(x + bw / 2).toFixed(1)}" y="${W.h - 18}" text-anchor="middle" font-size="9.5" font-weight="${last ? 700 : 400}" fill="${last ? "#1F2933" : "#6B7785"}">${esc(shortQ(q))}</text>`;
+      if (sub) g += `<text x="${(x + bw / 2).toFixed(1)}" y="${W.h - 5}" text-anchor="middle" font-size="8.5" fill="#6B7785">${esc(sub)}</text>`;
+    }
+  });
+  return g;
+}
+function trendPill(S) {
+  const n = S.pts.length;
+  return `<span class="pill"><svg width="${n * 6 + 2}" height="14" viewBox="0 0 ${n * 6 + 2} 14" style="flex:none">${trendBars(S, {h: 14}, 1, 13, 2, 6, 4, false)}</svg>Last ${n}Q ›</span>`;
+}
+function trendChart(S) {
+  const W = 340, H = 190, n = S.pts.length, step = (W - 20) / n;
+  return `<div class="tt">${esc(S.title)} · last ${n} quarters</div>${S.note ? `<div class="tn">${esc(S.note)}</div>` : ""}
+    <svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;margin-top:4px">${trendBars(S, {h: H}, 22, H - 36, 10 + step * 0.18, step, +(step * 0.64).toFixed(1), true)}</svg>`;
+}
+function hlTap(id) {
+  const b = document.getElementById("tb-" + id), t = document.getElementById("ht-" + id); if (!b) return;
+  const on = !b.classList.contains("on");
+  document.querySelectorAll(".tball.on").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(".ht.open").forEach(x => x.classList.remove("open"));
+  if (on) { b.classList.add("on"); t.classList.add("open"); }
+}
+function highlightsCard(q, c) {
   const hl = q.highlights || [];
   if (!hl.length) return "";
-  const tone = {good: "#1E7B34", bad: "#B3261E"};
-  return `<div class="card"><div class="h">This quarter · ${esc(q.label)} vs a year ago</div><div class="tiles">
-    ${hl.map(t => `<div class="tile"><div class="k">${esc(t.title)}</div><div class="v">${esc(t.value)}</div>
-      ${(t.lines || []).map(([x, tn]) => `<div class="s" style="color:${tone[tn] || "inherit"}">${esc(x)}</div>`).join("")}</div>`).join("")}
-  </div><p class="tiny muted">Green = better than a year ago (costs: growing slower than revenue), red = worse. Revenue and EPS also vs guidance and consensus once entered on the PC.</p></div>`;
+  const tone = {good: "#1E7B34", bad: "#B3261E"}, sym = CURSYM[((c || {}).analysis || {}).cur] ?? "$";
+  const head = hl.slice(0, 2), marg = [], rest = [];
+  hl.slice(2).forEach(t => (HL_MARGINS.some(k => (t.title || "").toUpperCase().includes(k)) ? marg : rest).push(t));
+  let id = 0;
+  const band = (name, items, size) => !items.length ? "" : `<div class="hlb"><div class="bn">${name}</div><div class="hlg ${size}">${items.map(t => {
+    const S = trendSpec(t.key, q.trend, sym), i = id++;
+    const lines = size == "small" ? (t.lines || []).slice(0, 3) : (t.lines || []);
+    return `<div class="ht${S ? " tap" : ""}" id="ht-${i}"${S ? ` onclick="hlTap(${i})"` : ""}><div class="k">${esc(t.title)}</div><div class="v">${esc(t.value)}</div>
+      ${lines.map(([x, tn]) => `<div class="s" style="color:${tone[tn] || "var(--muted)"}">${esc(x)}</div>`).join("")}${S ? trendPill(S) : ""}</div>
+      ${S ? `<div class="tball" id="tb-${i}">${trendChart(S)}</div>` : ""}`; }).join("")}</div></div>`;
+  return `<div class="card"><div class="h" style="text-align:center">This quarter · ${esc(q.label)} vs a year ago</div>
+    ${band("THE HEADLINE", head, "big")}${band("MARGINS", marg, "mid")}${band("CASH, DEBT &amp; SHARES", rest, "small")}
+    <p class="tiny muted" style="text-align:center">Green = better than a year ago (costs: growing slower than revenue), red = worse. Tap a tile with “Last quarters” to see its history.</p></div>`;
 }
 
 function pointers(list, title) {
@@ -800,7 +895,8 @@ function comparePage() {
   const src = [...new Set(cols.map(c => c.price_source).filter(Boolean))];
   const phoneOnly = cols.filter(c => c._src == "phone").map(c => c._t);
   html += `<div class="card"><div class="cmp-wrap"><table class="cmp"><thead><tr><th></th>${cols.map(c => `<th${c._src == "pc" ? ` onclick="location.hash='#/c/${c._t}'"` : ""}>
-      ${c.quick ? `<div class="qtag">QUICK LOOK</div>` : c._src == "phone" ? `<div class="qtag">RAW ONLY</div>` : ""}<div class="badge" style="background:${gcol(c._grade)}">${esc(c._grade || "—")}</div><div>${esc(c._t)}</div></th>`).join("")}</tr></thead>
+      ${c.quick ? `<div class="qtag">QUICK LOOK</div>` : c._src == "phone" ? `<div class="qtag">RAW ONLY</div>` : ""}<div class="badge" style="background:${gcol(c._grade)}">${esc(c._grade || "—")}</div><div>${esc(c._t)}</div>${(() => { const on = watchSet().has(c._t);
+        return heldSet().has(c._t) ? "" : `<button class="cmpw${on ? " on" : ""}" onclick="watchToggle('${c._t}', event)">${on ? "★ On your watchlist" : "☆ Add to watchlist"}</button>`; })()}</th>`).join("")}</tr></thead>
       <tbody>${rows}</tbody></table></div>
     <p class="note">${pxBusy ? "Getting live prices… " : ""}${src.length ? "Prices: " + esc(src.join("; ")) + ". " : ""}${esc(pxNote)}
     ${phoneOnly.length ? `<br>${esc(phoneOnly.join(", "))}: raw numbers only (the engine could not run on the phone); the PC grades ${phoneOnly.length > 1 ? "them" : "it"} at the next Sync.` : ""}
@@ -851,7 +947,7 @@ function company(t, sub) {
   sub = ["fund", "grade", "proj", "call", "profile", "entry"].includes(sub) ? sub : "fund";
   const c = allCos().find(x => x.ticker == t);
   if (!c) return `<div class="empty">Not found.</div>`;
-  if (selT != t) { selT = t; selQ = null; }
+  if (selT != t) { selT = t; selQ = null; rememberRecent(c); }
   const q = c.latest, f = q.fcf, u = q.uses || {};
   const v = PRES[c.ticker] || c.valuation;                    // reworked on this phone, else the PC's
   if (c.valuation && c.valuation.engine && hasEdits(c.ticker) && !PRES[c.ticker] && !PBUSY[c.ticker] && !PERR[c.ticker])
@@ -877,7 +973,7 @@ function company(t, sub) {
 
   html += checksBox(q);
   html += gradeCard(q);
-  html += highlightsCard(q);
+  html += highlightsCard(q, c);
 
   if (!q.bank && q.crypto != "treasury") html += `<div class="card"><div class="h">Free cash flow · last 12 months</div><div class="tiles">
       <div class="tile"><div class="k">FREE CASH FLOW</div><div class="v">${money(f.ttm)}</div><div class="s">${f.growth_pct == null ? "" : pct(f.growth_pct, 1) + " vs a year ago"}</div></div>
@@ -921,20 +1017,10 @@ function businessCard(c) {
     ${[["Founded", F.founded], ["CEO", F.ceo]].filter(([, v]) => v).map(([k, v]) => `<p class="small"><b>${k}:</b> ${esc(String(v))}</p>`).join("")}
     ${A && A.business.length ? `<div class="gh" style="margin-top:8px">BUSINESS MODELS AND PRODUCTS</div>${numbered(A.business, br)}
       <p class="tiny muted">From the ${esc(A.form || "annual report")}${A.year ? " FY" + esc(A.year) : ""}${A.url ? ` · <a href="${esc(A.url)}" target="_blank" rel="noopener">SEC</a>` : ""}</p>` : ""}
-    ${A && A.products.length ? `<div class="gh" style="margin-top:8px">REVENUE BY PRODUCT · SHARE OF TOTAL</div>${shareBars(A.products)}` : ""}</div>`;
+    ${A && A.products.length && !(A.one_segment && splitBy(A) == "product") ? `<div class="gh" style="margin-top:8px">REVENUE BY PRODUCT · SHARE OF TOTAL</div>${shareBars(A.products)}` : ""}</div>`;
   if (!A) return h + moatCard(b, null);
-  // revenue by segment: two pies (segments, then their parts) and the margins
-  if (A.segments.length) {
-    const sc = n => SLOTS[A.segments.findIndex(x => x[0] == n) % SLOTS.length];
-    const subs = []; A.segments.forEach(([n, w, , ss]) => (ss && ss.length ? ss : [[n, w]]).forEach(x => subs.push([x[0], x[1], n])));
-    const shade = (hex, k) => { const c_ = parseInt(hex.slice(1), 16), f = x => Math.round(x + (255 - x) * k); return `rgb(${f(c_ >> 16)},${f((c_ >> 8) & 255)},${f(c_ & 255)})`; };
-    const subCol = {}; A.segments.forEach(([n]) => { const mine = subs.filter(x => x[2] == n); mine.forEach((x, i) => subCol[x[0]] = shade(sc(n), i / Math.max(mine.length, 2) * 0.6)); });
-    h += `<div class="card"><div class="h">Revenue by segment</div>
-      <div class="gh">BY SEGMENT</div>${donut(A.segments.map(x => [x[0], x[1]]), sc)}
-      ${subs.length > A.segments.length ? `<div class="gh" style="margin-top:8px">BY SUB-SEGMENT</div>${donut(subs.map(x => [x[0], x[1]]), n => subCol[n])}` : ""}
-      ${A.segments.some(x => x[2] != null) ? `<table class="gt"><tr><th>Segment</th><th>Share</th><th>Op. margin</th></tr>${A.segments.map(x => `<tr><td>${esc(x[0])}</td><td>${x[1].toFixed(1)}%</td><td>${x[2] == null ? "—" : x[2].toFixed(1) + "%"}</td></tr>`).join("")}</table>` : ""}
-      <p class="tiny muted">${esc(A.form || "")} FY${esc(A.year || "")}, as tagged in the report.</p></div>`;
-  }
+  // the revenue split: by segment (and their parts); one segment: by product / service or by region; where it sells
+  h += revenueSplit(A);
   // the market
   const T = A.tam || {};
   h += `<div class="card"><div class="h">The market</div>`;
@@ -986,6 +1072,35 @@ function businessCard(c) {
     h += `</div>`;
   }
   return h;
+}
+const REGC = ["#2a78d6", "#1baf7a", "#eb6834", "#6250d6", "#D9A320", "#0F8FA0", "#C2457A", "#8E9AA8"];
+function splitBy(A) {          // one segment: what its parts are (older reads did not say)
+  const parts = (((A.segments || [])[0] || [])[3]) || [];
+  return A.split_by || (parts.some(x => (A.products || []).some(y => y[0] == x[0])) ? "product" : (A.regions || []).some(y => parts.some(x => x[0] == y[0])) ? "region" : null);
+}
+function revenueSplit(A) {
+  const segs = A.segments || [], one = A.one_segment || segs.length == 1, panels = [], by = splitBy(A);
+  const sc = n => SLOTS[segs.findIndex(x => x[0] == n) % SLOTS.length];
+  if (one) {                                  // one reportable segment: its split, never a pie of 100%
+    const parts = ((segs[0] || [])[3] || []).filter(x => x[1]);
+    if (parts.length >= 2) panels.push([by == "region" ? "BY REGION" : by == "product" ? "BY PRODUCT / SERVICE" : "BY PART",
+      parts, n => SLOTS[parts.findIndex(x => x[0] == n) % SLOTS.length]]);
+  } else if (segs.length) {
+    panels.push(["BY SEGMENT", segs.map(x => [x[0], x[1]]), sc]);
+    const subs = []; segs.forEach(([n, w, , ss]) => (ss && ss.length ? ss : [[n, w]]).forEach(x => subs.push([x[0], x[1], n])));
+    if (subs.length > segs.length) {
+      const shade = (hex, k) => { const c_ = parseInt(hex.slice(1), 16), f = x => Math.round(x + (255 - x) * k); return `rgb(${f(c_ >> 16)},${f((c_ >> 8) & 255)},${f(c_ & 255)})`; };
+      const subCol = {}; segs.forEach(([n]) => { const mine = subs.filter(x => x[2] == n); mine.forEach((x, i) => subCol[x[0]] = shade(sc(n), i / Math.max(mine.length, 2) * 0.6)); });
+      panels.push(["BY SUB-SEGMENT", subs.map(x => [x[0], x[1]]), n => subCol[n]]);
+    }
+  }
+  const R = (A.regions || []);
+  if (R.length >= 2 && by != "region") panels.push(["BY REGION · WHERE IT SELLS", R, n => REGC[R.findIndex(x => x[0] == n) % REGC.length]]);
+  if (!panels.length) return segs.length ? `<div class="card"><div class="h">Revenue split</div><p class="small muted">One segment, and the report gives no split of its revenue.</p></div>` : "";
+  return `<div class="card"><div class="h">${one ? "Revenue split" : "Revenue by segment"}</div>
+    ${panels.map(([t, items, col], i) => `<div class="gh"${i ? ' style="margin-top:10px"' : ""}>${t}</div>${donut(items, col)}`).join("")}
+    ${!one && segs.some(x => x[2] != null) ? `<table class="gt"><tr><th>Segment</th><th>Share</th><th>Op. margin</th></tr>${segs.map(x => `<tr><td>${esc(x[0])}</td><td>${x[1].toFixed(1)}%</td><td>${x[2] == null ? "—" : x[2].toFixed(1) + "%"}</td></tr>`).join("")}</table>` : ""}
+    <p class="tiny muted">${esc(A.form || "")} FY${esc(A.year || "")}, as tagged in the report${R.length >= 2 ? "; regions: where the customers are" : ""}.</p></div>`;
 }
 function moatCard(b, A) {
   if (!b && !(A && A.competition.length)) return "";
@@ -1293,9 +1408,11 @@ function fundCard(c) {
         <div class="small" style="font-weight:700;margin-top:2px">${esc(g.summary || "")}</div></div></div>
     ${flake(g)}
     <div class="rr"><div><div class="k">REWARDS</div>${list(g.rewards, "★", "var(--ok)")}</div>
-      <div><div class="k">RISKS</div>${list(g.risks, "!", "var(--bad)")}</div></div></div>`;
+      <div><div class="k">RISKS</div>${list(g.risks, "!", "var(--bad)")}</div></div>
+    ${(F.warns || []).length ? `<div class="warn" style="margin:10px 0 0"><div class="wh">${SIGN} Warnings · ${F.warns.length}</div><ul>${F.warns.map((x, i) =>
+      `<li><i class="${x.level == "high" ? "hi" : ""}"></i><span><b>${i + 1}. ${esc(x.head)}</b> · ${esc(x.text)}</span></li>`).join("")}</ul></div>` : ""}</div>`;
   html += `<div class="card"><div class="h">Stock fundamentals${F.price ? ` · <span class="muted">${usd(F.price)}</span>` : ""}</div>
-    <p class="tiny muted" style="text-align:center;margin:0">${[F.label ? esc(F.label) + " filings" : "", F.n_peers ? "peers: " + F.n_peers : "no peers in the Peer Groups workbook", "updated " + esc(F.asof)].filter(Boolean).join(" · ")}</p>
+    <p class="tiny muted" style="text-align:center;margin:0">${[F.label ? esc(F.label) + " filings" : "", F.n_peers ? "peers: " + F.n_peers : "", "updated " + esc(F.asof)].filter(Boolean).join(" · ")}</p>
     <div class="fleg"><span style="color:var(--ok)">● Green: better than the peers' median</span><span style="color:var(--bad)">● Red: worse</span>
       <span style="color:#6250d6;font-weight:700">● Violet rows: estimates from your projections; Tap to review on page 5</span></div></div>`;
   for (const [name, rows] of F.groups) {
@@ -1326,14 +1443,14 @@ function valuationCard(c, v, q) {
     }
     const yrs = v.target_years, ms = v.methods || [];
     const sym = v.sym || "$", usd = x => x == null ? "—" : sym + x.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    const pc = ms.find(m => m.current), sug = ms.find(m => m.suggested);
+    const pc = ms.find(m => m.current), sug = ms.find(m => m.suggested) || pc;   // none: the PC's method gave no value
     const M = ms.find(m => m.code == MPICK[c.ticker]) || pc;          // the method shown: picked here, else the PC's
     const alt = M && pc && M.code != pc.code;
     const fv = alt ? M.fair_value : v.fair_value, up = alt ? M.upside : v.upside, er = alt ? M.expected_return : v.expected_return;
     const tg = s => alt ? M.targets[s] : v.scenarios[s].targets, wt = alt ? M.weighted_targets : v.weighted_targets;
     const risks = (v.holder_risks || []).filter(x => !(q.holder_risks || []).some(y => y.head == x.head) && x.head != "This valuation ignores stock pay");
     const spTip = M && M.note ? tipI("sp-" + c.ticker, "This valuation ignores stock pay: " + M.note + ".") : "";
-    const picker = ms.length > 1 ? `<div class="mpick">
+    const picker = ms.length > 1 && M && sug ? `<div class="mpick">
         <button class="mchip${M.code == sug.code ? " on" : ""}" onclick="pickMethod('${c.ticker}','${sug.code}')">${M.code == sug.code ? "✓ " : ""}Suggested: ${esc(sug.short)}</button>
         <select class="msel${M.code != sug.code ? " alt" : ""}" onchange="pickMethod('${c.ticker}', this.value)">
           <option value="">${M.code == sug.code ? "Other methods" : "Using: " + esc(M.short)}</option>
@@ -1682,6 +1799,7 @@ function driversBox(c, v, d, M) {
       ${row("EPS growth", "eps_growth", true, all)}
       ${D.shares_m ? `${row(`Diluted shares, M ${tipI("sh-" + t, "The diluted share count you expect each year: type it to set the dilution (new shares sold, stock pay). EPS and the targets follow; the years after grow from yours. Empty = Tarsier's, which carries forward last year's dilution, at most what stock pay explains.")}`, "shares_m", false, all)}
       <tr class="calc"><td>Dilution</td>${D.dilution.map(x => `<td>${x == null ? "—" : (x > 0 ? "+" : "") + x.toFixed(1) + "%"}</td>`).join("")}</tr>` : ""}
+      ${D.net_margin ? `<tr class="calc${D.nm_row ? " flag" : ""}"${D.nm_row ? ` onclick="nmGo('${t}')"` : ""}><td>Net margin${D.nm_row ? " ⚠" : ""}</td>${D.net_margin.map(x => `<td>${x == null ? "—" : x.toFixed(1) + "%"}</td>`).join("")}</tr>` : ""}
       <tr class="calc"><td>EPS</td>${D.eps.map(x => `<td>${x == null ? "—" : sym + x.toFixed(2)}</td>`).join("")}</tr>
       ${D.eps_adj ? `<tr><td>Adj. EPS target ${tipI("ea-" + t, "Management's or your adjusted (non-GAAP) EPS for a year, e.g. from guidance. Type it in a later year only and Tarsier fills the years before it on the way. It replaces the EPS growth typed in that year (one or the other). The model's adjusted EPS is the row below.")}</td>${fys.map((_, y) => `<td>${canEdit
         ? `<input class="pin${D.eps_adj_typed[y] ? " typed" : ""}" inputmode="decimal" value="${D.eps_adj[y] == null ? "" : D.eps_adj[y]}" placeholder="—" onchange="pEdit('${t}','${s}','eps_adj',${fys[y]},this.value,false)">`
@@ -1700,7 +1818,33 @@ function driversBox(c, v, d, M) {
       <div>5. <b style="color:inherit">Valuation:</b> the method (Suggested or Other methods), the multiple per year (bear = base × 0.75, bull = base × 1.25 until typed: type the base and both follow; type the bear or bull and the base follows), the margin of safety (10% at least)</div>
       <div style="margin-top:6px"><span class="sw" style="background:#FFFBEC;border:1px solid #E2C064;color:#5B6675">12.0</span>Tarsier's estimate</div>
       <div><span class="sw" style="background:#F3F0FD;border:1px solid #C6BBF0;color:#6250d6">12.0</span>Tarsier's fade: no analyst forecast that year</div>
-      <div><span class="sw" style="background:#EAF0FF;border:1px solid #1437C8;color:#1437C8;font-weight:700">12.0</span>yours (↺ goes back)</div></div>` : ""}</div>`;
+      <div><span class="sw" style="background:#EAF0FF;border:1px solid #1437C8;color:#1437C8;font-weight:700">12.0</span>yours (↺ goes back)</div></div>` : ""}
+    ${regimeBox(c)}${nmBox(t, D)}</div>`;
+}
+// a net margin the operating income can't give: the row turns light red, the why is here (as on the PC)
+function nmBox(t, D) {
+  const L = (D && D.nm) || [];
+  if (!L.length) return "";
+  return `<div class="nmw" id="nmw-${t}"><div class="t">⚠ Check the net margin</div>
+    ${L.map(([title, years, todo], i) => `<div style="margin-top:${i ? 6 : 4}px"><b>${i + 1}. ${esc(title)}</b>
+      ${years.map(x => { const [yr, rest] = x.split(": "); return `<span class="yr">• <u>${esc(yr)}</u>${esc(rest || "")}</span>`; }).join("")}
+      <span class="todo">→ ${esc(todo)}</span></div>`).join("")}</div>`;
+}
+function nmGo(t) {
+  const el = document.getElementById("nmw-" + t); if (!el) return;
+  el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1500);
+}
+// page 2 found a new CEO, a restructuring or a big deal: weigh what is changing more than the past years
+const REGIME_TYPES = ["Management", "Restructuring", "M&A"];
+function regimeBox(c) {
+  const C = ((c.analysis || {}).changes) || {};
+  if (!C.regime) return "";
+  const ev = (C.events || []).filter(e => e.revenue || e.margin || REGIME_TYPES.includes(e.type)).slice(0, 4);
+  const when = d => { const x = new Date((d || "") + "T00:00:00Z"); return isNaN(x) ? (d || "").slice(0, 7) : x.toLocaleString("en-GB", {month: "short", year: "numeric", timeZone: "UTC"}); };
+  return `<div class="rgw"><div class="t">⚠ Take recent business changes into account</div>
+    <div class="tiny">Weigh them more than the past years when you set growth and margins. <a onclick="cTab('${c.ticker}','profile')">2 · Company analysis ›</a></div>
+    ${ev.length ? `<ol>${ev.map(e => `<li><b>${esc(when(e.date))}</b> <span class="tchip" style="background:${CHIPC[e.type] || "#ECEFF3"}">${esc(e.type)}</span>${e.revenue ? `<span class="imp ${e.revenue}">Revenue ${e.revenue == "up" ? "▲" : "▼"}</span>` : ""}${e.margin ? `<span class="imp ${e.margin}">Margin ${e.margin == "up" ? "▲" : "▼"}</span>` : ""}
+      <div>${esc((e.text || "").length > 110 ? e.text.slice(0, 107) + "…" : e.text || "")}</div></li>`).join("")}</ol>` : ""}</div>`;
 }
 
 function riskBox(list, title) {
@@ -2073,12 +2217,12 @@ function pfHover(e) {
 
 // ---------- your watchlist (page 6's ☆ on the PC): candidates, their zone and what a first batch would be ----------
 function watchCard(p) {
-  if (!PRIV) return "";
+  if (!PRIV) { const ph = phoneWatchRows(); return ph ? `<div class="card"><div class="h">Watchlist · candidates</div>${ph}</div>` : ""; }
   const WL = PRIV.watch || [], BR = p.build, cur = PRIV.currency || p.currency || "€";
   const total = PRIV.rows.reduce((a, r) => a + (r.value || r.invested || 0), 0);
   const cash = (PRIV.rows.find(r => r.t == "CASH") || {}).value || 0, R = p.rules, tgt = R ? cashTarget(marketDD(MK || D.market || {}), R) : null;
   const flag = total && tgt != null && cash / total < tgt - 0.005 ? `<div class="warn" style="margin:0 0 8px;padding:8px 10px"><div class="wh" style="font-size:12.5px">${SIGN} Cash is ${Math.round(cash / total * 100)}%, the target now ${Math.round(tgt * 100)}%: better to put this month's money in cash before buying.</div></div>` : "";
-  if (!WL.length) return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<p class="note">Empty. On the PC, 6 · Entry &amp; sizing → ☆ Add to watchlist.</p></div>`;
+  if (!WL.length) return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<p class="note">Empty on the PC: 6 · Entry &amp; sizing → ☆ Add to watchlist.</p>${phoneWatchRows()}</div>`;
   const n0 = x => Math.round(x).toLocaleString("en-US"), order = (BR && BR.order) || [];
   const rows = WL.slice().sort((a, b) => order.indexOf(a.zone || "hold") - order.indexOf(b.zone || "hold")).map(w => {
     const zq = w.zone && BR ? BR.zones[w.zone] : null;
@@ -2091,7 +2235,7 @@ function watchCard(p) {
     return `<tr><td><b>${esc(w.t)}</b><div class="tiny muted">${w.price != null ? w.price.toFixed(2) : "—"} · FV ${w.fv != null ? w.fv.toFixed(2) : "none yet"}</div></td>
       <td>${chip}<div class="tiny">${vs}</div></td><td class="r" style="text-align:right">${buy}<div class="tiny muted">target ${Math.round(w.target * 100)}%</div></td></tr>
       <tr><td colspan="3" class="tiny muted" style="border-top:0;padding-top:0">${esc(heldTxt + (w.why || []).slice(0, 2).join(", "))}</td></tr>`; }).join("");
-  return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<table class="wl">${rows}</table>
+  return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<table class="wl">${rows}</table>${phoneWatchRows()}
     <p class="tiny muted" style="margin:6px 0 0">Zones and fair values as of the PC's Sync ${esc(PRIV.saved)}. To buy: the first batch (40–60% of the position) or, if you hold it, this month's instalment; you decide where the money goes.</p></div>`;
 }
 
@@ -2104,11 +2248,18 @@ function holdingsCard(p) {
   return `<div class="card"><div class="h">Your holdings</div><table class="hl"><tr><th>Stock</th><th class="r">Weight</th><th>First buy</th><th>Last buy</th></tr>${rows}</table></div>`;
 }
 
-function portfolio() {
+const PTABS = [["", "1 · Overview"], ["watch", "2 · Watchlist"], ["tax", "3 · Tax harvesting"]];
+function portfolio(sub) {
   const p = D && D.portfolio;
   if (!p) return `<div class="empty">No portfolio yet.<br>Fill the Portfolio page in Tarsier on your PC.</div>`;
   const pass = LS.get("tarsier.pass", "");
   if (pass && !PRIV && !privBusy && !privMsg) setTimeout(() => loadPrivate(false), 0);
+  sub = ["watch", "tax"].includes(sub) ? sub : "";
+  const bar = `<div class="ptabs2">${PTABS.map(([k, l]) => `<button class="${k == sub ? "on" : ""}" onclick="location.hash='#/portfolio${k ? "/" + k : ""}'">${l}</button>`).join("")}</div>`;
+  const lock = PRIV ? "" : !pass ? `<div class="card"><p class="note" style="margin:0">Save the private passphrase in <a href="#/settings">Settings</a> (the same as on the PC) to see your ${sub == "tax" ? "gains and losses" : "performance, watchlist and holdings"}.</p></div>`
+    : !PRIV ? `<div class="card"><p class="note" style="margin:0">${esc(privMsg || "Unlocking your holdings…")}</p></div>` : "";
+  if (sub == "watch") return bar + watchAddCard() + watchCard(p) + recentCard() + lock;
+  if (sub == "tax") return bar + (PRIV ? taxCard() : lock);
   const STY = {Growth: "#2a78d6", Value: "#eb6834", Dividend: "#1baf7a", "Blend (index fund)": "#6250d6"};
   const mk = list => { const order = list.map(([n]) => n).filter(n => n != "Other" && n != "Not classified" && n != "CASH");
     return n => n == "CASH" ? "#8E9AA8" : n == "Other" ? "#AEB6C1" : n == "Not classified" ? "#D5DAE1" : (STY[n] && list === p.style ? STY[n] : SLOTS[order.indexOf(n) % SLOTS.length]); };
@@ -2118,16 +2269,127 @@ function portfolio() {
   const shown = fold(st, 11).concat(ca), folded = st.length - shown.filter(([n]) => n != "CASH" && n != "Other").length;   // in "Other"
   const tk = mk(shown), marks = Object.assign({}, p.marks || {});
   (p.holdings || []).forEach(h => { if (h.fund) marks[h.t] = "fund"; });
-  return `${perfTiles()}
+  return `${bar}${perfTiles()}
     <div class="card"><div class="h">By company · ${st.length} stocks</div>${donut(shown, tk, {number: true, key: "ticker", refs, folded, marks: p.marks ? marks : null})}
     ${p.marks ? `<p class="tiny muted" style="margin:6px 0 0">Box: stock grade (“?” = Tarsier's default projection) · ●: risk, <span style="color:${RCOL[1]}">●</span> very low → <span style="color:${RCOL[5]}">●</span> very high</p>` : ""}</div>
     ${investorCard(p)}
     <div class="card"><div class="h">By sector</div>${donut(fold(p.sector), mk(p.sector), {key: "sector", refs})}</div>
     <div class="card"><div class="h">By style</div>${donut(p.style, mk(p.style), {key: "style", refs})}</div>
     <p class="note" style="text-align:center">Shares of the portfolio's value at the PC's last Sync. Amounts never leave the PC unlocked.</p>
-    ${marketCard()}${warningsBox(p)}${perfCard()}${watchCard(p)}${holdingsCard(p)}
-    ${!pass ? `<div class="card"><p class="note" style="margin:0">Save the private passphrase in <a href="#/settings">Settings</a> (the same as on the PC) to see your performance, watchlist and holdings.</p></div>`
-      : !PRIV ? `<div class="card"><p class="note" style="margin:0">${esc(privMsg || "Unlocking your holdings…")}</p></div>` : ""}`;
+    ${marketCard()}${warningsBox(p)}${perfCard()}${moneyCard()}${holdingsCard(p)}${lock}`;
+}
+
+// ---------- watchlist: add a ticker here, the companies you looked at lately ----------
+function watchSet() { return new Set([...((PRIV && PRIV.watch) || []).map(w => w.t), ...LS.get("tarsier.watch_add", [])]); }
+function heldSet() { return new Set(((D && D.portfolio && D.portfolio.holdings) || []).map(h => h.t).concat(Object.values((D && D.portfolio && D.portfolio.aliases) || {}))); }
+let wMsg = "";
+function watchAdd(raw) {
+  const t = (raw || "").trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, "");
+  if (!t) return;
+  const L = LS.get("tarsier.watch_add", []);
+  if (watchSet().has(t)) wMsg = `${t} is already on the watchlist.`;
+  else { L.unshift(t); LS.set("tarsier.watch_add", L); wMsg = `${t} added on this phone.`; }
+  route();
+}
+function watchDel(t) { LS.set("tarsier.watch_add", LS.get("tarsier.watch_add", []).filter(x => x != t)); wMsg = ""; route(); }
+function watchToggle(t, ev) { if (ev) ev.stopPropagation(); if (LS.get("tarsier.watch_add", []).includes(t)) watchDel(t); else if (!watchSet().has(t)) watchAdd(t); else route(); }
+function watchAddCard() {
+  return `<div class="card"><div class="h">Add to the watchlist</div>
+    <form class="wadd" onsubmit="watchAdd(this.t.value);return false"><input name="t" placeholder="Ticker, e.g. MSFT" autocapitalize="characters" autocomplete="off"><button>＋ Add</button></form>
+    <p class="tiny muted" style="margin:4px 0 0">${wMsg ? esc(wMsg) + " " : ""}Added here: kept on this phone (the PC's watchlist stays private). Zones and the fair value come from the PC: add it there too (6 · Entry &amp; sizing → ☆).</p></div>`;
+}
+function phoneWatchRows() {
+  const pcw = new Set(((PRIV && PRIV.watch) || []).map(w => w.t));
+  const L = LS.get("tarsier.watch_add", []).filter(t => !pcw.has(t));
+  if (!L.length) return "";
+  return `<div class="gh" style="margin-top:10px">ADDED ON THIS PHONE</div><table class="wl">${L.map(t => {
+    const c = allCos().find(x => x.ticker == t), v = c && c.valuation, g = c && c.latest;
+    const up = v && v.fair_value != null && v.price ? (v.price / v.fair_value - 1) * 100 : null;
+    return `<tr><td><b${c ? ` onclick="location.hash='#/c/${t}'" style="cursor:pointer"` : ""}>${esc(t)}</b>${g && g.grade ? ` <span class="gmark" style="background:${gcol(g.grade)};color:#fff">${esc(g.grade)}</span>` : ""}
+      <div class="tiny muted">${c ? esc(c.name) : "not followed on the PC yet"}</div></td>
+      <td class="tiny">${v && v.fair_value != null ? `FV ${v.fair_value.toFixed(2)}` : "no fair value yet"}${up != null ? `<div style="color:${up <= 0 ? "var(--ok)" : "var(--bad)"}">${up <= 0 ? "−" : "+"}${Math.abs(up).toFixed(0)}% vs FV</div>` : ""}</td>
+      <td style="text-align:right"><button class="wbtn sm held" onclick="watchDel('${t}')">✕ Remove</button></td></tr>`; }).join("")}</table>`;
+}
+function recentCard() {
+  const R = LS.get("tarsier.recent", []);
+  if (!R.length) return `<div class="card"><div class="h">Reviewed lately</div><p class="note" style="margin:0">The companies you open appear here.</p></div>`;
+  const W = watchSet(), H = heldSet();
+  return `<div class="card"><div class="h">Reviewed lately</div><table class="hl"><tr><th>Company</th><th>Grade</th><th>Opened</th><th class="r"></th></tr>
+    ${R.slice(0, 12).map(r => { const btn = H.has(r.t) ? `<button class="wbtn sm held">In the portfolio</button>` : W.has(r.t)
+        ? `<button class="wbtn sm on" onclick="watchToggle('${r.t}', event)">★ On the watchlist</button>` : `<button class="wbtn sm" onclick="watchToggle('${r.t}', event)">☆ Add</button>`;
+      return `<tr><td onclick="location.hash='#/c/${r.t}'" style="cursor:pointer"><b>${esc(r.t)}</b><div class="tiny muted">${esc((r.name || "").slice(0, 28))}</div></td>
+        <td>${r.g ? `<span class="gmark" style="background:${gcol(r.g)};color:#fff">${esc(r.g)}</span>` : "—"}<div class="tiny muted">${esc(r.q || "")}</div></td>
+        <td class="tiny">${esc(pfDate(r.when.slice(0, 10)))}</td><td class="r">${btn}</td></tr>`; }).join("")}</table></div>`;
+}
+function rememberRecent(c) {
+  const R = LS.get("tarsier.recent", []).filter(r => r.t != c.ticker);
+  R.unshift({t: c.ticker, name: c.name, g: c.latest && c.latest.grade, q: c.latest && c.latest.label, when: new Date().toISOString().slice(0, 16)});
+  LS.set("tarsier.recent", R.slice(0, 20));
+}
+
+// ---------- money added: deposits and withdrawals by year (private.json) ----------
+function moneyCard() {
+  const M = PRIV && PRIV.money;
+  if (!PRIV) return "";
+  if (!M) return `<div class="card"><div class="h">Money added · by year</div><p class="note" style="margin:0">Import your broker's account statement on the PC (Portfolio → Overview), then Sync.</p></div>`;
+  const cur = PRIV.currency || "€", m = v => (v < 0 ? "−" : "") + cur + Math.round(Math.abs(v)).toLocaleString("en-US");
+  const now = new Date(), first = M.years[M.years.length - 1];
+  const rows = M.years.map(d => { let n = +d.y == now.getFullYear() ? now.getMonth() + 1 : 12;
+    if (d === first) { const f = d.months.findIndex(v => v); n = Math.max(1, n - (f < 0 ? 0 : f)); }
+    return `<tr><td><b>${d.y}</b></td><td class="r">${m(d.in)}</td><td class="r" style="color:${d.out ? "var(--bad)" : "inherit"}">${d.out ? m(d.out) : "—"}</td><td class="r"><b>${m(d.net)}</b></td><td class="r">${m(d.net / n)}</td></tr>`; }).join("");
+  const y0 = M.years[0], mx = Math.max(...y0.months.map(Math.abs), 1), W = 330, H = 130, base = H - 20, bw = (W - 20) / 12;
+  const bars = y0.months.map((v, i) => { const h = Math.abs(v) / mx * (base - 14), x = 10 + i * bw;
+    return `<rect x="${(x + bw * .15).toFixed(1)}" y="${(v >= 0 ? base - h : base).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${Math.max(v ? 1 : 0, h).toFixed(1)}" fill="${v >= 0 ? "#2a78d6" : "#B3261E"}"/>
+      <text x="${(x + bw / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="#6B7785">${"JFMAMJJASOND"[i]}</text>`; }).join("");
+  return `<div class="card"><div class="h">Money added · by year</div>
+    <table class="hl"><tr><th>Year</th><th class="r">Deposited</th><th class="r">Withdrawn</th><th class="r">Net added</th><th class="r">Per month</th></tr>${rows}</table>
+    <p class="small" style="margin:6px 0"><b>Since the start: ${m(M.years.reduce((a, d) => a + d.net, 0))} added</b></p>
+    <div class="gh" style="margin-top:6px">${y0.y}, MONTH BY MONTH</div>
+    <svg width="100%" viewBox="0 0 ${W} ${H}" style="background:#F7F8FA;border-radius:8px"><line x1="8" y1="${base}" x2="${W - 8}" y2="${base}" stroke="#D9DEE5"/>${bars}</svg>
+    <p class="tiny muted" style="margin:6px 0 0">From the broker's account statement, as of the PC's Sync ${esc(PRIV.saved)}${M.deposits.length ? ". Counted as deposits: " + esc(M.deposits.join(", ")) : ""}.</p></div>`;
+}
+
+// ---------- tax harvesting (Portugal, 28%): FIFO in €, worked out on the PC; amounts only in private.json ----------
+let TXY = null;
+function taxCard() {
+  const T = PRIV.tax;
+  if (!T) return `<div class="card"><div class="h">Tax harvesting</div><p class="note" style="margin:0">No transactions yet. On the PC (Portfolio → 3 · Tax harvesting) import your brokers' files (CSV or Excel), then Sync.</p></div>`;
+  const y = T.order.includes(TXY) ? TXY : T.order[0], d = T.years[y], cur = y == T.this;
+  const e = (v, sign) => v == null ? "—" : (v < 0 ? "−" : sign && v > 0 ? "+" : "") + "€" + Math.abs(v).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const pl = n => n == 1 ? "" : "s", ng = d.rows.filter(r => r.gain > 0).length, nl = d.rows.filter(r => r.gain < 0).length, rp = Math.round(T.rate * 100);
+  const tile = (k, v, s_, col, red) => `<div${red ? ' class="red"' : ""}><div class="k">${k}</div><div class="v" style="color:${col}">${v}</div><div class="s">${s_}</div></div>`;
+  const ws = [];
+  if (d.unknown) ws.push(["high", "Cost not known", `${d.unknown} sale${pl(d.unknown)} of shares bought before the file starts: export a longer period from your broker.`]);
+  if (d.fx) ws.push(["high", "Rate not known", `${d.fx} sale${pl(d.fx)} in another currency: get the prices on the PC (↻ Prices).`]);
+  if (!T.fees && d.rows.length) ws.push(["watch", "Fees not counted", "import the transactions file again on the PC to read the fees (they lower the gain)."]);
+  if (d.short) ws.push(["watch", "Held under a year", `${d.short} profitable sale${pl(d.short)}: with income in the top bracket, their gain is added to your income (englobamento).`]);
+  if (cur && !T.prices) ws.push(["watch", "No prices yet", "the PC had no prices at its last Sync."]);
+  let h = `<div class="card"><div class="h">Tax harvesting · ${esc(y)}</div>
+    <div class="ybar">${T.order.map(x => `<button class="${x == y ? "on" : ""}" onclick="TXY='${x}';route()">${x}</button>`).join("")}</div>
+    <div class="ttiles">${tile("GAINS REALISED", e(d.gains), `${ng} sale${pl(ng)} at a profit`, "var(--ok)")}${tile("LOSSES REALISED", e(d.losses), `${nl} sale${pl(nl)} at a loss`, "var(--bad)")}
+      ${tile("NET RESULT", e(d.net, true), "gains − losses", d.net >= 0 ? "var(--ok)" : "var(--bad)")}${tile("NOT COVERED YET", e(d.uncovered), d.uncovered ? "gain no loss covers" : "the losses cover the gains", d.uncovered ? "var(--bad)" : "var(--ok)")}
+      ${tile(`TAX AT ${rp}%`, e(d.tax), "on " + e(d.uncovered), d.tax ? "var(--bad)" : "var(--ok)", !!d.tax)}</div>
+    <p class="tiny muted" style="text-align:center;margin:6px 0 0">Sales matched FIFO (oldest shares first) · € at each trade's rate${T.sources.length ? " · " + esc(T.sources.join(", ")) : ""}</p>
+    ${ws.length ? `<div class="warn" style="margin:10px 0 0"><div class="wh">${SIGN} Check · ${ws.length}</div><ul>${ws.map(([lv, hd, tx], i) => `<li><i class="${lv == "high" ? "hi" : ""}"></i><span><b>${i + 1}. ${esc(hd)}</b> · ${esc(tx)}</span></li>`).join("")}</ul></div>` : ""}</div>`;
+  h += `<div class="card"><div class="h">Sales in ${esc(y)} · matched FIFO</div>${!d.rows.length ? `<p class="note" style="margin:0">No sales in ${esc(y)}.</p>` :
+    `<table class="hl"><tr><th>Date · company</th><th class="r">Sold for</th><th class="r">Cost</th><th class="r">Result</th></tr>${d.rows.map(r => {
+      const held = r.days == null ? "" : r.days < 365 ? `${r.days} days` : `${(r.days / 365).toFixed(1)} years`;
+      return `<tr><td><span class="tiny muted">${esc(r.date)}</span><div>${esc(r.name.slice(0, 26))}</div><div class="tiny muted">${r.qty} sh${held ? " · " + `<span style="color:${r.days < 365 && r.gain > 0 ? "var(--bad)" : "inherit"}">${held}</span>` : ""}${r.unknown ? ' · <span style="color:var(--bad)">⚠ cost not known</span>' : ""}</div></td>
+        <td class="r">${e(r.proceeds)}</td><td class="r">${e(r.cost)}</td><td class="r" style="color:${r.gain >= 0 ? "var(--ok)" : "var(--bad)"}"><b>${e(r.gain, true)}</b></td></tr>`; }).join("")}</table>
+    <p class="small" style="margin:6px 0 0"><b>Total · gains ${e(d.gains)} · losses ${e(d.losses)} · net ${e(d.net, true)}</b></p>`}</div>`;
+  h += `<div class="card"><div class="h">Losses you could realise${cur && d.uncovered ? " · to cover " + e(d.uncovered) : ""}</div>`;
+  if (!cur) h += `<p class="note" style="margin:0">${esc(y)} is closed: harvesting only helps in the current year.</p>`;
+  else if (!T.harvest.length) h += `<p class="note" style="margin:0">${T.prices ? "No position is at a loss today." : "No prices at the PC's last Sync."}</p>`;
+  else {
+    let k = 0;
+    h += `<table class="hl"><tr><th>Sell (FIFO)</th><th class="r">Realises</th><th class="r">Covers</th><th class="r">Still</th></tr>${T.harvest.map(c => {
+      const inp = c.covers != null, part = c.shares < c.held - 1e-6;
+      return `<tr${inp ? ' style="font-weight:700"' : ""}><td>${inp ? ++k + ". " : ""}${esc(c.name.slice(0, 28))}<div class="tiny muted" style="font-weight:400">${c.shares}${part ? " of " + c.held : " (all)"} sh · €${c.price.toFixed(2)} · worth ${e(c.value)}</div></td>
+        <td class="r" style="color:var(--bad)">${e(c.loss)}</td><td class="r" style="color:var(--ok)">${inp ? e(c.covers) : ""}</td><td class="r muted" style="font-weight:400">${inp ? e(c.left) : ""}</td></tr>`; }).join("")}</table>
+      <p class="small" style="margin:6px 0 0"><b>${d.uncovered ? (k ? `Selling the ${k} numbered position${pl(k)} ` + (T.left <= 0.5 ? "covers the whole gain: no tax." : `leaves ${e(T.left)} uncovered → ${e(T.left * T.rate)} of tax.`) : "")
+        : "Nothing to cover this year: a loss realised now would only matter if you sell at a gain later."}</b></p>`;
+  }
+  return h + `<p class="tiny muted" style="margin:6px 0 0">${T.px_day ? `Prices: last close ${esc(T.px_day)}, in €. ` : ""}As of the PC's Sync ${esc(PRIV.saved)}. Not advice: taxes are one reason among many to sell.</p></div>`;
 }
 
 function saveToken(v) {
@@ -2861,7 +3123,7 @@ function route() {
   else if (!D) html = `<div class="empty">No data yet.<br>Press Publish to phone in Tarsier on your PC.</div>`;
   else if (m) { html = company(m[1].toUpperCase(), m[2]); $("#n-w").classList.add("on"); }
   else if (h.startsWith("#/compare")) { html = comparePage(); $("#n-c").classList.add("on"); }
-  else if (h.startsWith("#/portfolio")) { html = portfolio(); $("#n-p").classList.add("on"); }
+  else if (h.startsWith("#/portfolio")) { html = portfolio(h.split("/")[2]); $("#n-p").classList.add("on"); }
   else if (h.startsWith("#/method")) { html = method(); $("#n-m").classList.add("on"); }
   else if (h.startsWith("#/settings")) { html = settingsPage(); $("#n-s").classList.add("on"); }
   else if (h.startsWith("#/macro")) { html = macroPage(); $("#n-x").classList.add("on"); }
