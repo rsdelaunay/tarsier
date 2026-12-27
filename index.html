@@ -343,7 +343,7 @@ p{margin:6px 0}
 <nav>
   <a href="#/" id="n-t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg>Today</a>
   <a href="#/research" id="n-w"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Companies</a>
-  <a href="#/wanted" id="n-r"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>Most Wanted</a>
+  <a href="#/calendar" id="n-d"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Calendar</a>
   <a href="#/portfolio" id="n-p"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/></svg>Portfolio</a>
   <a href="#/more" id="n-o"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>More</a>
 </nav>
@@ -3075,13 +3075,13 @@ function method() {
   <p class="note" style="text-align:center">Tarsier Research ${D ? "v" + esc(D.version) + " · method " + esc(D.method) : ""}<br>Educational analysis, not investment advice.</p>`;
 }
 
-const UNDER_MORE = ["compare", "macro", "markets", "calendar", "news", "method", "settings"];
+const UNDER_MORE = ["wanted", "compare", "macro", "markets", "news", "method", "settings"];
 function route() {
   const h = location.hash || "#/", k = h.split("/")[1] || "";
   const m = h.match(/^#\/c\/([A-Z0-9.\-]+)(?:\/(\w+))?/i);
   $("#hd").classList.toggle("has-back", !!m || UNDER_MORE.includes(k));
   document.querySelectorAll("nav a").forEach(a => a.classList.remove("on"));
-  $(m || k == "research" ? "#n-w" : k == "wanted" ? "#n-r" : k == "portfolio" ? "#n-p" : k == "more" || UNDER_MORE.includes(k) ? "#n-o" : "#n-t").classList.add("on");
+  $(m || k == "research" ? "#n-w" : k == "calendar" ? "#n-d" : k == "portfolio" ? "#n-p" : k == "more" || UNDER_MORE.includes(k) ? "#n-o" : "#n-t").classList.add("on");
   let html;
   if (k == "settings") html = settingsPage();
   else if (k == "news") html = newsPage();
