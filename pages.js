@@ -74,8 +74,9 @@ function stripHtml(c) {
 }
 
 // ---------- More ----------------------------------------------------------------------------------------------------------------
-const MOREP = [["compare", "Compare", "Side by side", '<path d="M5 20V9M12 20V4M19 20v-8"/>'], ["macro", "Macro", "Rates, inflation, sectors", '<path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/>'],
-  ["markets", "Markets", "Cycle, mood, breadth", '<path d="M4 20V10M9 20V6M14 20v-8M19 20V4"/><path d="M3 20h18"/>'], ["calendar", "Calendar", "Results, Fed, US data", '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],
+const MOREP = [["wanted", "Most Wanted", "The S&amp;P 500, graded", '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>'],
+  ["compare", "Compare", "Side by side", '<path d="M5 20V9M12 20V4M19 20v-8"/>'], ["macro", "Macro", "Rates, inflation, sectors", '<path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/>'],
+  ["markets", "Markets", "Cycle, mood, breadth", '<path d="M4 20V10M9 20V6M14 20v-8M19 20V4"/><path d="M3 20h18"/>'],
   ["news", "News", "Headlines", '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>'], ["method", "Method", "How it works", '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'],
   ["settings", "Settings", "Passphrase, keys", '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']];
 function morePage() {
