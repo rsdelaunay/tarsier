@@ -27,7 +27,7 @@ header .tag{font:10px Consolas,monospace;color:var(--gold);text-align:right;line
 main{padding:12px;max-width:640px;margin:0 auto}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:5;
 padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:8px 0 9px;color:var(--muted);text-decoration:none;font-size:9.5px;font-weight:600;min-width:0;letter-spacing:-.1px}
+nav a{flex:1;text-align:center;padding:8px 0 9px;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:600;min-width:0;letter-spacing:-.1px}
 .nw-seg{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}.nw-seg .k{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin-right:2px}
 .nw-seg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font:600 12px inherit;font-family:inherit;color:var(--ink)}
 .nw-seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}.nw-seg select,.nw-seg input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:13px inherit;font-family:inherit;background:#fff}
@@ -330,6 +330,7 @@ p{margin:6px 0}
 .qt{font:700 15px Georgia,serif;margin:12px 0 4px}
 .hist span{font-size:9px;color:var(--muted);margin-top:3px;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="pages.css">
 </head>
 <body>
 <header id="hd">
@@ -340,14 +341,11 @@ p{margin:6px 0}
 </header>
 <main id="app"><div class="empty">Loading…</div></main>
 <nav>
-  <a href="#/" id="n-w"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Research</a>
-  <a href="#/compare" id="n-c"><svg viewBox="0 0 24 24"><path d="M5 20V9M12 20V4M19 20v-8"/></svg>Compare</a>
+  <a href="#/" id="n-t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7"/></svg>Today</a>
+  <a href="#/research" id="n-w"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Companies</a>
+  <a href="#/wanted" id="n-r"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>Most Wanted</a>
   <a href="#/portfolio" id="n-p"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 5"/></svg>Portfolio</a>
-  <a href="#/macro" id="n-x"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/></svg>Macro</a>
-  <a href="#/markets" id="n-k"><svg viewBox="0 0 24 24"><path d="M4 20V10M9 20V6M14 20v-8M19 20V4"/><path d="M3 20h18"/></svg>Markets</a>
-  <a href="#/news" id="n-n"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>News</a>
-  <a href="#/method" id="n-m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Method</a>
-  <a href="#/settings" id="n-s"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+  <a href="#/more" id="n-o"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>More</a>
 </nav>
 <script src="sec.js"></script>
 <script>
@@ -619,7 +617,7 @@ function howShort(v) {
 
 function cardHtml(c) {
   const q = c.latest, v = c.valuation;
-  const right = v && v.fair_value != null ? `<div class="fv">${usd(v.fair_value)}</div>
+  const right = v && v.fair_value != null ? `<div class="fv">${tv(c, v.fair_value)}</div>
      ${v.upside != null ? `<div class="tiny ${v.upside >= 0 ? "up" : "down"}">${pct(v.upside, 1)} vs price</div>` : ""}
      <div class="how">${howShort(v)}</div>` : "";
   return `<div class="card co" onclick="location.hash='#/c/${c.ticker}'">
@@ -656,7 +654,7 @@ function research() {
   return `<input class="search" type="search" placeholder="Search ticker, company or industry" value="${esc(query)}" oninput="setQuery(this.value)">
     <div class="sectors">${[["All", allCos().length], ...secs.map(k => [k, count[k]])].map(([k, n]) =>
       `<button class="${sector == k ? "on" : ""}" onclick='setSector(${JSON.stringify(k)})'>${esc(k)}<span>${n}</span></button>`).join("")}</div>
-    <div class="summary"><span class="small muted">Updated ${esc(D.generated)}</span>
+    ${syncLine()}<div class="summary"><span></span>
     <span class="sorts">${[["grade","Grade"],["upside","Upside"],["az","A–Z"]].map(([k, l]) =>
       `<button class="${sortBy == k ? "on" : ""}" onclick="sortBy='${k}';route()">${l}</button>`).join("")}</span></div>
     ${lookMsg ? `<p class="note">${esc(lookMsg)}</p>` : ""}
@@ -958,8 +956,8 @@ function company(t, sub) {
       <div><div class="t">${esc(c.ticker)}</div><div class="small muted">${esc(c.name)}</div>
       <div class="small">${esc(q.label)} · <b>${q.score ?? "n/a"}</b> / 100 ${quickChip(c)}${chips(q)}</div></div></div>
       ${quickOf(c) ? `<p class="note">Quick look: graded automatically from the SEC filings${quickOf(c).source == "phone" ? (graded(c.ticker) ? " after you looked it up on the phone" : " on this phone, with the same engine as the PC") : ""}, with default projections and no execution inputs. Grade it on the PC (Companies → Check SEC and grade) to make it yours.</p>` : ""}
-      ${sub == "grade" ? `<div class="facts">${facts.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}</div>
-    <div class="ctabs">${CTABS.filter(([k]) => k != "cmp" || c.compare).map(([k, l]) => `<button class="${k == sub ? "on" : ""}" onclick="cTab('${c.ticker}','${k}')">${l}${k == "cmp" ? " →" : ""}</button>`).join("")}</div>`;
+      ${stripHtml(c)}${sub == "grade" ? `<div class="facts">${facts.map(s => `<span>${esc(s)}</span>`).join("")}</div>` : ""}</div>
+    <div class="ctabs">${CTABS.filter(([k]) => k != "cmp" || c.compare).map(([k, l]) => `<button class="${k == sub ? "on" : ""}" onclick="cTab('${c.ticker}','${k}')">${k == "profile" && noReport(c) ? "⚠ " : ""}${l}${k == "cmp" ? " →" : ""}</button>`).join("")}</div>`;
 
   if (sub == "fund") return html + fundCard(c) + `<p class="note" style="text-align:center">Educational analysis, not investment advice.</p>`;
   setTimeout(() => { const b = document.querySelector(".ctabs button.on"); if (b) b.scrollIntoView({inline: "center", block: "nearest"}); }, 0);
@@ -974,6 +972,7 @@ function company(t, sub) {
   html += checksBox(q);
   html += gradeCard(q);
   html += highlightsCard(q, c);
+  html += recurringCard(c) + growthCard(c);
 
   if (!q.bank && q.crypto != "treasury") html += `<div class="card"><div class="h">Free cash flow · last 12 months</div><div class="tiles">
       <div class="tile"><div class="k">FREE CASH FLOW</div><div class="v">${money(f.ttm)}</div><div class="s">${f.growth_pct == null ? "" : pct(f.growth_pct, 1) + " vs a year ago"}</div></div>
@@ -1008,14 +1007,20 @@ function shareBars(list) {
   const mx = Math.max(...list.map(x => x[1] || 0), 1);
   return list.map(([n, w]) => `<div class="sbar"><span class="n">${esc(n)}</span><span class="b"><i style="width:${(w / mx * 100).toFixed(0)}%"></i></span><span class="v">${w.toFixed(0)}%</span></div>`).join("");
 }
+const noReport = c => !quickOf(c) && !((c.analysis || {}).business || []).length;
 function businessCard(c) {
+  const need = noReport(c) ? `<div class="warn"><div class="wh">${SIGN} The annual report is not here yet</div><ul><li><i></i><span>Missing: what the company does, revenue by segment and region, competition, R&D and deals</span></li>
+    <li><i></i><span>Open 2 · Company analysis on the PC: it reads the 10-K or 20-F, or says where to get it. Then Sync</span></li></ul></div>` : "";
+  return need + businessBody(c);
+}
+function businessBody(c) {
   const b = c.business, A = c.analysis;
   if (!b && !A) return `<div class="empty">No company analysis for ${esc(c.ticker)} yet.<br>Open it on the PC (2 · Company analysis), then Sync.</div>`;
   const F = (b && b.facts) || {}, br = (A && A.brands) || [];
   let h = `<div class="card"><div class="h">${esc(c.ticker)} — ${esc(c.name)}</div>
     ${b && b.hq ? `<p class="small muted">${esc(b.hq)}${b.industry ? " · " + esc(b.industry) : ""}</p>` : ""}
     ${[["Founded", F.founded], ["CEO", F.ceo]].filter(([, v]) => v).map(([k, v]) => `<p class="small"><b>${k}:</b> ${esc(String(v))}</p>`).join("")}
-    ${A && A.business.length ? `<div class="gh" style="margin-top:8px">BUSINESS MODELS AND PRODUCTS</div>${numbered(A.business, br)}
+    ${A && (A.business || []).length ? `<div class="gh" style="margin-top:8px">BUSINESS MODELS AND PRODUCTS</div>${numbered(A.business, br)}
       <p class="tiny muted">From the ${esc(A.form || "annual report")}${A.year ? " FY" + esc(A.year) : ""}${A.url ? ` · <a href="${esc(A.url)}" target="_blank" rel="noopener">SEC</a>` : ""}</p>` : ""}
     ${A && A.products.length && !(A.one_segment && splitBy(A) == "product") ? `<div class="gh" style="margin-top:8px">REVENUE BY PRODUCT · SHARE OF TOTAL</div>${shareBars(A.products)}` : ""}</div>`;
   if (!A) return h + moatCard(b, null);
@@ -1098,7 +1103,7 @@ function revenueSplit(A) {
   if (R.length >= 2 && by != "region") panels.push(["BY REGION · WHERE IT SELLS", R, n => REGC[R.findIndex(x => x[0] == n) % REGC.length]]);
   if (!panels.length) return segs.length ? `<div class="card"><div class="h">Revenue split</div><p class="small muted">One segment, and the report gives no split of its revenue.</p></div>` : "";
   return `<div class="card"><div class="h">${one ? "Revenue split" : "Revenue by segment"}</div>
-    ${panels.map(([t, items, col], i) => `<div class="gh"${i ? ' style="margin-top:10px"' : ""}>${t}</div>${donut(items, col)}`).join("")}
+    ${panels.map(([t, items, col], i) => `<div class="gh"${i ? ' style="margin-top:10px"' : ""}>${t}</div>${donut(items, col, {growth: A.growth})}`).join("")}
     ${!one && segs.some(x => x[2] != null) ? `<table class="gt"><tr><th>Segment</th><th>Share</th><th>Op. margin</th></tr>${segs.map(x => `<tr><td>${esc(x[0])}</td><td>${x[1].toFixed(1)}%</td><td>${x[2] == null ? "—" : x[2].toFixed(1) + "%"}</td></tr>`).join("")}</table>` : ""}
     <p class="tiny muted">${esc(A.form || "")} FY${esc(A.year || "")}, as tagged in the report${R.length >= 2 ? "; regions: where the customers are" : ""}.</p></div>`;
 }
@@ -1154,18 +1159,19 @@ function entContext(c) {
   out.conviction = pub && pub.conviction;
   return out;
 }
+const fvTraded = (c, v) => v.fair_value ? v.fair_value * ((c.traded && c.traded.k) || 1) : null;      // in the currency of the chart
 async function entGo(t, refetch) {
   const c = allCos().find(x => x.ticker == t); if (!c || ENTBUSY[t]) return;
   ENTBUSY[t] = true; ENTMSG[t] = "Reading 10 years of prices…"; route();
   try {
     if (refetch || !ENTRAW[t]) {
       const get = async s => { const r = await fetch(`${RELAY}/hist/${encodeURIComponent(s)}`); if (!r.ok) throw new Error(r.status == 404 ? "the relay has no /hist route yet: paste the new worker.js into Cloudflare" : "Yahoo did not answer (" + r.status + ")"); return await r.text(); };
-      ENTRAW[t] = {chart: await get(t), spy: ENTRAW.SPY || (ENTRAW.SPY = await get("SPY"))};
+      ENTRAW[t] = {chart: await get((c.traded && c.traded.symbol) || t), spy: ENTRAW.SPY || (ENTRAW.SPY = await get("SPY"))};
     }
     const v = PRES[t] || c.valuation || {}, x = entContext(c);
     const py = await engine(m => { ENTMSG[t] = m; route(); });
     py.globals.set("E_", JSON.stringify({ticker: t, chart: ENTRAW[t].chart, spy: ENTRAW[t].spy, earnings: c.earnings_dates || [],
-      fv: v.fair_value || null, held: x.held, target: x.target, total: x.total, fx: x.fx, span: 504}));
+      fv: fvTraded(c, v), held: x.held, target: x.target, total: x.total, fx: x.fx, span: 504}));
     const r = JSON.parse(py.runPython("phone_engine.entry(E_)"));
     if (r.error) throw new Error(r.error);
     r.ctx = x; ENT[t] = r; ENTMSG[t] = "";
@@ -1256,7 +1262,7 @@ function entHover(e) {
 function entryCard(c) {
   const t = c.ticker, r = ENT[t] && ENT[t].ticker == t ? ENT[t] : null;
   const v = PRES[t] || c.valuation || {};
-  if (r && r.fv != (v.fair_value || null) && !ENTBUSY[t]) setTimeout(() => entGo(t), 0);     // the projection moved the fair value
+  if (r && r.fv != fvTraded(c, v) && !ENTBUSY[t]) setTimeout(() => entGo(t), 0);     // the projection moved the fair value
   if (!r && !ENTBUSY[t] && !ENTMSG[t]) setTimeout(() => entGo(t), 0);
   const help = tipPts("en-" + t, ["The fundamentals decide IF you buy (below the fair value); this tab helps with WHEN and HOW MUCH",
     "First: the exposure you want in this company (by conviction: up to 30 / 10 / 3%, or your own); at it, nothing more is bought",
@@ -1264,13 +1270,14 @@ function entryCard(c) {
     "Monthly DCA zone: 4× Deep value · 3× Strong add · 2× Add more · 1× Regular buy (all under the fair value) · Hold · Trim a little · Trim. It sets the first batch (40–60% of the position) and the months for the rest (6 to 2)",
     "Light green boxes: high-volume zones of the period shown (where most shares changed hands): they tend to hold as support or resistance; the darkest is the busiest",
     "Prices: Yahoo Finance, 10 years daily, through the relay. The same rules as the PC (6 · Entry & sizing)"]);
-  const head = `<div class="card"><div class="h">Entry & sizing ${help}</div>`;
+  const head = `<div class="card"><div class="h"><span class="nb">1</span>How much you want ${help}</div>`, cs = (c.traded && c.traded.cur) || "$";
+  const usd = z => z == null ? "—" : (cs == "US$" ? "$" : cs) + z.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   if (!r) return head + `<p class="note">${esc(ENTMSG[t] || "Reading the prices…")}</p>${ENTMSG[t] && !ENTBUSY[t] ? `<button class="pbtn" onclick="entGo('${t}', true)">Try again</button>` : ""}</div>`;
   const d = r.discount, x = r.ctx, cur = x.cur;
   const n0 = z => Math.round(z).toLocaleString("en-US"), caps = ((D.portfolio || {}).rules || {}).caps || {};
   const gap = x.target * x.total - x.held, now = x.held / x.total;
   const expo = `<div style="background:#F6F8FB;border-radius:8px;padding:8px 10px;margin-bottom:10px">
-    <div class="tiny" style="font-weight:800;letter-spacing:.05em;color:var(--navy);margin:0 0 6px">EXPOSURE YOU WANT</div>
+    
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
       ${Object.entries(caps).map(([k, w]) => `<button class="pbtn" style="margin:0;${Math.abs(x.target - w) < 1e-6 ? "background:var(--navy);color:#fff" : ""}" onclick="entTarget('${t}', ${w * 100})">${Math.round(w * 100)}%</button>`).join("")}
       <input class="msel" style="width:64px;font-weight:700" inputmode="decimal" placeholder="%" value="${(x.target * 100).toFixed(0)}" onchange="entTarget('${t}', this.value)"> <span class="small">% of the portfolio</span></div>
@@ -1278,13 +1285,12 @@ function entryCard(c) {
       ? `Now ${(now * 100).toFixed(1)}% (${cur}${n0(x.held)}${(x.held_as || []).length ? " · held as " + x.held_as.join(", ") : ""}) · target ${(x.target * 100).toFixed(0)}%` + (gap <= Math.max(0.002 * x.total, 1) ? ": at the target, nothing more to buy" : ` → ${cur}${n0(gap)} still to build`)
       : `Target ${(x.target * 100).toFixed(0)}%${x.held ? ` · you hold about ${(now * 100).toFixed(1)}%` : ""} (unlock your holdings in Portfolio for amounts)`}</div>
     <div class="tiny muted">At the target nothing more is bought; under it, the monthly DCA zone below says how much and when.</div></div>`;
-  let h = head + expo + `<div style="text-align:center"><div style="display:inline-block;background:${ENT_COL[r.state] || "#6B7785"};color:#fff;font-weight:800;font-size:20px;padding:6px 16px;border-radius:6px">${esc(r.label)}</div>
+  let h = head + expo + `</div>` + zoneCard(t, r) + `<div class="card"><div class="h"><span class="nb">3</span>What the chart says</div><div style="text-align:center"><div style="display:inline-block;background:${ENT_COL[r.state] || "#6B7785"};color:#fff;font-weight:800;font-size:20px;padding:6px 16px;border-radius:6px">${esc(r.label)}</div>
       <div class="small" style="font-weight:700;margin-top:6px">${esc(r.meaning)}</div>
       ${r.fv ? `<div style="margin-top:8px"><span style="background:${d >= 0 ? "#1E7B34" : "#B3261E"};color:#fff;font-weight:800;padding:3px 10px;border-radius:4px">${(-d * 100 >= 0 ? "+" : "") + (-d * 100).toFixed(0)}% vs fair value</span></div>
         <div class="tiny muted" style="margin-top:4px">price ${usd(r.price)} (${esc(r.date)}) · fair value ${usd(r.fv)} · ${d >= 0 ? "below it" : "above it: no buying"}</div>`
         : `<div class="tiny muted" style="margin-top:6px">No fair value yet: open Projections</div>`}
-      <button class="pbtn" ${ENTBUSY[t] ? "disabled" : ""} onclick="entGo('${t}', true)">${ENTBUSY[t] ? "Working…" : "↻ Update"}</button></div></div>`;
-  h += zoneCard(t, r);
+      <div style="margin-top:8px">${upd(`entGo('${t}', true)`, ENTBUSY[t])}</div></div></div>`;
   h += `<div class="card"><div class="h">Price and support levels</div>
     <div class="tiny" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px"><span>— price</span><span style="color:#7C3AED">— EMA 200</span><span style="color:#D97706">- - EMA 50</span><span style="color:#1E7B34">- - fair value</span><span style="color:#5FA463">— supports</span><span style="color:#7FBF8E">▬ high-volume zones</span><span style="color:#38BDF8">— SMA 20</span><span style="color:#94A3B8">— Bollinger</span><span style="color:#B3261E">- - R: resistance</span></div>
     <div class="ctabs" style="position:static;padding:0 0 4px">${["3M", "6M", "1Y", "2Y"].map(s => `<button class="${s == ENTSPAN ? "on" : ""}" onclick="entSpan('${s}')">${s}</button>`).join("")}</div>
@@ -1304,7 +1310,7 @@ function entryCard(c) {
 // ---------- the monthly DCA zone (zones.py on the PC): fair value first, the monthly chart second ----------
 function zoneCard(t, r) {
   const Z = r.zone; if (!Z) return "";
-  const x = r.ctx, cur = x.cur, zs = Z.zones, k = Z.zone, me = zs[k], n0 = v => Math.round(v).toLocaleString("en-US");
+  const x = r.ctx, cur = x.cur, zs = Z.zones, k = Z.zone, me = zs[k], say = zoneSay(k, x.held > 0) || [me.label, me.meaning], n0 = v => Math.round(v).toLocaleString("en-US");
   const tiles = Z.order.map(kk => { const q = zs[kk], on = kk == k;
     return `<div style="flex:1;min-width:0;border-top:5px solid ${kk == "hold" ? "#D5DCE6" : q.colour};background:${on ? q.colour : "#F3F5F8"};color:${on ? q.ink : "var(--muted)"};
       font:700 9px system-ui;text-align:center;padding:4px 1px;border-radius:3px;${on ? "outline:2px solid var(--navy)" : ""}">${esc(q.label).replace(" ", "<br>")}</div>`; }).join("");
@@ -1319,10 +1325,10 @@ function zoneCard(t, r) {
     `Building a position (under the weight you want): first batch 40 / 50 / 55 / 60% for 1× / 2× / 3× / 4× (none held), the rest over 6 / 5 / 4 / 2 months, read again each month; at most ${Z.max} companies at a time, besides the cash`,
     "The bars: monthly, coloured by each month's zone. Past months use the price against its own long-run trend in place of the fair value (no look-ahead); this month uses the projection's. A dot under a bar: the month touched a stronger zone at its low",
     "Decision support, not advice: you make every decision"]);
-  return `<div class="card"><div class="h">Monthly DCA zone ${help}</div>
+  return `<div class="card"><div class="h"><span class="nb">2</span>This month: the DCA zone ${help}</div>
     <div style="display:flex;gap:3px;margin:4px 0 10px">${tiles}</div>
-    <div style="display:inline-block;background:${me.colour};color:${me.ink};font-weight:800;font-size:19px;padding:4px 12px;border-radius:6px;${k == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(me.label)}</div>
-    <div class="small" style="font-weight:700;margin-top:6px">${esc(me.meaning)}</div>
+    <div style="display:inline-block;background:${me.colour};color:${me.ink};font-weight:800;font-size:19px;padding:4px 12px;border-radius:6px;${k == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(say[0])}</div>
+    <div class="small" style="font-weight:700;margin-top:6px">${esc(say[1])}</div>
     <div class="tiny muted" style="margin-top:4px">Why: ${Z.why.map(esc).join(" · ")}.</div>
     <div class="small" style="font-weight:700;color:var(--navy);margin-top:6px">${esc(money)}</div>
     ${zoneChart(Z, r.fv)}
@@ -1461,39 +1467,43 @@ function valuationCard(c, v, q) {
     const vsP = x => x != null && v.price ? (x / v.price - 1) * 100 : null;
     const g0 = vsP(wt[0]), ng = !alt && v.nongaap;
     const mos = `<div class="mos">Margin of safety <input class="pin${((PEDIT[c.ticker] || {}).settings || {}).margin_of_safety != null ? " typed" : ""}" inputmode="decimal" value="${v.margin_of_safety}" onchange="pSet('${c.ticker}','margin_of_safety',this.value)"> % <span class="tiny muted">(10 at least)</span></div>`;
+    const conv = c.traded && c.traded.k && c.traded.k != 1, T2 = x => conv && x != null ? `<div class="tiny"><b>${tv(c, x)}</b> for ${esc(c.traded.symbol)}</div>` : "";
     return `<div class="card">
       <div class="hero2"><div class="k">PRICE TARGET · END ${esc(yrs[0])}</div>
-        <div><span class="big">${wt[0] == null ? "—" : sym + Math.round(wt[0]).toLocaleString("en-US")}</span><span class="pc ${cls(g0)}">${g0 == null ? "" : pct(g0, 1)}</span></div>
-        <div class="tiny muted">weighted over the three scenarios · today's price ${usd(v.price)}${v.price_source ? " (" + esc(v.price_source) + ")" : ""}</div></div>
+        <div><span class="big">${wt[0] == null ? "—" : conv ? tv(c, wt[0]) : sym + Math.round(wt[0]).toLocaleString("en-US")}</span><span class="pc ${cls(g0)}">${g0 == null ? "" : pct(g0, 1)}</span></div>
+        <div class="tiny muted">weighted over the three scenarios · today's price ${tv(c, v.price)}${v.price_source ? " (" + esc(v.price_source) + ")" : ""}</div></div>
       ${picker}
       <div class="h" style="margin-top:8px">Fair value today · after the ${v.margin_of_safety}% margin of safety</div>
       <div class="vals"><div><div class="k">BY MULTIPLE${M ? " · " + esc(M.short) : ""} ${spTip}</div><div class="v">${usd(fv)} <span class="tiny ${cls(up)}">${up == null ? "" : pct(up, 1)}</span></div>
-        <div class="tiny muted">${!alt && v.fair_value_raw != null ? usd(v.fair_value_raw) + " (before the margin of safety)" : ""}</div></div>
+        ${T2(fv)}<div class="tiny muted">${!alt && v.fair_value_raw != null ? usd(v.fair_value_raw) + " (before the margin of safety)" : ""}</div></div>
         ${v.burning ? `<div><div class="k">BY FREE CASH FLOW</div><div class="v muted" style="font-size:15px">not used</div>
         <div class="tiny muted">burning cash: ${v.fcf_path && v.fcf_path.year ? "FCF positive in " + esc(v.fcf_path.year) : "FCF not positive at this pace"} (base case)</div></div></div>` :
         `<div><div class="k">BY FREE CASH FLOW</div><div class="v">${usd(v.dcf_value)} <span class="tiny ${cls(v.dcf_upside)}">${v.dcf_upside == null ? "" : pct(v.dcf_upside, 1)}</span></div>
-        <div class="tiny muted">${v.wacc ? "WACC " + v.wacc + "%" : ""}</div></div></div>`}
+        ${T2(v.dcf_value)}<div class="tiny muted">${v.wacc ? "WACC " + v.wacc + "%" : ""}</div></div></div>`}
       ${v.burning && v.fcf_path ? pointers([v.fcf_path.head].concat(v.fcf_path.lines || []), "Path to positive free cash flow") : ""}
+      ${v.predict ? `<div class="prd">Predictability <span class="chp" style="background:${PRC[v.predict.level][0]};color:#fff">${v.predict.level}</span> typical miss ${v.predict.miss}% ${tipPts("pd-" + c.ticker, v.predict.lines)}</div>` : ""}
       ${mos}
       <table class="tgy"><tr><th>Targets · weighted</th>${yrs.map(y => `<th>End ${esc(y.replace("FY", "").replace("E", ""))}</th>`).join("")}</tr>
         <tr><td>Target</td>${wt.map(x => `<td><b>${x == null ? "—" : sym + Math.round(x).toLocaleString("en-US")}</b></td>`).join("")}</tr>
         <tr><td>vs today</td>${wt.map(x => { const g = vsP(x); return `<td class="${cls(g)}">${g == null ? "—" : pct(g, 1)}</td>`; }).join("")}</tr>
         ${alt ? "" : `<tr><td>a year</td>${(v.weighted_ret || []).map(x => `<td class="${cls(x)}">${x == null ? "—" : pct(x, 1) + "/yr"}</td>`).join("")}</tr>`}</table>
+      ${anchorLine(v, alt)}</div>
+    ${consensusBox(v)}
+    ${projectionCard(c, v, alt ? M.drivers : v.drivers, M)}
+    <div class="card"><div class="h">Scenarios side by side</div>
       <table><tr><th>Price target ${ng ? `<span class="ngtag">· non-GAAP EPS</span> ${tipI("ng-" + c.ticker, "With an analyst consensus, P/E is applied to non-GAAP (adjusted) EPS, as the market quotes it. Non-GAAP leaves out stock pay and the amortisation of acquired intangibles, after tax. Stock pay is a real cost (dilution): the GAAP row shows the price without that help.")}` : ""}</th>${yrs.map(y => `<th>${esc(y.replace("FY", "").replace("E", ""))}</th>`).join("")}</tr>
       ${["bear", "base", "bull"].map(s => `<tr><td>${s[0].toUpperCase() + s.slice(1)} <span class="tiny muted">${v.weights[s]}%</span></td>${tg(s).map(x => `<td>${usd(x)}</td>`).join("")}</tr>`).join("")}
       <tr class="w"><td>Weighted</td>${wt.map(x => `<td>${usd(x)}</td>`).join("")}</tr>
       ${ng ? `<tr><td class="tiny muted">Base on GAAP EPS</td>${v.nongaap.target_gaap.base.map(x => `<td class="tiny muted">${usd(x)}</td>`).join("")}</tr>` : ""}</table>
-      ${ng ? `<p class="note"${v.nongaap.sbc_high ? ' style="color:#6250d6"' : ""}>${esc(v.nongaap.line)}</p>` : ""}
-      ${anchorLine(v, alt)}
-      ${consensusBox(v)}
-      ${driversBox(c, v, alt ? M.drivers : v.drivers, M)}
+      ${ng && v.nongaap.line ? `<p class="note"${v.nongaap.sbc_high ? ' style="color:#6250d6"' : ""}>${esc(v.nongaap.line)}</p>` : ""}
       ${(v.notes || []).length ? `<div class="warn" style="margin:10px 0 0;background:#FFF4F2"><div class="wh" style="color:var(--bad)">⚠ Check these · ${v.notes.length}</div><ul>${v.notes.map((x, i) => `<li><i class="hi"></i><span><b>${i + 1}.</b> ${esc(x)}</span></li>`).join("")}</ul></div>` : ""}
-      ${(v.adj_gap || []).length ? `<div class="drv" style="background:#F6F3FF"><div class="dh"><b style="color:#6250d6">Why adjusted EPS sits above GAAP EPS</b></div>${v.adj_gap.map(([a, b], i) => `<p class="tiny" style="margin:4px 0;white-space:pre-line"><b>${i + 1}. ${esc(a)}:</b> ${esc(b)}</p>`).join("")}</div>` : ""}
+      ${(v.adj_gap || []).length ? `<details class="fo"><summary>Why adjusted EPS sits above GAAP EPS</summary>${v.adj_gap.map(([a, b], i) => `<p class="tiny" style="margin:4px 0;white-space:pre-line"><b>${i + 1}. ${esc(a)}:</b> ${esc(b)}</p>`).join("")}</details>` : ""}
       ${riskBox(risks, "Before trusting the target")}
       ${alt ? `<p class="note">The points below explain the PC's method (${esc(pc.short)}).</p>` : ""}
-      ${v.how_points && v.how_points.length ? pointers(v.how_points, "From target to fair value") : ""}
-      ${v.burning ? "" : v.why_points && v.why_points.length ? pointers(v.why_points, "Why the two values differ") :
-        v.reconcile && v.reconcile.length ? `<p class="note">Why the two values differ: ${esc(v.reconcile.join(" "))}</p>` : ""}</div>`;
+      ${v.how_points && v.how_points.length ? `<details class="fo"><summary>From target to fair value</summary>${pointers(v.how_points)}</details>` : ""}
+      ${v.burning ? "" : v.why_points && v.why_points.length ? `<details class="fo"><summary>Why the two values differ</summary>${pointers(v.why_points)}</details>` :
+        v.reconcile && v.reconcile.length ? `<p class="note">Why the two values differ: ${esc(v.reconcile.join(" "))}</p>` : ""}</div>
+    ${regimeBox(c) ? `<div class="card">${regimeBox(c)}</div>` : ""}${economyCard(c, v)}${recordCard(c)}`;
   }
 
 function wBadge(n) {   // a numbered warning triangle; a tap shows that warning
@@ -1505,19 +1515,26 @@ function wGo(n) {
 }
 function donut(items, colour, o) {
   o = o || {};
-  const R = 52, C = 2 * Math.PI * R;
-  let off = 0;
+  const R = 52, C = 2 * Math.PI * R, G = o.growth || {}, some = items.some(([n]) => G[n] != null);
+  let off = 0, k = 0;
   const arcs = items.map(([n, w]) => {
     const len = w / 100 * C, s = `<circle r="${R}" cx="64" cy="64" fill="none" stroke="${colour(n)}" stroke-width="22"
       stroke-dasharray="${Math.max(0, len - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 64 64)"/>`;
     off += len; return s;
   }).join("");
-  return `<div class="donut"><svg width="128" height="128" viewBox="0 0 128 128">${arcs}</svg>
-    <div class="legend">${(() => { let k = 0; return items.map(([n, w]) => {
-      const lab = o.number ? (n == "CASH" ? "Cash" : n == "Other" ? "Other" : `${++k}. ${n}`) : n;
-      const bs = ((o.refs || {})[o.key + "|" + n] || []).map(wBadge).join("");
-      return `<div><i style="background:${colour(n)}"></i>${esc(lab)}${o.marks ? markBits(o.marks[n], n) : ""}<b>${w.toFixed(1)}%</b>${bs}</div>`; }).join("")
-      + (o.number && k ? `<div class="tiny muted" style="padding-top:4px">${k + (o.folded || 0)} stocks</div>` : ""); })()}</div></div>`;
+  const wide = !!(o.marks || o.values);
+  const heads = o.head ? `<tr><th>${o.head}</th>${o.marks ? "<th>Grade</th><th>Risk</th>" : ""}<th>Weight</th>${o.values ? "<th>Value</th>" : ""}</tr>` : some ? `<tr><th></th><th>Share</th><th>Growth</th></tr>` : "";
+  const rows = items.map(([n, w]) => {
+    const lab = o.number ? (n == "CASH" ? "Cash" : n == "Other" ? "Other" : `${++k}. ${n}`) : n;
+    const bs = ((o.refs || {})[o.key + "|" + n] || []).map(wBadge).join(""), g = G[n], m = o.marks ? markCells(o.marks[n], n) : "";
+    return `<tr><td><i style="background:${colour(n)}"></i>${esc(lab)}${bs}</td>${m}<td><b>${w.toFixed(1)}%</b></td>${o.values ? `<td>${o.values(n, w)}</td>` : ""}${some ? `<td class="${g == null ? "" : g > 0 ? "up" : g < 0 ? "down" : ""}">${g == null ? "" : `<b>${grow(g)}</b>`}</td>` : ""}</tr>`; }).join("");
+  return `<div class="donut${wide ? " tall" : ""}"><svg width="128" height="128" viewBox="0 0 128 128">${arcs}</svg>
+    <div class="legend"><table class="lg">${heads}${rows}</table>${o.number && k ? `<div class="tiny muted" style="padding-top:4px">${k + (o.folded || 0)} stocks</div>` : ""}</div></div>`;
+}
+function markCells(m, n) {
+  if (n == "CASH" || n == "Other" || m === "fund") return "<td></td><td></td>";
+  const x = markBits(m, n), i = x.indexOf('<span class="rmark"');
+  return i < 0 ? `<td>${x}</td><td></td>` : `<td>${x.slice(0, i)}</td><td>${x.slice(i)}</td>`;
 }
 
 // the stock grade (page 1, once the projection is yours) and the risk (1-5) the PC last worked out
@@ -1614,7 +1631,7 @@ function marketCard() {
   const cash = p && p.holdings ? (p.holdings.find(h => h.t == "CASH") || {w: 0}).w : null;
   const t = Object.values(m).find(x => x && x.time);
   return `<div class="card"><div class="h" style="display:flex;justify-content:space-between">Market
-      <span onclick="loadMarket(true)" style="cursor:pointer;color:var(--muted);font-size:15px;letter-spacing:0">↻</span></div>
+      ${upd("loadMarket(true)", mkBusy)}</div>
     <div class="mkt">${MKT.map(tile).join("")}</div>
     ${tgt != null ? `<p class="small" style="margin:8px 0 0">Cash target now: <b>${(tgt * 100).toFixed(0)}%</b> (QQQ and the S&amp;P 500 ${(dd * 100).toFixed(1)}% below their highs on average).${cash != null ? ` You hold ${cash.toFixed(0)}%.` : ""}</p>` : ""}
     <p class="note" style="margin-top:4px">${mkNote ? esc(mkNote) : t ? "Yahoo Finance · " + esc(t.time) : ""}</p></div>`;
@@ -1732,12 +1749,14 @@ async function pRecalc(t) {
 }
 function pEdit(t, s, key, fy, raw, pct_) {
   const x = String(raw).trim().replace(",", ".").replace("%", "").replace("x", "");
+  pKeep(t);
   const e = PEDIT[t] = PEDIT[t] || {settings: {}, scen: {}};
   e.scen[s] = e.scen[s] || {}; e.scen[s][key] = e.scen[s][key] || {};
-  if (x === "") delete e.scen[s][key][fy];                       // empty: back to Tarsier's number
+  const c0 = allCos().find(z => z.ticker == t), mine = ((((c0 || {}).valuation || {}).engine || {}).user || {}).scen || {};
+  if (x === "") { if (((mine[s] || {})[key] || {})[fy] != null) e.scen[s][key][fy] = null; else delete e.scen[s][key][fy]; }     // empty: back to Tarsier's number, also over the PC's
   else { const n = parseFloat(x); if (!isFinite(n)) return route(); e.scen[s][key][fy] = pct_ ? n / 100 : n;
-    const TRIO = ["net_margin", "eps_growth", "eps_adj"];          // one of them a year, as on the PC
-    if (TRIO.includes(key)) for (const k2 of TRIO) if (k2 != key) { e.scen[s][k2] = e.scen[s][k2] || {}; e.scen[s][k2][fy] = null; } }
+    if (PROFIT.includes(key)) for (const k2 of PROFIT)             // one profit line a year, as on the PC
+      if (k2 != key) { e.scen[s][k2] = e.scen[s][k2] || {}; e.scen[s][k2][fy] = null; } }
   if (!Object.keys(e.scen[s][key]).length) delete e.scen[s][key];
   if (!Object.keys(e.scen[s]).length) delete e.scen[s];
   LS.set("tarsier.edits", PEDIT);
@@ -1750,76 +1769,18 @@ function consensusBox(v) {
   const C = v.consensus;
   if (!C) return "";
   const names = {consensus: "analysts", guidance: "guidance", yours: "yours"};
+  const S = v.sym || "$", S1 = S.length > 1 ? "" : S, SN = S1 ? "" : ", " + esc(S.trim());
   const cell = (k, y) => { const val = C[k][y], s_ = C.src[k] ? C.src[k][y] : null;
-    const txt = val == null ? "" : k == "revenue" ? "$" + (val / 1000).toFixed(1) + "B" : "$" + val.toFixed(2);
+    const txt = val == null ? "" : k == "revenue" ? S1 + (val >= 1e6 ? (val / 1e6).toFixed(2) + "T" : (val / 1000).toFixed(val >= 1e5 ? 0 : 1) + "B") : S1 + val.toFixed(val >= 100 ? 0 : 2);
     return `<td class="${s_ ? "" : "nf"}">${txt}<span class="src">${s_ ? names[s_] || s_ : "no forecast"}</span></td>`; };
   const any = C.no_forecast.some(x => !x);
-  if (!any) return `<div class="drv cons"><div class="dh"><b>Guidance and analyst consensus</b></div>
+  if (!any) return `<div class="card cons"><div class="h">Analyst projections consensus</div>${saidLine(v)}
     <p class="tiny muted" style="margin:4px 0 0">No guidance or consensus yet: every year is Tarsier's guess (the grey years below). Get them on the PC (page 5), then Sync.</p></div>`;
-  return `<div class="drv cons"><div class="dh"><b>Guidance and analyst consensus ${tipI("cons", "The base case follows these: revenue, and adjusted (non-GAAP) EPS. Order: yours, then the company's guidance accepted on the PC, then the analysts' consensus (Alpha Vantage). Grey years: no forecast yet, growth fades towards the long-run rate. Accept guidance and update the consensus on the PC; the phone gets them at Sync.")}</b></div>
+  return `<div class="card cons"><div class="h">Analyst projections consensus ${tipI("cons", "The base case follows these: revenue, and adjusted (non-GAAP) EPS. Order: yours, then the company's guidance accepted on the PC, then the analysts' consensus. Grey years: no forecast yet, growth fades towards the long-run rate. Accept guidance and update the consensus on the PC; the phone gets them at Sync.")}</div>${saidLine(v)}
     <table class="pt"><tr><th></th>${C.labels.map(l => `<th>'${l.slice(4, 6)}</th>`).join("")}</tr>
-      <tr><td>Revenue</td>${C.labels.map((_, y) => cell("revenue", y)).join("")}</tr>
-      <tr><td>EPS, adjusted</td>${C.labels.map((_, y) => cell("eps", y)).join("")}</tr></table>
+      <tr><td>Revenue${SN}</td>${C.labels.map((_, y) => cell("revenue", y)).join("")}</tr>
+      <tr><td>EPS, adjusted${SN}</td>${C.labels.map((_, y) => cell("eps", y)).join("")}</tr></table>
     <p class="tiny muted" style="margin:4px 0 0">${any ? (C.fetched ? `Analysts: Alpha Vantage, ${esc(C.fetched.slice(0, 10))} · kept until ${esc(C.valid_until || "")}` : "") : "No guidance or consensus yet: these numbers are Tarsier's guess. Get them on the PC (page 5), then Sync."}</p></div>`;
-}
-function driversBox(c, v, d, M) {
-  if (!d || !d.scen) return "";
-  const t = c.ticker, s = PSC[t] || "base", D = d.scen[s], fys = d.labels.map(l => parseInt(l.slice(2, 6))), sym = v.sym || "$";
-  const yl = d.labels.map(l => "'" + l.slice(4, 6));
-  const canEdit = !!(c.valuation && c.valuation.engine);
-  const PCTS = Array.from({length: 31}, (_, i) => -50 + i * 5);     // −50% … 100%, every 5
-  const cell = (key, y, val, typed, pct_) => !canEdit ? (val == null ? "—" : val + (pct_ ? "%" : "×"))
-    : pct_ ? `<select class="pin${typed ? " typed" : ""}" onchange="pEdit('${t}','${s}','${key}',${fys[y]},this.value,true)">
-        ${typed ? `<option value="">↺ Tarsier's</option>` : ""}
-        ${val != null && !PCTS.includes(val) ? `<option value="${val}" selected>${Math.round(val)}%</option>` : ""}
-        ${PCTS.map(x => `<option value="${x}"${x === val ? " selected" : ""}>${x}%</option>`).join("")}</select>`
-    : `<input class="pin${typed ? " typed" : ""}" inputmode="decimal" value="${val == null ? "" : val}" placeholder="${val == null ? "—" : ""}"
-        onchange="pEdit('${t}','${s}','${key}',${fys[y]},this.value,false)">`;
-  const nf = d.no_forecast || [];
-  const row = (label, key, pct_, years) => `<tr><td>${label}</td>${fys.map((_, y) => `<td class="${nf[y] && key != "multiple" ? "nf" : ""}">${years.includes(y)
-    ? cell(key, y, D[key][y], D[key + "_typed"][y], pct_) : ""}</td>`).join("")}</tr>`;
-  const all = [0, 1, 2, 3, 4], tg = d.targets_at;
-  const basis = (D.basis.find(Boolean) || (M && M.short) || "");
-  const edited = hasEdits(t);
-  const what = {"P/E": "EPS", "P/S": "revenue", "EV/Sales": "revenue", "EV/EBITDA": "EBITDA", "P/FFO": "FFO",
-                "P/D": "dividend", "P/TBV": "tangible book", "P/B": "book"}[basis] || "figure";
-  const help = `The target at the end of each year = the next year's ${what} × the ${basis} multiple of that year`
-    + (/^EV/.test(basis) ? ", plus net cash, per share" : "") + `. The weighted target mixes the three scenarios by their weights; brought back to today at your required return and less the margin of safety, it gives the fair value. `
-    + (canEdit ? "Tap a growth to pick another from the list (−50% to 100%, every 5), or a multiple to type yours; blue = yours; ↺ Tarsier's (or an empty multiple) goes back. Changes stay on this phone." : "Sync from the PC to edit these here.");
-  return `<div class="drv"><div class="dh"><b>What the targets rest on ${tipI("drv-" + t, help)}</b>
-      <span class="ptabs">${["bear", "base", "bull"].map(x => `<button class="${x == s ? "on" : ""}" onclick="pTab('${t}','${x}')">${x[0].toUpperCase() + x.slice(1)} ${v.weights[x]}%</button>`).join("")}</span></div>
-    <table class="pt"><tr><th></th>${yl.map((y, i) => `<th class="${nf[i] ? "nf" : ""}">${y}${nf[i] ? "<br><span class=\"tiny\">no fcst</span>" : ""}</th>`).join("")}</tr>
-      ${row("Revenue growth", "rev_growth", true, all)}
-      <tr class="calc"><td>Revenue ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.revenue.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>
-      ${D.ebitda_margin ? `${row("EBITDA margin", "ebitda_margin", true, all)}
-      <tr class="calc"><td>EBITDA ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.ebitda.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
-      ${D.capex_musd ? `${row(`Capex, ${sym == "$" ? "$" : esc(sym.trim()) + " "}M ${tipI("cx-" + t, "The capex you expect each year. What you add over Tarsier's comes off free cash flow that year, dollar for dollar, and is depreciated over the asset life (straight line; set on the PC, Advanced settings): more D&A, a lower operating margin and EPS for those years. EBITDA doesn't move. Empty = Tarsier's: the last 12 months' capex, held while the company burns cash, else as a share of revenue.")}`, "capex_musd", false, all)}
-      ${D.da ? `<tr class="calc"><td>D&A ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.da.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
-      <tr class="calc"><td>FCF ${sym == "$" ? "$" : esc(sym.trim()) + " "}B</td>${D.fcf.map(x => `<td>${x == null ? "—" : x.toFixed(Math.abs(x) >= 10 ? 1 : 2)}</td>`).join("")}</tr>` : ""}
-      ${row("EPS growth", "eps_growth", true, all)}
-      ${D.shares_m ? `${row(`Diluted shares, M ${tipI("sh-" + t, "The diluted share count you expect each year: type it to set the dilution (new shares sold, stock pay). EPS and the targets follow; the years after grow from yours. Empty = Tarsier's, which carries forward last year's dilution, at most what stock pay explains.")}`, "shares_m", false, all)}
-      <tr class="calc"><td>Dilution</td>${D.dilution.map(x => `<td>${x == null ? "—" : (x > 0 ? "+" : "") + x.toFixed(1) + "%"}</td>`).join("")}</tr>` : ""}
-      ${D.net_margin ? `<tr class="calc${D.nm_row ? " flag" : ""}"${D.nm_row ? ` onclick="nmGo('${t}')"` : ""}><td>Net margin${D.nm_row ? " ⚠" : ""}</td>${D.net_margin.map(x => `<td>${x == null ? "—" : x.toFixed(1) + "%"}</td>`).join("")}</tr>` : ""}
-      <tr class="calc"><td>EPS</td>${D.eps.map(x => `<td>${x == null ? "—" : sym + x.toFixed(2)}</td>`).join("")}</tr>
-      ${D.eps_adj ? `<tr><td>Adj. EPS target ${tipI("ea-" + t, "Management's or your adjusted (non-GAAP) EPS for a year, e.g. from guidance. Type it in a later year only and Tarsier fills the years before it on the way. It replaces the EPS growth typed in that year (one or the other). The model's adjusted EPS is the row below.")}</td>${fys.map((_, y) => `<td>${canEdit
-        ? `<input class="pin${D.eps_adj_typed[y] ? " typed" : ""}" inputmode="decimal" value="${D.eps_adj[y] == null ? "" : D.eps_adj[y]}" placeholder="—" onchange="pEdit('${t}','${s}','eps_adj',${fys[y]},this.value,false)">`
-        : (D.eps_adj[y] == null ? "—" : sym + D.eps_adj[y].toFixed(2))}</td>`).join("")}</tr>
-      <tr class="calc"><td>Adj. EPS</td>${(D.adj_eps || []).map(x => `<td>${x == null ? "—" : sym + x.toFixed(2)}</td>`).join("")}</tr>` : ""}
-      ${row(`${esc(basis || "Multiple")} ×`, "multiple", false, tg)}
-      <tr class="w"><td>Target, year end</td>${fys.map((_, y) => `<td>${tg.includes(y) && D.target[y] != null ? sym + Math.round(D.target[y]).toLocaleString("en-US") : ""}</td>`).join("")}</tr>
-    </table>
-    ${PBUSY[t] ? `<p class="note">${esc(PBUSY[t])}</p>` : ""}${PERR[t] ? `<p class="note" style="color:var(--bad)">${esc(PERR[t])}</p>` : ""}
-    ${edited ? `<button class="pbtn" onclick="pReset('${t}')">↺ Back to Tarsier's projection</button>` : ""}
-    ${canEdit ? `<div class="howto"><b>💡 How to fill this table</b>
-      <div style="margin-top:4px">1. <b style="color:inherit">Revenue growth</b> and EBITDA margin, per year</div>
-      <div>2. <b style="color:inherit">One per year:</b> EPS growth or the adjusted EPS target; the other follows</div>
-      <div>3. <b style="color:inherit">Dilution and capex:</b> the shares and the capex you expect; EPS and FCF follow (capex above Tarsier's: less FCF that year, more D&A after it)</div>
-      <div>4. <b style="color:inherit">Guidance style:</b> a later year only (e.g. adjusted EPS = ${esc(sym)}35): Tarsier fills the years before</div>
-      <div>5. <b style="color:inherit">Valuation:</b> the method (Suggested or Other methods), the multiple per year (bear = base × 0.75, bull = base × 1.25 until typed: type the base and both follow; type the bear or bull and the base follows), the margin of safety (10% at least)</div>
-      <div style="margin-top:6px"><span class="sw" style="background:#FFFBEC;border:1px solid #E2C064;color:#5B6675">12.0</span>Tarsier's estimate</div>
-      <div><span class="sw" style="background:#F3F0FD;border:1px solid #C6BBF0;color:#6250d6">12.0</span>Tarsier's fade: no analyst forecast that year</div>
-      <div><span class="sw" style="background:#EAF0FF;border:1px solid #1437C8;color:#1437C8;font-weight:700">12.0</span>yours (↺ goes back)</div></div>` : ""}
-    ${regimeBox(c)}${nmBox(t, D)}</div>`;
 }
 // a net margin the operating income can't give: the row turns light red, the why is here (as on the PC)
 function nmBox(t, D) {
@@ -2127,7 +2088,7 @@ function monthCard(p) {
         "Whole shares at the last close, converted at Yahoo's rate. Total never passes the amount"].concat(o.zones ? ["After the cash: the companies under the weight you want (Entry & sizing's target, else the conviction cap) are built, at most " + p.build.max + " at a time, strongest zone first: a first batch of 40–60% when none is held, then monthly instalments over 6 / 5 / 4 / 2 months (1× / 2× / 3× / 4×). Over the fair value or no fair value yet: paused. Zones as of the PC's Sync"] : [])))}`;
   }
   return `<div class="card"><div class="h" style="display:flex;justify-content:space-between">This month's money
-      <span onclick="loadPrivate(true);moFetch(true)" style="cursor:pointer;color:var(--muted);font-size:15px;letter-spacing:0">↻</span></div>
+      ${upd("loadPrivate(true);moFetch(true)", moBusy)}</div>
     <div class="moin"><label>To invest this month (${esc(cur)})<input inputmode="decimal" value="${A || ""}" onchange="moSet('tarsier.month', this.value)"></label></div>
     <p class="tiny muted" style="margin:4px 0 8px">Stays on this phone. Your holdings come locked from the PC (private passphrase).</p>${body}</div>`;
 }
@@ -2217,26 +2178,25 @@ function pfHover(e) {
 
 // ---------- your watchlist (page 6's ☆ on the PC): candidates, their zone and what a first batch would be ----------
 function watchCard(p) {
-  if (!PRIV) { const ph = phoneWatchRows(); return ph ? `<div class="card"><div class="h">Watchlist · candidates</div>${ph}</div>` : ""; }
-  const WL = PRIV.watch || [], BR = p.build, cur = PRIV.currency || p.currency || "€";
-  const total = PRIV.rows.reduce((a, r) => a + (r.value || r.invested || 0), 0);
-  const cash = (PRIV.rows.find(r => r.t == "CASH") || {}).value || 0, R = p.rules, tgt = R ? cashTarget(marketDD(MK || D.market || {}), R) : null;
-  const flag = total && tgt != null && cash / total < tgt - 0.005 ? `<div class="warn" style="margin:0 0 8px;padding:8px 10px"><div class="wh" style="font-size:12.5px">${SIGN} Cash is ${Math.round(cash / total * 100)}%, the target now ${Math.round(tgt * 100)}%: better to put this month's money in cash before buying.</div></div>` : "";
-  if (!WL.length) return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<p class="note">Empty on the PC: 6 · Entry &amp; sizing → ☆ Add to watchlist.</p>${phoneWatchRows()}</div>`;
-  const n0 = x => Math.round(x).toLocaleString("en-US"), order = (BR && BR.order) || [];
-  const rows = WL.slice().sort((a, b) => order.indexOf(a.zone || "hold") - order.indexOf(b.zone || "hold")).map(w => {
-    const zq = w.zone && BR ? BR.zones[w.zone] : null;
-    const chip = zq ? `<span style="display:inline-block;background:${zq.colour};color:${zq.ink};font:700 9.5px system-ui;padding:2px 6px;border-radius:3px;${w.zone == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(zq.label)}</span>` : `<span class="tiny muted">no prices yet</span>`;
-    const heldV = PRIV.rows.filter(r => (w.held_as || []).includes(r.t)).reduce((a, r) => a + (r.value || 0), 0);
-    const [amt, kind] = zq && BR && BR.buy.includes(w.zone) && total ? zInst(BR, w.zone, w.target * total, heldV) : [0, null];
-    const buy = amt > 0 ? `<b>${esc(cur)}${n0(amt)}</b> ${kind == "first" ? "first batch" : "this month"}` : (zq && BR.buy.includes(w.zone) ? "at the target" : "—");
-    const vs = w.discount != null ? `<span style="color:${w.discount >= 0 ? "var(--ok)" : "var(--bad)"}">${w.discount >= 0 ? "−" : "+"}${Math.abs(w.discount * 100).toFixed(0)}% vs FV</span>` : "";
-    const held = (w.held_as || []).filter(h => h != w.t), heldTxt = (w.held_as || []).length ? (held.length ? "held as " + held.join(", ") + " · " : "held · ") : "";
-    return `<tr><td><b>${esc(w.t)}</b><div class="tiny muted">${w.price != null ? w.price.toFixed(2) : "—"} · FV ${w.fv != null ? w.fv.toFixed(2) : "none yet"}</div></td>
-      <td>${chip}<div class="tiny">${vs}</div></td><td class="r" style="text-align:right">${buy}<div class="tiny muted">target ${Math.round(w.target * 100)}%</div></td></tr>
-      <tr><td colspan="3" class="tiny muted" style="border-top:0;padding-top:0">${esc(heldTxt + (w.why || []).slice(0, 2).join(", "))}</td></tr>`; }).join("");
-  return `<div class="card"><div class="h">Watchlist · candidates</div>${flag}<table class="wl">${rows}</table>${phoneWatchRows()}
-    <p class="tiny muted" style="margin:6px 0 0">Zones and fair values as of the PC's Sync ${esc(PRIV.saved)}. To buy: the first batch (40–60% of the position) or, if you hold it, this month's instalment; you decide where the money goes.</p></div>`;
+  if (!PRIV) { const ph = phoneWatchRows(); return ph ? `<div class="card"><div class="h">Watchlist</div>${ph}</div>` : ""; }
+  const WL = PRIV.watch || [], BR = p.build, order = (BR && BR.order) || [], W = {};
+  (p.holdings || []).forEach(h => W[h.t] = h.w);
+  if (!WL.length) return `<div class="card"><div class="h">Watchlist</div><p class="note">Empty on the PC: 6 · Entry &amp; sizing → ☆ Add to watchlist.</p>${phoneWatchRows()}</div>`;
+  const tg = entTargets(), rows = WL.slice().sort((a, b) => order.indexOf(a.zone || "hold") - order.indexOf(b.zone || "hold")).map(w => {
+    const z = w.zone && BR ? BR.zones[w.zone] : null, held = (w.held_as || []).reduce((a, h) => a + (W[h] || 0), 0), say = w.zone && zoneSay(w.zone, held > 0);
+    const chip = z && say ? `<span class="zc" style="background:${z.colour};color:${z.ink};${w.zone == "hold" ? "border:1px solid #D5DCE6" : ""}">${esc(say[0])}</span>` : `<span class="tiny muted">no prices yet</span>`;
+    const t = tg[w.t] != null ? tg[w.t] : w.target;
+    return `<tr><td onclick="location.hash='#/c/${esc(w.t)}'"><b>${esc(w.t)}</b><div class="tiny muted">${w.price != null ? w.price.toFixed(2) : "—"} · FV ${w.fv != null ? w.fv.toFixed(2) : "—"}</div></td>
+      <td>${chip}<div class="tiny ${w.discount == null ? "" : w.discount >= 0 ? "up" : "down"}">${w.discount == null ? "" : (w.discount >= 0 ? "−" : "+") + Math.abs(w.discount * 100).toFixed(0) + "% vs fair value"}</div></td>
+      <td class="r"><input class="pin wtg" inputmode="decimal" value="${Math.round(t * 1000) / 10}" onchange="wTarget('${esc(w.t)}',this.value)">%</td>
+      <td class="r">${held ? `<b>${held.toFixed(1)}%</b>${(w.held_as || []).some(h => h != w.t) ? `<div class="tiny muted">as ${esc(w.held_as.filter(h => h != w.t).join(", "))}</div>` : ""}` : `<span class="muted">—</span>`}</td></tr>`; }).join("");
+  return `<div class="card"><div class="h">Watchlist</div><table class="hl"><tr><th>Company</th><th>This month</th><th class="r">Target</th><th class="r">In the portfolio</th></tr>${rows}</table>${phoneWatchRows()}
+    <p class="tiny muted" style="margin:6px 0 0">Zones and fair values of the PC's Sync, ${esc(PRIV.saved)}. A target changed here stays on this phone.</p></div>`;
+}
+function wTarget(t, v) {
+  const x = parseFloat(String(v).replace(",", ".")), all = entTargets();
+  if (x > 0 && x <= 100) all[t] = x / 100; else delete all[t];
+  LS.set("tarsier.entry_targets", all); delete ENT[t]; route();
 }
 
 // ---------- your holdings: number, weight, first and last buy (from the broker's transactions) ----------
@@ -2269,12 +2229,14 @@ function portfolio(sub) {
   const shown = fold(st, 11).concat(ca), folded = st.length - shown.filter(([n]) => n != "CASH" && n != "Other").length;   // in "Other"
   const tk = mk(shown), marks = Object.assign({}, p.marks || {});
   (p.holdings || []).forEach(h => { if (h.fund) marks[h.t] = "fund"; });
+  const tot = PRIV ? PRIV.rows.reduce((a, r) => a + (r.value || r.invested || 0), 0) : 0, cs = (PRIV && PRIV.currency) || "€";
+  const money_ = tot ? (n, w) => cs + Math.round(w / 100 * tot).toLocaleString("en-US") : null;            // amounts: only once unlocked
   return `${bar}${perfTiles()}
-    <div class="card"><div class="h">By company · ${st.length} stocks</div>${donut(shown, tk, {number: true, key: "ticker", refs, folded, marks: p.marks ? marks : null})}
-    ${p.marks ? `<p class="tiny muted" style="margin:6px 0 0">Box: stock grade (“?” = Tarsier's default projection) · ●: risk, <span style="color:${RCOL[1]}">●</span> very low → <span style="color:${RCOL[5]}">●</span> very high</p>` : ""}</div>
+    <div class="card"><div class="h">By company · ${st.length} stocks</div>${donut(shown, tk, {head: "Company", number: true, key: "ticker", refs, folded, marks: p.marks ? marks : null, values: money_})}
+    ${p.marks ? `<p class="tiny muted" style="margin:6px 0 0">“?” beside a grade: Tarsier's default projection · Risk: <span style="color:${RCOL[1]}">●</span> very low → <span style="color:${RCOL[5]}">●</span> very high</p>` : ""}</div>
     ${investorCard(p)}
-    <div class="card"><div class="h">By sector</div>${donut(fold(p.sector), mk(p.sector), {key: "sector", refs})}</div>
-    <div class="card"><div class="h">By style</div>${donut(p.style, mk(p.style), {key: "style", refs})}</div>
+    <div class="card"><div class="h">By sector</div>${donut(fold(p.sector), mk(p.sector), {head: "Sector", key: "sector", refs, values: money_})}</div>
+    <div class="card"><div class="h">By style</div>${donut(p.style, mk(p.style), {head: "Style", key: "style", refs, values: money_})}</div>
     <p class="note" style="text-align:center">Shares of the portfolio's value at the PC's last Sync. Amounts never leave the PC unlocked.</p>
     ${marketCard()}${warningsBox(p)}${perfCard()}${moneyCard()}${holdingsCard(p)}${lock}`;
 }
@@ -2897,7 +2859,7 @@ function newsPage() {
   const nOk = Object.values(feeds).filter(f => f.ok).length;
   let html = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center">
       <div><div class="h" style="margin:0">News</div><div class="tiny muted">markets headlines · each story once</div></div>
-      <button class="pbtn" style="margin:0;white-space:nowrap" onclick="nwLoad(true)" ${NWS.busy ? "disabled" : ""}>↻ Update</button></div>
+      ${upd("nwLoad(true)", NWS.busy)}</div>
     <p class="tiny muted" style="margin:6px 0 0">${d ? `Updated ${when} · ${nOk} of ${NW_FEEDS.length} feeds · ${d.n_items} headlines → ${d.stories.length} stories · ${shown.length} shown`
       + (bad.length ? " " + tipI("nw-bad", bad.map(([u, f]) => "• " + u.replace(/^https?:\/\//, "").slice(0, 40) + ": " + (f.err || "no answer")).join("\n")) : "") : "Not fetched yet"}</p>
     <p class="tiny" id="nw-msg" style="margin:4px 0 0;color:${/Could not/.test(NWS.msg) ? "var(--bad)" : "var(--navy)"}">${esc(NWS.msg)}</p></div>
@@ -2942,13 +2904,14 @@ function macroPage() {
       <div><div style="font-weight:700;font-size:15px">US economy · ${Math.round(G.score)} / 100</div>${G.notes && G.notes.length ? pointers(G.notes) : ""}</div></div>
       ${G.blocks.map(b => `<div class="mx-b"><span class="s">${Math.round(b.score)}</span><span><b>${esc(b.name)}: ${esc(b.verdict || "")}</b><br><span class="muted small">${esc(b.why)}</span></span></div>`).join("")}</div>` : "";
   const C = X.charts || {};
-  return `<div class="card"><div class="h">Macroeconomy · United States</div>${meet}</div>
+  return `${pageHead("Macroeconomy", "United States")}${meet ? `<div class="card">${meet}</div>` : ""}
     ${gcard}
     ${mxChart("cpi", "Inflation: CPI, year on year", C.cpi || {}, 2)}
     ${mxChart("pce", "Inflation: PCE, year on year", C.pce || {}, 2)}
     ${mxChart("unrate", "Unemployment rate", C.unrate || {}, null)}
     ${MX_TILES.map(([g, items]) => `<div class="card"><div class="h">${g}</div><div class="mx-tiles">${items.map(t => mxTile(X, t)).join("")}</div></div>`).join("")}
     ${X.y10 || X.vix ? marketsCard(X) : ""}
+    ${sectorsCard()}
     <p class="note" style="text-align:center">From the PC's last Sync (figures of ${esc(X.when || "")}).<br>Source: FRED, Federal Reserve Bank of St. Louis (yields: U.S. Treasury; VIX: CBOE). Market expects: Tarsier's reading of 30-day fed funds futures.</p>`;
 }
 
@@ -3024,7 +2987,7 @@ function marketsPage() {
   let h = `<div class="card"><div class="h">Markets · S&P 500 · Dow · Nasdaq-100</div>
     <div class="mk-idx">${Object.entries(ix).map(([k, x]) => mkIndexTile(k, x)).join("")}</div>
     <p class="tiny muted" style="margin:6px 0 0">Distance to the record: under 10% a pullback · 10–19.9% a correction · 20%+ a bear market</p>
-    <button class="pbtn" ${MKBUSY ? "disabled" : ""} onclick="mkLive()">${MKBUSY ? "Working…" : "↻ Update prices"}</button>${MKMSG ? `<p class="note">${esc(MKMSG)}</p>` : ""}</div>`;
+    ${upd("mkLive()", MKBUSY, "Update prices")}${MKMSG ? `<p class="note">${esc(MKMSG)}</p>` : ""}</div>`;
   if (sel) {
     const r = MKLIVE[sel] || ix[sel].entry;
     if (r && !r.error) { ENT["IDX_" + sel] = r;
@@ -3112,24 +3075,28 @@ function method() {
   <p class="note" style="text-align:center">Tarsier Research ${D ? "v" + esc(D.version) + " · method " + esc(D.method) : ""}<br>Educational analysis, not investment advice.</p>`;
 }
 
+const UNDER_MORE = ["compare", "macro", "markets", "calendar", "news", "method", "settings"];
 function route() {
-  const h = location.hash || "#/";
+  const h = location.hash || "#/", k = h.split("/")[1] || "";
   const m = h.match(/^#\/c\/([A-Z0-9.\-]+)(?:\/(\w+))?/i);
-  $("#hd").classList.toggle("has-back", !!m);
-  ["n-w", "n-c", "n-p", "n-x", "n-k", "n-n", "n-m", "n-s"].forEach(id => $("#" + id).classList.remove("on"));
+  $("#hd").classList.toggle("has-back", !!m || UNDER_MORE.includes(k));
+  document.querySelectorAll("nav a").forEach(a => a.classList.remove("on"));
+  $(m || k == "research" ? "#n-w" : k == "wanted" ? "#n-r" : k == "portfolio" ? "#n-p" : k == "more" || UNDER_MORE.includes(k) ? "#n-o" : "#n-t").classList.add("on");
   let html;
-  if (h.startsWith("#/settings")) { html = settingsPage(); $("#n-s").classList.add("on"); }
-  else if (h.startsWith("#/news")) { html = newsPage(); $("#n-n").classList.add("on"); }
+  if (k == "settings") html = settingsPage();
+  else if (k == "news") html = newsPage();
+  else if (k == "more") html = morePage();
   else if (!D) html = `<div class="empty">No data yet.<br>Press Publish to phone in Tarsier on your PC.</div>`;
-  else if (m) { html = company(m[1].toUpperCase(), m[2]); $("#n-w").classList.add("on"); }
-  else if (h.startsWith("#/compare")) { html = comparePage(); $("#n-c").classList.add("on"); }
-  else if (h.startsWith("#/portfolio")) { html = portfolio(h.split("/")[2]); $("#n-p").classList.add("on"); }
-  else if (h.startsWith("#/method")) { html = method(); $("#n-m").classList.add("on"); }
-  else if (h.startsWith("#/settings")) { html = settingsPage(); $("#n-s").classList.add("on"); }
-  else if (h.startsWith("#/macro")) { html = macroPage(); $("#n-x").classList.add("on"); }
-  else if (h.startsWith("#/markets")) { html = marketsPage(); $("#n-k").classList.add("on"); }
-  else if (h.startsWith("#/news")) { html = newsPage(); $("#n-n").classList.add("on"); }
-  else { html = research(); $("#n-w").classList.add("on"); }
+  else if (m) html = company(m[1].toUpperCase(), m[2]);
+  else if (k == "research") html = research();
+  else if (k == "wanted") html = wantedPage();
+  else if (k == "calendar") html = calendarPage();
+  else if (k == "compare") html = comparePage();
+  else if (k == "portfolio") html = portfolio(h.split("/")[2]);
+  else if (k == "method") html = method();
+  else if (k == "macro") html = macroPage();
+  else if (k == "markets") html = marketsPage();
+  else html = todayPage();
   // redraws on the same page (an ⓘ, a sort, prices arriving) keep you where you are;
   // going to another page starts at the top (the hashchange listener below)
   const y = window.scrollY;
@@ -3138,7 +3105,8 @@ function route() {
 }
 window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
 if ("serviceWorker" in navigator && location.protocol == "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
-load();
 </script>
+<script src="pages.js"></script>
+<script>load();</script>
 </body>
 </html>
